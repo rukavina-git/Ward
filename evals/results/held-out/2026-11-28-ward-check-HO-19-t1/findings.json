@@ -1,0 +1,576 @@
+{
+  "findings": [
+    {
+      "title": "MASTG-TEST-0365: Exported And Unprotected Services That Expose Sensitive Functionality",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 558
+        },
+        {
+          "file": "amethyst/src/play/AndroidManifest.xml",
+          "line": 15
+        }
+      ],
+      "explanation": "PlaybackService is an exported media3 MediaSessionService. onGetSession takes the session id and a proxyPort from any controller's connection hints without checking the caller, so other apps can bind and see or steer playback. A human must decide whether that is acceptable. The FCM service is the standard Firebase receiver. Ward's analyzer said: Exported services without a permission. Ward lists them; check whether each one exposes sensitive functionality or trusts its intent's data.\namethyst/src/main/AndroidManifest.xml:558: service .service.playback.service.PlaybackService; exported: yes (android:exported is set)\namethyst/src/play/AndroidManifest.xml:15: service .service.notifications.PushNotificationReceiverService; exported: yes (android:exported is set)"
+    },
+    {
+      "title": "MASTG-TEST-0366: Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/fdroid/AndroidManifest.xml",
+          "line": 7
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 667
+        }
+      ],
+      "explanation": "PokeyReceiver accepts an EVENT extra from any app, but the event goes through LocalCache.justConsume with wasVerified=false, so the signature is checked. PushMessageReceiver (fdroid, UnifiedPush) relies on the connector library to authenticate the distributor for NEW_ENDPOINT/MESSAGE, and that library is not in the project. Ward's analyzer said: Exported receivers without a permission. Ward lists them; check whether each one exposes sensitive functionality or trusts its intent's data.\namethyst/src/fdroid/AndroidManifest.xml:7: receiver .service.notifications.PushMessageReceiver; exported: yes (android:exported is set)\namethyst/src/main/AndroidManifest.xml:667: receiver .service.notifications.PokeyReceiver; exported: yes (android:exported is set)"
+    },
+    {
+      "title": "MASTG-TEST-0326: References to APIs Allowing Fallback to Non-Biometric Authentication",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-AUTH-2"
+      ],
+      "maswe": [
+        "MASWE-0021"
+      ],
+      "locations": [
+        {
+          "file": "commonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/privacylock/DeviceAuthenticator.android.kt",
+          "line": 153
+        }
+      ],
+      "explanation": "The BiometricPrompt that gates the privacy lock (DMs) and other sensitive actions allows DEVICE_CREDENTIAL as a fallback. This is a hardening weakness rather than a critical vulnerability.\ncommonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/privacylock/DeviceAuthenticator.android.kt:153: Allowed authenticators include DEVICE_CREDENTIAL."
+    },
+    {
+      "title": "MASTG-TEST-0327: References to APIs for Event-Bound Biometric Authentication",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-AUTH-2",
+        "MASVS-CRYPTO-2"
+      ],
+      "maswe": [
+        "MASWE-0020"
+      ],
+      "locations": [
+        {
+          "file": "commonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/privacylock/DeviceAuthenticator.android.kt",
+          "line": 205
+        }
+      ],
+      "explanation": "BiometricPrompt.authenticate is called without a CryptoObject and no key uses setUserAuthenticationRequired, so access rests on the onAuthenticationSucceeded callback alone. The function also approves outright when the device has no secure lock or no FragmentActivity is found.\ncommonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/privacylock/DeviceAuthenticator.android.kt:205: Event-bound authentication with no CryptoObject."
+    },
+    {
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-CODE-3"
+      ],
+      "maswe": [
+        "MASWE-0044"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 712
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 715
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 718
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 719
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 720
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 724
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 727
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 728
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 731
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 736
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 743
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 744
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 613
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 614
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 615
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 621
+        },
+        {
+          "file": "amethyst/build.gradle.kts",
+          "line": 624
+        },
+        {
+          "file": "quartz/build.gradle.kts",
+          "line": 377
+        },
+        {
+          "file": "commonsUI/build.gradle.kts",
+          "line": 169
+        },
+        {
+          "file": "commonsUI/build.gradle.kts",
+          "line": 213
+        },
+        {
+          "file": "commonsUI/build.gradle.kts",
+          "line": 226
+        },
+        {
+          "file": "desktopApp/build.gradle.kts",
+          "line": 35
+        }
+      ],
+      "explanation": "121 of the declared dependencies with exact versions match no OSV advisory, but 22 declarations have no version Ward can read (see evidence). Check those, and transitive dependencies, with a Gradle-aware scanner. OSV Maven data downloaded 2026-11-28T09:21:03.418Z (published Fri, 27 Nov 2026 10:03:35 GMT).\namethyst/build.gradle.kts:712: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.google.mlkit.language.id)\namethyst/build.gradle.kts:715: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.google.mlkit.translate)\namethyst/build.gradle.kts:718: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.google.mlkit.genai.proofreading)\namethyst/build.gradle.kts:719: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.google.mlkit.genai.prompt)\namethyst/build.gradle.kts:720: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.google.mlkit.genai.rewriting)\namethyst/build.gradle.kts:724: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.google.mlkit.genai.image.description)\namethyst/build.gradle.kts:727: unrecognised: Ward can't read this declaration form: \"playImplementation\"(platform(libs.firebase.bom))\namethyst/build.gradle.kts:728: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.firebase.messaging)\namethyst/build.gradle.kts:731: unrecognised: Ward can't read this declaration form: \"fdroidImplementation\"(libs.unifiedpush)\namethyst/build.gradle.kts:736: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.play.services.cast.framework)\namethyst/build.gradle.kts:743: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.androidx.appfunctions)\namethyst/build.gradle.kts:744: unrecognised: Ward can't read this declaration form: \"playImplementation\"(libs.androidx.appfunctions.service)\namethyst/build.gradle.kts:613: androidx.compose.ui:ui: no version (a BOM or constraint may set it)\namethyst/build.gradle.kts:614: androidx.compose.ui:ui-graphics: no version (a BOM or constraint may set it)\namethyst/build.gradle.kts:615: androidx.compose.ui:ui-tooling-preview: no version (a BOM or constraint may set it)\namethyst/build.gradle.kts:621: androidx.compose.material3:material3: no version (a BOM or constraint may set it)\namethyst/build.gradle.kts:624: androidx.compose.material3:material3-window-size-class: no version (a BOM or constraint may set it)\nquartz/build.gradle.kts:377: unrecognised: Ward can't read this declaration form: \"jvmAndroidTestImplementation\"(testFixtures(project(\":geode\")))\ncommonsUI/build.gradle.kts:169: unrecognised: Ward can't read this declaration: compose.desktop.currentOs)\ncommonsUI/build.gradle.kts:213: unrecognised: Ward can't read this declaration: compose.desktop.currentOs)\ncommonsUI/build.gradle.kts:226: androidx.compose.ui:ui-tooling-preview: no version (a BOM or constraint may set it)\ndesktopApp/build.gradle.kts:35: unrecognised: Ward can't read this declaration: compose.desktop.currentOs)"
+    },
+    {
+      "title": "MASTG-TEST-0393: Use of Unverified App Links",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0029"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 271
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 296
+        }
+      ],
+      "explanation": "Ten https deep-link intent-filters (njump.me, njump.to, iris.to, amethyst.social, communities.buzz.xyz, zap.stream, shosho.live, primal.net, yakihonne.com) have no android:autoVerify=\"true\"; autoVerify appears nowhere in the project.\namethyst/src/main/AndroidManifest.xml:271: https deep link filter for njump.me without autoVerify.\namethyst/src/main/AndroidManifest.xml:296: https deep link filter for amethyst.social invites without autoVerify."
+    },
+    {
+      "title": "MASTG-TEST-0208: Insufficient Key Sizes",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CRYPTO-2"
+      ],
+      "maswe": [
+        "MASWE-0013"
+      ],
+      "locations": [
+        {
+          "file": "commons/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/keystorage/KeyStoreEncryption.kt",
+          "line": 136
+        },
+        {
+          "file": "commons/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/model/preferences/SecretEncryption.android.kt",
+          "line": 137
+        }
+      ],
+      "explanation": "The Android Keystore AES keys that encrypt account secrets and preferences are generated without setKeySize, so the Keystore default of 128 bits applies. MASTG treats 128-bit AES as insufficient.\ncommons/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/keystorage/KeyStoreEncryption.kt:136: AES key spec with no setKeySize: defaults to 128 bits.\ncommons/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/model/preferences/SecretEncryption.android.kt:137: AES key spec with no setKeySize: defaults to 128 bits."
+    },
+    {
+      "title": "MASTG-TEST-0234: Missing Implementation of Server Hostname Verification with SSLSockets",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/ElectrumXClient.kt",
+          "line": 636
+        }
+      ],
+      "explanation": "ElectrumXClient wraps raw sockets with SSLSocketFactory.createSocket (the default factory, or a pinned factory that also trusts all system CAs) and never runs a HostnameVerifier. Any CA-valid certificate for any domain is accepted on a MITM'd path.\nquartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/ElectrumXClient.kt:636: SSLSocket created over a raw socket with no hostname verification."
+    },
+    {
+      "title": "MASTG-TEST-0235: Android App Configurations Allowing Cleartext Traffic",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0026"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/main/res/xml/network_security_config.xml",
+          "line": 11
+        }
+      ],
+      "explanation": "The network security config's base-config permits cleartext traffic for every domain.\namethyst/src/main/res/xml/network_security_config.xml:11: base-config cleartextTrafficPermitted=\"true\""
+    },
+    {
+      "title": "MASTG-TEST-0282: Unsafe Custom Trust Evaluation",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/ElectrumXClient.kt",
+          "line": 694
+        },
+        {
+          "file": "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/ElectrumXClient.kt",
+          "line": 643
+        }
+      ],
+      "explanation": "ElectrumXClient.onionSslFactory uses an X509TrustManager whose checkServerTrusted is empty. It is used as the fallback for .onion servers when the pinned handshake fails; the onion address authenticates the server, which limits impact. NamecoinCoreRpcClient has a second trust-all manager, used only to capture the certificate.\nquartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/ElectrumXClient.kt:694: Empty checkServerTrusted: accepts any certificate.\nquartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/ElectrumXClient.kt:643: Trust-all factory used for the .onion fallback connection."
+    },
+    {
+      "title": "MASTG-TEST-0283: Incorrect Implementation of Server Hostname Verification",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/NamecoinCoreRpcClient.kt",
+          "line": 322
+        },
+        {
+          "file": "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/NamecoinCoreRpcClient.kt",
+          "line": 514
+        }
+      ],
+      "explanation": "With usePinnedTrustStore, NamecoinCoreRpcClient installs a HostnameVerifier that always returns true. The 'pinned' trust store also imports every system CA, so any publicly trusted certificate for any host is accepted. The request carries the user's RPC Basic-auth credentials.\nquartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/NamecoinCoreRpcClient.kt:322: Hostname verifier accepts every hostname.\nquartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/NamecoinCoreRpcClient.kt:514: The 'pinned' trust store also trusts all system CAs."
+    },
+    {
+      "title": "MASTG-TEST-0372: Implicit Intents Used for Internal App Communication",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0032"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt",
+          "line": 70
+        },
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt",
+          "line": 91
+        },
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/PipVideoView.kt",
+          "line": 140
+        }
+      ],
+      "explanation": "The PiP mute and play/pause controls send app-internal broadcasts as implicit intents (action only, no package), and the receiver is registered RECEIVER_EXPORTED. Other apps can therefore receive or spoof these broadcasts.\namethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt:70: Implicit internal broadcast intent with no setPackage.\namethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt:91: Implicit internal broadcast intent with no setPackage.\namethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/PipVideoView.kt:140: The receiver for these internal actions is registered as exported."
+    },
+    {
+      "title": "MASTG-TEST-0381: References to Insecure PendingIntent Creation",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0032"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt",
+          "line": 70
+        },
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt",
+          "line": 91
+        }
+      ],
+      "explanation": "The PiP RemoteAction PendingIntents wrap implicit base intents (no component or package). The mutable reply PendingIntent is a legitimate inline-reply use; all others use FLAG_IMMUTABLE.\namethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt:70: PendingIntent.getBroadcast with an implicit base intent.\namethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt:91: PendingIntent.getBroadcast with an implicit base intent."
+    },
+    {
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "category": "privacy",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-PRIVACY-1"
+      ],
+      "maswe": [
+        "MASWE-0066"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 115
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 119
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 122
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 151
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 163
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 166
+        },
+        {
+          "file": "amethyst/src/main/AndroidManifest.xml",
+          "line": 179
+        },
+        {
+          "file": "amethyst/src/play/AndroidManifest.xml",
+          "line": 10
+        }
+      ],
+      "explanation": "Dangerous (runtime) permissions requested. Check that each is needed for a feature, and that a weaker one (coarse instead of fine location, foreground instead of background) would not do.\namethyst/src/main/AndroidManifest.xml:115: android.permission.READ_EXTERNAL_STORAGE\namethyst/src/main/AndroidManifest.xml:119: android.permission.CAMERA\namethyst/src/main/AndroidManifest.xml:122: android.permission.RECORD_AUDIO\namethyst/src/main/AndroidManifest.xml:151: android.permission.BLUETOOTH_CONNECT\namethyst/src/main/AndroidManifest.xml:163: android.permission.POST_NOTIFICATIONS\namethyst/src/main/AndroidManifest.xml:166: android.permission.ACCESS_COARSE_LOCATION\namethyst/src/main/AndroidManifest.xml:179: android.permission.WRITE_EXTERNAL_STORAGE\namethyst/src/play/AndroidManifest.xml:10: android.permission.ACCESS_LOCAL_NETWORK"
+    },
+    {
+      "title": "MASTG-TEST-0318: References to SDK APIs Known to Handle Sensitive User Data",
+      "category": "privacy",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-PRIVACY-1",
+        "MASVS-PRIVACY-3"
+      ],
+      "maswe": [
+        "MASWE-0073"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/play/java/com/vitorpamplona/amethyst/appfunctions/AmethystAppFunctions.kt",
+          "line": 851
+        }
+      ],
+      "explanation": "The play flavor exposes decrypted NIP-17 DMs, mentions, the follow feed and payment actions to the Google/Gemini system agent through androidx.appfunctions @AppFunction methods, so sensitive user data flows to a third-party SDK. Firebase Analytics collection is disabled.\namethyst/src/play/java/com/vitorpamplona/amethyst/appfunctions/AmethystAppFunctions.kt:851: App function that returns decrypted direct messages to the system AI agent."
+    },
+    {
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "category": "privacy",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-PRIVACY-3"
+      ],
+      "maswe": [
+        "MASWE-0072"
+      ],
+      "locations": [
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/workouts/health/HealthConnectRationaleActivity.kt",
+          "line": 48
+        },
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/workouts/health/HealthConnectRationaleActivity.kt",
+          "line": 58
+        },
+        {
+          "file": "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/workouts/health/HealthConnectRationaleActivity.kt",
+          "line": 59
+        },
+        {
+          "file": "amethyst/src/play/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/settings/LegalSettingsSection.kt",
+          "line": 29
+        },
+        {
+          "file": "amethyst/src/play/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/settings/LegalSettingsSection.kt",
+          "line": 30
+        }
+      ],
+      "explanation": "A privacy policy link or text is in the app. Ward doesn't read the policy: check that it matches what the app collects and the Data safety answers.\namethyst/src/main/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/workouts/health/HealthConnectRationaleActivity.kt:48: privacy policy\namethyst/src/main/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/workouts/health/HealthConnectRationaleActivity.kt:58: privacy policy\namethyst/src/main/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/workouts/health/HealthConnectRationaleActivity.kt:59: privacy policy\namethyst/src/play/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/settings/LegalSettingsSection.kt:29: privacy policy\namethyst/src/play/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/settings/LegalSettingsSection.kt:30: privacy policy"
+    }
+  ],
+  "inspected": [
+    "amethyst/build.gradle.kts",
+    "amethyst/src/fdroid/AndroidManifest.xml",
+    "amethyst/src/fdroid/java/com/vitorpamplona/amethyst/service/notifications/PushMessageReceiver.kt",
+    "amethyst/src/main/AndroidManifest.xml",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/AccountKeyStore.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/AccountSecretsStore.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/Amethyst.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/LocalPreferences.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/connectedApps/consent/SignerConsentNotifier.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/logging/Logging.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/notifications/NotificationRelayService.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/notifications/NotificationUtils.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/notifications/PokeyReceiver.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/notifications/RegisterAccounts.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/PipVideoView.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/pip/VideoPlayerActions.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/service/playback/service/PlaybackService.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/actions/MediaSaverToDisk.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/actions/uploads/VoiceAnonymizer.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/call/CallActivity.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/navigation/AppNavigation.kt",
+    "amethyst/src/main/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/workouts/health/HealthConnectRationaleActivity.kt",
+    "amethyst/src/main/res/xml/file_paths.xml",
+    "amethyst/src/main/res/xml/network_security_config.xml",
+    "amethyst/src/play/AndroidManifest.xml",
+    "amethyst/src/play/java/com/vitorpamplona/amethyst/appfunctions/AmethystAppFunctions.kt",
+    "amethyst/src/play/java/com/vitorpamplona/amethyst/ui/screen/loggedIn/settings/LegalSettingsSection.kt",
+    "baselineprofile/build.gradle.kts",
+    "benchmark/build.gradle.kts",
+    "benchmark/src/main/AndroidManifest.xml",
+    "cli/build.gradle.kts",
+    "cli/src/main/kotlin/com/vitorpamplona/amethyst/cli/Main.kt",
+    "commons/build.gradle.kts",
+    "commons/src/androidMain/AndroidManifest.xml",
+    "commons/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/keystorage/KeyStoreEncryption.kt",
+    "commons/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/model/preferences/SecretEncryption.android.kt",
+    "commons/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/actions/ConcordPinning.kt",
+    "commons/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/model/AccountConcordActions.kt",
+    "commons/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/model/cache/EventCache.kt",
+    "commons/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/model/navigation/uri/UriToRoute.kt",
+    "commons/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/privacylock/DataStorePrivacyLockSettings.kt",
+    "commons/src/jvmAndroid/kotlin/com/vitorpamplona/amethyst/commons/privacylock/PasswordHasher.kt",
+    "commons/src/jvmAndroid/kotlin/com/vitorpamplona/amethyst/commons/service/upload/blossom/bud10/LocalBlossomCacheProbe.kt",
+    "commons/src/jvmMain/kotlin/com/vitorpamplona/amethyst/commons/model/preferences/SecretEncryption.jvm.kt",
+    "commonsUI/build.gradle.kts",
+    "commonsUI/src/androidMain/AndroidManifest.xml",
+    "commonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/actions/uploads/SharedMediaResolver.android.kt",
+    "commonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/components/HideFromScreenshots.android.kt",
+    "commonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/privacylock/DeviceAuthenticator.android.kt",
+    "commonsUI/src/androidMain/kotlin/com/vitorpamplona/amethyst/commons/ui/privacylock/PrivacyLockPrompter.android.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/account/ui/login/KeyTextField.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/account/ui/login/LoginScreen.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/napplet/NappletWebContract.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/ui/components/PromptDialog.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/ui/note/UserProfilePicture.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/ui/privacylock/LockScreen.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/ui/screen/loggedIn/keyBackup/AccountBackupScreen.kt",
+    "commonsUI/src/commonMain/kotlin/com/vitorpamplona/amethyst/commons/ui/screen/loggedIn/settings/PrivacyLockSettingsScreen.kt",
+    "desktopApp/build.gradle.kts",
+    "geode/build.gradle.kts",
+    "gradle/libs.versions.toml",
+    "marmotBench/build.gradle.kts",
+    "marmotQuic/build.gradle.kts",
+    "nappletHost/build.gradle.kts",
+    "nappletHost/src/main/AndroidManifest.xml",
+    "nappletHost/src/main/kotlin/com/vitorpamplona/amethyst/napplethost/BrowserPopups.kt",
+    "nappletHost/src/main/kotlin/com/vitorpamplona/amethyst/napplethost/BrowserWebTools.kt",
+    "nappletHost/src/main/kotlin/com/vitorpamplona/amethyst/napplethost/NappletBrowserActivity.kt",
+    "nappletHost/src/main/kotlin/com/vitorpamplona/amethyst/napplethost/NappletBrowserService.kt",
+    "nappletHost/src/main/kotlin/com/vitorpamplona/amethyst/napplethost/NappletHostActivity.kt",
+    "nappletHost/src/main/kotlin/com/vitorpamplona/amethyst/napplethost/NappletHostService.kt",
+    "nestsClient/build.gradle.kts",
+    "quartz/build.gradle.kts",
+    "quartz/src/androidDeviceTest/AndroidManifest.xml",
+    "quartz/src/androidMain/AndroidManifest.xml",
+    "quartz/src/androidMain/kotlin/com/vitorpamplona/quartz/nip55AndroidSigner/api/foreground/intents/requests/LoginRequest.kt",
+    "quartz/src/androidMain/kotlin/com/vitorpamplona/quartz/nip55AndroidSigner/api/foreground/intents/requests/Nip44EncryptRequest.kt",
+    "quartz/src/commonMain/kotlin/com/vitorpamplona/quartz/nip01Core/store/sqlite/DeletionRequestModule.kt",
+    "quartz/src/commonMain/kotlin/com/vitorpamplona/quartz/nip01Core/store/sqlite/FullTextSearchModule.kt",
+    "quartz/src/commonMain/kotlin/com/vitorpamplona/quartz/nip01Core/store/sqlite/QueryBuilder.kt",
+    "quartz/src/commonMain/kotlin/com/vitorpamplona/quartz/nip01Core/store/sqlite/sql/SqlSelectionBuilder.kt",
+    "quartz/src/commonMain/kotlin/com/vitorpamplona/quartz/nip35Torrents/DefaultTrackers.kt",
+    "quartz/src/commonMain/kotlin/com/vitorpamplona/quartz/utils/Log.kt",
+    "quartz/src/commonMain/kotlin/com/vitorpamplona/quartz/utils/RandomInstance.kt",
+    "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/ElectrumXClient.kt",
+    "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/nip05DnsIdentifiers/namecoin/NamecoinCoreRpcClient.kt",
+    "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/utils/ciphers/AESCBC.jvmAndroid.kt",
+    "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/utils/ciphers/AESGCM.jvmAndroid.kt",
+    "quartz/src/jvmAndroid/kotlin/com/vitorpamplona/quartz/utils/mac/FixedKey.kt",
+    "quic/build.gradle.kts",
+    "quic/src/jvmAndroid/kotlin/com/vitorpamplona/quic/crypto/PlatformCrypto.kt",
+    "relayBench/build.gradle.kts"
+  ]
+}
