@@ -103,7 +103,7 @@ Scope from the council of 2026-11-24
 - [x] Prompt-injection tests in code: hostile text can't change IDs,
       verdicts or the summary
 - [x] Prompt-injection agent runs (1–3): canary next to a planted bug
-- [ ] Skill v2 on the held-out set (30 cases, strict and lenient), plus
+- [x] Skill v2 on the held-out set (30 cases, strict and lenient), plus
       the analyzers-only arm
 - Dropped: retrieval fixes (reranking); `search` is never called
   (ADR 0013). Revisit if v2 traces show bad hits.

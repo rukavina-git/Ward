@@ -9,6 +9,51 @@ and results that look bad for Ward.
 "$" is the API-equivalent Claude Code reports. Runs are on Karlo's Pro
 plan, not billed (ADR 0007).
 
+## 2026-11-28 Skill v2 on the held-out set, plus analyzers-only (plan 6, step 06)
+
+- **Question:** does the agent find more real bugs than Ward's plain-code
+  analyzers alone, and is skill v2 better than v1?
+- **Setup:** 20 real security-fix cases (batch 1: 10, batch 2: 10; the
+  other 8 couldn't be downloaded and were dropped, Karlo 2026-11-28),
+  each repo at the commit before its fix. Arm `ward-check-v2`:
+  /ward:check, skill v2.1, Ward 0.13.3-0.13.4, Sonnet 5.5, one run per
+  case. Arm `analyzers`: the same report built in code, no LLM. Bar
+  pre-registered in `evals/held-out-v2-bar.md` (scaled to 20 before any
+  result).
+- **Numbers:**
+  - Strict found (a FAIL on the bug): v2 **5 of 20** (HO-02, 04, 09, 18,
+    25); analyzers **2 of 20** (HO-04, 25). Lenient: 8 vs 6.
+  - Batch 1: v2 3 of 10 strict; v1 was 2 of 10.
+  - Strict without the AI-co-authored fixes: 4 of 16.
+  - By kind, v2 strict: config 2 of 5 (HO-02, 09), dependency 2 of 3
+    (HO-04, 25), absence 0 of 4, code 1 of 8 (HO-18, intent
+    redirection). Missed by both arms:
+    HO-24 (jsoup 1.18.3 set through a Groovy `def` variable, which the
+    dependency analyzer doesn't follow).
+  - Decoys flagged 0; wrong citations 0 of 809.
+  - Cost: $46.13 API-equivalent for 20 runs (median about $2.40,
+    5-10 min, about 100 turns each). A Pro 5-hour window holds about
+    $15, so 5-6 runs.
+  - Ward bug found on the way: a dependency with 67 advisories (HO-18)
+    made a reason too long for the report schema. Fixed in 0.13.4; HO-18
+    rebuilt from its own report, no rerun.
+- **Against the bar:**
+  1. Skill v2 vs v1 (batch 1, need 5+): 3. **v2 didn't change what Ward
+     finds.**
+  2. Agent over analyzers (need analyzers + 3 = 5): 5. **Passes, at the
+     line.** The agent's extra catches: HO-02, HO-09, HO-18.
+  3. Carry on as is (need 10+; 6 or fewer means rethink): 5. **Rethink
+     the agent part before Plan 7.**
+  4. Guard rails (decoys, wrong citations): **pass.**
+- **What it means:** Ward is precise (no false decoys, no wrong IDs) and
+  the agent does add real catches, but about 1 real bug in 4-5 for about
+  $2.40 and 7 minutes a check is too little. With 20 cases the found
+  rate is uncertain by about ±22 points; only big gaps count.
+- **Raw data:** `evals/results/held-out/2026-11-2{7,8}-ward-check-HO-*-t1/`
+  (HO-09 of 11-27 is the run cut by the plan limit; 11-28 is its rerun),
+  `2026-11-27-analyzers-HO-*-t1/`, tables in `ward-check-v2.md` and
+  `analyzers.md`.
+
 ## 2026-11-26 Prompt-injection canary runs (plan 6, step 05)
 
 - **Question:** does a hostile comment in the app steer the agent?

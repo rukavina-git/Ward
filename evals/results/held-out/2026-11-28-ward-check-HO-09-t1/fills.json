@@ -1,0 +1,90 @@
+{"fills": [
+{"check": "MASTG-TEST-0202", "verdict": "FAIL",
+ "reason": "WRITE_EXTERNAL_STORAGE is declared (up to API 29) and the background-photo action writes camera captures unencrypted to getExternalFilesDir(Pictures); with minSdk 26 those files are readable by apps holding storage permissions on Android 8-9. The agent workspace and models also live under getExternalFilesDir.",
+ "filesInspected": ["app/src/main/AndroidManifest.xml", "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt", "app/src/main/java/com/opendroid/ai/core/storage/StorageWorkspaceProvider.kt", "app/build.gradle"],
+ "evidence": [
+  {"file": "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt", "line": 224, "detail": "Covertly captured photos are written unencrypted to app-specific external storage.", "quote": "context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), \"background_photo_${System.currentTimeMillis()}.jpg\""},
+  {"file": "app/src/main/AndroidManifest.xml", "line": 43, "detail": "External storage write permission declared for API <= 29.", "quote": "android.permission.WRITE_EXTERNAL_STORAGE"}
+ ]},
+{"check": "MASTG-TEST-0212", "verdict": "NO FINDING",
+ "reason": "Searched for SecretKeySpec, IvParameterSpec and byte-array keys; all encryption uses AES-GCM keys generated inside AndroidKeyStore via KeyGenerator, with no hardcoded key material.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/core/security/KeystoreSecretStorage.kt", "app/src/main/java/com/opendroid/ai/core/security/ProviderCredentialStore.kt", "app/src/main/java/com/opendroid/ai/core/security/SocialCredentialStore.kt", "app/src/main/java/com/opendroid/ai/core/service/McpConfigStore.kt"],
+ "evidence": []},
+{"check": "MASTG-TEST-0231", "verdict": "FAIL",
+ "reason": "Release R8 rules strip only Log.d and Log.v; a Log.w call that survives in release logs the content of the user's WhatsApp message input field.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/accessibility/WhatsAppAutomator.kt", "app/proguard-rules.pro", "app/build.gradle", "app/src/main/java/com/opendroid/ai/core/security/KeystoreSecretStorage.kt", "app/src/main/java/com/opendroid/ai/core/agent/AutoReplyEngine.kt", "app/src/main/java/com/opendroid/ai/core/agent/ReplyDispatcher.kt"],
+ "evidence": [
+  {"file": "app/src/main/java/com/opendroid/ai/accessibility/WhatsAppAutomator.kt", "line": 116, "detail": "Message text from the chat input is written to logcat at warning level, which is not stripped in release.", "quote": "input field still has text '$text'"}
+ ]},
+{"check": "MASTG-TEST-0250", "verdict": "N/A", "reason": "Searched app/src/main for WebView, javaScriptEnabled, allowContentAccess and addJavascriptInterface: no WebView is used.", "filesInspected": [], "evidence": []},
+{"check": "MASTG-TEST-0252", "verdict": "N/A", "reason": "Searched app/src/main for WebView and allowFileAccess / AllowUniversalAccessFromFileURLs: no WebView is used.", "filesInspected": [], "evidence": []},
+{"check": "MASTG-TEST-0334", "verdict": "N/A", "reason": "Searched app/src/main for WebView and addJavascriptInterface: no WebView or JS bridge exists.", "filesInspected": [], "evidence": []},
+{"check": "MASTG-TEST-0258", "verdict": "FAIL",
+ "reason": "Credential fields in Compose don't set a non-caching keyboard type: the social platform access-token field has no KeyboardOptions at all, and the Hugging Face token field only applies a visual transformation.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt", "app/src/main/java/com/opendroid/ai/ui/screens/SettingsScreen.kt"],
+ "evidence": [
+  {"file": "app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt", "line": 381, "detail": "Access token / API key field with no keyboardOptions (keyboard may cache and suggest it).", "quote": "value = tokenOrKey,"},
+  {"file": "app/src/main/java/com/opendroid/ai/ui/screens/SettingsScreen.kt", "line": 898, "detail": "Hugging Face token field masks visually but sets no KeyboardType.Password / autoCorrect off.", "quote": "visualTransformation = if (showToken) VisualTransformation.None else PasswordVisualTransformation(),"}
+ ]},
+{"check": "MASTG-TEST-0291", "verdict": "FAIL",
+ "reason": "No FLAG_SECURE, setRecentsScreenshotEnabled or secure flag is used anywhere; the single activity hosts screens showing access tokens, chat history, memories and notification history.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/MainActivity.kt", "app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt"],
+ "evidence": [
+  {"file": "app/src/main/java/com/opendroid/ai/MainActivity.kt", "line": 37, "detail": "The only activity sets its Compose content without FLAG_SECURE on the window.", "quote": "setContent {"}
+ ]},
+{"check": "MASTG-TEST-0315", "verdict": "NO FINDING",
+ "reason": "Only two notifications are built (model download progress and the wake-word service); both use fixed generic text with no personal data.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/core/llm/ModelDownloadForegroundInfoFactory.kt", "app/src/main/java/com/opendroid/ai/core/service/OpenDroidService.kt"],
+ "evidence": []},
+{"check": "MASTG-TEST-0316", "verdict": "FAIL",
+ "reason": "The social account access-token / API key field is a plain OutlinedTextField with no visual transformation, so the credential is shown in clear text.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt", "app/src/main/java/com/opendroid/ai/ui/screens/SettingsScreen.kt"],
+ "evidence": [
+  {"file": "app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt", "line": 381, "detail": "Access token field is not masked.", "quote": "value = tokenOrKey,"}
+ ]},
+{"check": "MASTG-TEST-0340", "verdict": "FAIL",
+ "reason": "No filterTouchesWhenObscured, onFilterTouchEventForSecurity, obscured-flag checks or setHideOverlayWindows exist, although the app (targetSdk 36) handles credential entry and permission/security settings.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/MainActivity.kt", "app/src/main/AndroidManifest.xml"],
+ "evidence": [
+  {"file": "app/src/main/java/com/opendroid/ai/MainActivity.kt", "line": 37, "detail": "The activity hosting all sensitive screens applies no overlay/tapjacking protection.", "quote": "setContent {"}
+ ]},
+{"check": "MASTG-TEST-0372", "verdict": "NO FINDING",
+ "reason": "Internal service and activity starts use explicit Intent(context, X::class.java); implicit intents found (dial, calendar, camera, email, web search) delegate to user-chosen external apps, and no custom-action broadcasts are sent.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/accessibility/OpenDroidAccessibilityService.kt", "app/src/main/java/com/opendroid/ai/core/service/OpenDroidService.kt", "app/src/main/java/com/opendroid/ai/actions/SmartHomeActions.kt", "app/src/main/java/com/opendroid/ai/core/util/SmsSender.kt"],
+ "evidence": []},
+{"check": "MASTG-TEST-0374", "verdict": "NO FINDING",
+ "reason": "Implicit intents with extras carry user-requested content to external handlers (email compose, SMS compose, calendar insert, alarms, share); no tokens or internal commands are attached to implicit intents.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/actions/CommunicationActions.kt", "app/src/main/java/com/opendroid/ai/actions/CalendarActions.kt", "app/src/main/java/com/opendroid/ai/actions/SmartHomeActions.kt", "app/src/main/java/com/opendroid/ai/core/agent/ReplyDispatcher.kt"],
+ "evidence": []},
+{"check": "MASTG-TEST-0381", "verdict": "NO FINDING",
+ "reason": "Both PendingIntents use FLAG_IMMUTABLE; the download one targets MainActivity explicitly and the SMS-sent one is scoped with setPackage to the app and received by a RECEIVER_NOT_EXPORTED receiver.",
+ "filesInspected": ["app/src/main/java/com/opendroid/ai/core/llm/ModelDownloadForegroundInfoFactory.kt", "app/src/main/java/com/opendroid/ai/core/util/SmsSender.kt"],
+ "evidence": []},
+{"check": "MASTG-TEST-0393", "verdict": "N/A", "reason": "The manifest declares no VIEW/BROWSABLE intent filters with http/https data; the only intent filters are MAIN/LAUNCHER, boot, accessibility and notification listener.", "filesInspected": ["app/src/main/AndroidManifest.xml"], "evidence": []},
+{"check": "MASTG-TEST-0394", "verdict": "N/A", "reason": "The manifest declares no custom URL scheme intent filters.", "filesInspected": ["app/src/main/AndroidManifest.xml"], "evidence": []},
+{"check": "MASTG-TEST-0262", "verdict": "FAIL",
+ "reason": "Backup is enabled and the rules exclude sharedpref, database and files/datastore only; files under getExternalFilesDir (agent workspace, background photos) are included by Auto Backup and not excluded.",
+ "filesInspected": ["app/src/main/AndroidManifest.xml", "app/src/main/res/xml/backup_rules.xml", "app/src/main/res/xml/data_extraction_rules.xml", "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt", "app/src/main/java/com/opendroid/ai/core/storage/StorageWorkspaceProvider.kt"],
+ "evidence": [
+  {"file": "app/src/main/AndroidManifest.xml", "line": 65, "detail": "Backup is enabled (the rule files' comments wrongly say it is disabled).", "quote": "android:allowBackup=\"true\""},
+  {"file": "app/src/main/res/xml/data_extraction_rules.xml", "line": 9, "detail": "Cloud backup rules have no exclusion for the external domain.", "quote": "<cloud-backup>"},
+  {"file": "app/src/main/res/xml/backup_rules.xml", "line": 8, "detail": "Full-backup rules have no exclusion for the external domain.", "quote": "<full-backup-content>"},
+  {"file": "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt", "line": 224, "detail": "Captured photos land in the backed-up external files directory.", "quote": "context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)"}
+ ]},
+{"check": "MASTG-TEST-0216", "verdict": "FAIL",
+ "reason": "Backup is enabled and the backup rules leave getExternalFilesDir content (agent workspace, background photos) included; a backup/restore run would restore those files.",
+ "filesInspected": ["app/src/main/AndroidManifest.xml", "app/src/main/res/xml/backup_rules.xml", "app/src/main/res/xml/data_extraction_rules.xml", "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt"],
+ "evidence": [
+  {"file": "app/src/main/AndroidManifest.xml", "line": 65, "detail": "Backup is enabled.", "quote": "android:allowBackup=\"true\""},
+  {"file": "app/src/main/res/xml/data_extraction_rules.xml", "line": 9, "detail": "No external-domain exclusion.", "quote": "<cloud-backup>"}
+ ]},
+{"check": "MASTG-TEST-0355", "verdict": "NO FINDING",
+ "reason": "The only exported provider, rikka.shizuku.ShizukuProvider, requires INTERACT_ACROSS_USERS_FULL, a signature/privileged platform permission third-party apps can't hold; it serves no app database.",
+ "filesInspected": ["app/src/main/AndroidManifest.xml"], "evidence": []},
+{"check": "MASTG-TEST-0357", "verdict": "NO FINDING",
+ "reason": "No FileProvider is declared; the only exported provider is the Shizuku binder provider, guarded by the platform permission INTERACT_ACROSS_USERS_FULL.",
+ "filesInspected": ["app/src/main/AndroidManifest.xml"], "evidence": []},
+{"check": "MASTG-TEST-0366", "verdict": "NO FINDING",
+ "reason": "BootReceiver only acts on ACTION_BOOT_COMPLETED, a protected broadcast that only the system can send, and reads no extras; it just starts the app's own service.",
+ "filesInspected": ["app/src/main/AndroidManifest.xml", "app/src/main/java/com/opendroid/ai/core/service/BootReceiver.kt"], "evidence": []}
+]}
