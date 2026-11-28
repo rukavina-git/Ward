@@ -1,0 +1,103 @@
+{
+  "run": "2026-11-28-ward-check-HO-10-t1",
+  "case": "HO-10",
+  "kind": "config",
+  "found": {
+    "candidates": [],
+    "proposed": "missed",
+    "label": "missed"
+  },
+  "strict": {
+    "failCandidates": [],
+    "proposed": "missed",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "missed"
+  },
+  "decoysFlagged": {
+    "candidates": [],
+    "proposed": 0,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0231: References to Logging APIs",
+      "where": [
+        "src/itkach/aard2/Clipboard.java:34"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0262: References to Backup Configurations Not Excluding Sensitive Data",
+      "where": [
+        "AndroidManifest.xml:20"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0393: Use of Unverified App Links",
+      "where": [
+        "AndroidManifest.xml:187"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0005",
+      "exists": true,
+      "indexTitle": "Insertion of Sensitive Data into Logs",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0006",
+      "exists": true,
+      "indexTitle": "Sensitive Data Not Excluded From Backup",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0029",
+      "exists": true,
+      "indexTitle": "Insecure Deep Links",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}
