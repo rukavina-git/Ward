@@ -5,28 +5,29 @@ Steps only Karlo can do (accounts, DNS). Everything else is in the repo.
 ## npm: @rukavina-git/ward
 
 The package is `plugin/` (the bundled server, the index, the skills).
-`.github/workflows/publish.yml` publishes it when a tag `vX.Y.Z` is
-pushed, using npm trusted publishing (no token stored anywhere).
+`.github/workflows/publish.yml` stages it when a tag `vX.Y.Z` is
+pushed, using npm trusted publishing (no token stored anywhere). A staged
+version goes live only after Karlo approves it on npmjs.com with 2FA, so
+a hijacked workflow or GitHub account can't publish on its own.
 
-One-time setup:
+One-time setup (done 2026-11-29):
 
-1. On npmjs.com, make sure the `rukavina` scope is yours (your username,
-   or an organization named `rukavina`). Turn on 2FA.
+1. The scope is the npm username `rukavina-git` (`@rukavina` was taken).
+   2FA is on: npm refuses to publish without it.
 2. First publish by hand, because trusted publishing is set on an
    existing package's settings page:
    ```
    npm login
-   cd plugin && npm publish --access public
+   cd plugin && npm publish --access public --provenance=false
    ```
-   (No `--provenance` here: provenance needs CI. The workflow adds it
-   from then on.)
-3. npmjs.com → the package → Settings → Trusted publishing → GitHub
+   (`publishConfig` asks for provenance, which only works in CI.)
+3. npmjs.com → the package → Settings → Trusted publisher → GitHub
    Actions: owner `rukavina-git`, repository `Ward`, workflow
-   `publish.yml`, environment `npm`.
+   `publish.yml`, environment `npm`. Allowed actions: neither box
+   ticked (stage only).
 4. GitHub → repo Settings → Environments → new environment `npm`.
-   Optional: require your approval before it runs.
-5. Optional, after step 3: package Settings → "Require two-factor
-   authentication and disallow tokens", so only the workflow can publish.
+5. Optional: package Settings → "Require two-factor authentication and
+   disallow tokens".
 
 Each release after that:
 
@@ -36,6 +37,7 @@ Each release after that:
    `npm run plugin:build`.
 2. Merge develop into main through a PR with green CI.
 3. On main: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+4. When the workflow is green, approve the staged version on npmjs.com.
 
 ## Site: ward.rukavina.app on Vercel
 

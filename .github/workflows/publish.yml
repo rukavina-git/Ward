@@ -1,9 +1,10 @@
 name: Publish
 
-# Publishes plugin/ to npm as @rukavina-git/ward when a version tag is pushed
-# (git tag v0.17.0 && git push origin v0.17.0). npm trusted publishing:
-# no token in the repo; npm checks this workflow's OIDC identity and adds
-# a provenance statement. Setup steps: docs/release.md.
+# Stages plugin/ on npm as @rukavina-git/ward when a version tag is pushed
+# (git tag v0.17.0 && git push origin v0.17.0); it goes live once approved
+# on npmjs.com. npm trusted publishing: no token in the repo; npm checks
+# this workflow's OIDC identity and adds a provenance statement. Setup
+# steps: docs/release.md.
 
 on:
   push:
@@ -45,5 +46,7 @@ jobs:
         run: |
           want="v$(node -p "require('./plugin/package.json').version")"
           test "$GITHUB_REF_NAME" = "$want" || { echo "tag $GITHUB_REF_NAME, package $want"; exit 1; }
-      - run: npm publish --provenance --access public
+      # Staged: the version waits on npmjs.com until Karlo approves it
+      # with 2FA. The trusted publisher may stage only, not publish.
+      - run: npm stage publish --provenance --access public
         working-directory: plugin
