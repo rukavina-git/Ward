@@ -107,13 +107,18 @@ Scope from the council of 2026-11-24
       the analyzers-only arm
 - Dropped: retrieval fixes (reranking); `search` is never called
   (ADR 0013). Revisit if v2 traces show bad hits.
+- Outcome: strict 5 of 20 vs analyzers 2 of 20; rethink the agent. Owner
+  (2026-11-29): Ward 1.0 ships without the agent and without privacy;
+  both move to Ward 2.0 (ADR 0015).
 
-## Plan 7: privacy and GDPR module
-Learn: adding a knowledge domain, and where model judgement is needed.
-- [ ] Sources and licences (GDPR, Android privacy docs, Data Safety)
-- [ ] Checks and analyzers: permissions, SDK list, consent before
-      analytics, Data Safety CSV diff
-- [ ] Planted issues in the example app; evals for the module
+## Plan 7: Ward 1.0, free checks only (ADR 0015)
+Learn: when to cut an AI part, and shipping what the numbers support.
+- [x] `/ward:check` runs plain-code checks only (skill v3.0); agent skill
+      archived in prompts/ward-check-agent/
+- [ ] Plain-code checks for the gaps both arms missed: Groovy `def`
+      version variables (HO-24), WebView debugging in code (HO-10),
+      FileProvider path "." (HO-20); scored on the 20 as "seen cases"
+- [ ] Summary wording: "pending" reads as "review by hand"
 
 ## Plan 8: triage UI
 Learn: local tools that are safe by design.
@@ -123,16 +128,28 @@ Learn: local tools that are safe by design.
 - [ ] .ward/decisions.json; reruns show new or changed items; /ward:fix
 
 ## Plan 9: website and v1 release
-- [ ] Final eval, cut to fit a Pro plan (Karlo, 2026-11-28): ward-check
-      plus analyzers-only, on a small sample, one trial. Not all four
-      setups x 3 trials (about 360 agent runs at ~$2.50 API-equivalent
-      each; weeks of limits shared with other projects)
+- [ ] Final eval: the analyzers on the 20 held-out cases and the example
+      app (free, no agent runs; ADR 0015). The agent numbers from Plan 6
+      are published beside it as the 2.0 baseline
 - [ ] Static site: landing, demo video or slideshow of a real run,
       2-minute install guide, in-browser search, sample report, eval page
       with traces
 - [ ] (me) Deploy, DNS for ward.rukavina.app
 - [ ] Publish the plugin (npm, trusted publishing); weekly source-update job
 - [ ] Case study on rukavina.app
+
+## Ward 2.0 (ADR 0015)
+Everything here builds on what's kept: Plan 6 results, the council of
+2026-11-28, the archived agent skill, 8 unseen held-out cases.
+- [ ] Agent, focused hunts: exported components → intent handling, file
+      paths, WebView, backup rules; each with a turn budget. Built on
+      planted bugs in the example app; stop if they miss those
+- [ ] Batch 3: about 8 new held-out cases. Pass: hunts find at least 2
+      of 8 the free checks miss, no wrong citations. Otherwise drop the
+      agent and say so on the site
+- [ ] Privacy and GDPR module: sources and licences, permissions, SDK
+      list, consent before analytics, Data Safety CSV diff, planted
+      issues and evals
 
 ## Later
 - v2 or v3: direct Claude API work (streaming, prompt caching, batches),

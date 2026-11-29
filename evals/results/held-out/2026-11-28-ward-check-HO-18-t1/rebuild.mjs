@@ -1,3 +1,4 @@
+/* global console */
 // Rebuilds HO-18's report after the dependency reason fix (no agent rerun).
 // Only the analyzer-written reason of MASTG-TEST-0272 changes: its advisory
 // list is cut to the first 10 plus "and N more (see advisories)", exactly as

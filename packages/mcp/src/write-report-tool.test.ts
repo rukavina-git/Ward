@@ -207,12 +207,8 @@ describe("the check skill", () => {
     const named = new Set(
       [...skill.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map((m) => m[1]),
     );
-    expect([...named].sort()).toEqual([
-      "check_report",
-      "get_check",
-      "report_skeleton",
-      "write_report",
-    ]);
+    // Ward 1.0 (ADR 0015): the skill only writes the report and explains checks.
+    expect([...named].sort()).toEqual(["get_check", "write_report"]);
     for (const n of [...named, "search"]) expect(tools).toContain(n);
   });
 });

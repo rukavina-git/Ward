@@ -1,6 +1,9 @@
 # Council: rethink the agent part (2026-11-28)
 
-Decision: **Owner: pending.**
+Decision: **Owner (2026-11-29): neither now.** Ward 1.0 ships without the
+agent and without privacy; the council's plan (analyzers first, focused
+hunts, batch 3 with a pass line of 2 of 8) moves to Ward 2.0. The
+analyzer gaps (HO-10/20/24) stay in 1.0. ADR 0015.
 
 ## Brief
 

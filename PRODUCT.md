@@ -1,7 +1,9 @@
 # Product
 
 Decided by council and owner on 2026-11-21:
-docs/council/2026-11-21-product-scope.md, ADR 0001.
+docs/council/2026-11-21-product-scope.md, ADR 0001. Scope of 1.0 cut on
+2026-11-29 (ADR 0015): free checks only; the agent and privacy move to
+Ward 2.0.
 
 ## What Ward is
 
@@ -75,11 +77,12 @@ published.
 
 ## How a run works
 
-1. `/ward:check`: the user picks areas (all, a module, or one MASVS group
-   such as NETWORK).
+1. `/ward:check`: the user picks areas (all, or one MASVS group such as
+   NETWORK).
 2. Local analyzers read the facts that have exact answers: merged manifest,
-   network security config, targetSdk, dependencies. The agent gets
-   checklist items and sources from Ward's MCP tools and inspects the code.
+   network security config, build config, dependencies, must-exist items.
+   In 1.0 every other check stays open for a person to review (ADR 0015);
+   in 2.0 the agent reads code for focused hunts.
 3. The report is saved as JSON in `.ward/` and rendered as HTML.
 4. `/ward:review` opens the report in the browser. It's served by a local
    server that only listens on the user's own machine. The user
@@ -90,8 +93,9 @@ published.
 
 ## Modules
 
-- **v1:** security first (MASVS v2.1, MASTG v2.0), then privacy and GDPR.
-  v1 is released publicly only once both are in.
+- **1.0:** security (MASVS v2.1, MASTG v2.0), plain-code checks only.
+- **2.0:** the agent (focused hunts, if they pass their bar), privacy and
+  GDPR (ADR 0015).
 - **Later:** Play policy (plain-code checks where possible), licences (via
   existing tools), targetSdk bump, iOS, web.
 - Users pick modules and MASVS groups per run.
