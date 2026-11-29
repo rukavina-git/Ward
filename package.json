@@ -38,7 +38,8 @@
     "eval:proxy": "npm run -s build -w @ward/report -w @ward/evals && node evals/dist/proxy-cli.js",
     "eval:score-heldout": "npm run -s build -w @ward/core -w @ward/evals && node evals/dist/held-out-score-cli.js",
     "prompts:sync": "for s in check review fix; do mkdir -p plugin/skills/$s && cp prompts/ward-$s/SKILL.md plugin/skills/$s/SKILL.md; done",
-    "plugin:build": "node scripts/build-plugin.mjs"
+    "plugin:build": "node scripts/build-plugin.mjs",
+    "site:build": "npm run -s build && node site/build.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

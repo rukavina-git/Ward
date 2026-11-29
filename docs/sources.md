@@ -39,3 +39,7 @@ Code dependencies of the analyzers (plan 4 step 04), shipped in
 `@ward/analyzers`:
 - `saxes` 6.0.0 (ISC), XML parser with line numbers, with `xmlchars`
   (MIT).
+
+Site fonts (`site/src/fonts`, Plan 9): Geist and Geist Mono, SIL Open
+Font License 1.1 (licence shipped beside the files). Fonts only; the
+OFL allows bundling them with the site.

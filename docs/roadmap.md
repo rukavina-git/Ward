@@ -137,9 +137,11 @@ Learn: local tools that are safe by design.
 - [ ] Final eval: the analyzers on the 20 held-out cases and the example
       app (free, no agent runs; ADR 0015). The agent numbers from Plan 6
       are published beside it as the 2.0 baseline
-- [ ] Static site: landing, demo video or slideshow of a real run,
-      2-minute install guide, in-browser search, sample report, eval page
-      with traces
+- [x] Design pass (2026-11-29): developer-tool standard look for the
+      report and site, recorded in DESIGN.md; `npm run site:build`
+      builds landing, install, sample report, eval and search
+- [ ] Static site, still to do: demo video or slideshow (the landing
+      shows the real summary for now) and eval traces
 - [ ] (me) Deploy, DNS for ward.rukavina.app
 - [ ] Publish the plugin (npm, trusted publishing); weekly source-update job
 - [ ] Case study on rukavina.app
