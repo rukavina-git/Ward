@@ -1,0 +1,506 @@
+{
+  "run": "2026-11-29-analyzers-HO-13-t2",
+  "case": "HO-13",
+  "kind": "code",
+  "found": {
+    "candidates": [],
+    "proposed": "missed",
+    "label": "missed"
+  },
+  "strict": {
+    "failCandidates": [],
+    "proposed": "missed",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "missed"
+  },
+  "decoysFlagged": {
+    "candidates": [],
+    "proposed": 0,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0355: References to Unauthorized Database Access through Content Providers",
+      "where": [
+        "AnkiDroid/src/main/AndroidManifest.xml:708"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0357: References to Oversharing of File-Based Content Providers",
+      "where": [
+        "AnkiDroid/src/main/AndroidManifest.xml:708",
+        "AnkiDroid/src/main/res/xml/filepaths.xml:4",
+        "AnkiDroid/src/main/res/xml/filepaths.xml:5"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "where": [
+        "AnkiDroid/src/main/AndroidManifest.xml:108",
+        "AnkiDroid/src/main/AndroidManifest.xml:111",
+        "AnkiDroid/src/main/AndroidManifest.xml:308",
+        "AnkiDroid/src/main/AndroidManifest.xml:328",
+        "AnkiDroid/src/main/AndroidManifest.xml:370",
+        "AnkiDroid/src/main/AndroidManifest.xml:407",
+        "AnkiDroid/src/main/AndroidManifest.xml:419",
+        "AnkiDroid/src/main/AndroidManifest.xml:691"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 3,
+      "title": "MASTG-TEST-0366: Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality",
+      "where": [
+        "AnkiDroid/src/main/AndroidManifest.xml:518",
+        "AnkiDroid/src/main/AndroidManifest.xml:539",
+        "AnkiDroid/src/main/AndroidManifest.xml:624"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 4,
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "where": [
+        "gradle/libs.versions.toml:97",
+        "AnkiDroid/build.gradle:559",
+        "anki-common/build.gradle.kts:31",
+        "api/build.gradle.kts:56",
+        "AnkiDroid/build.gradle:500",
+        "AnkiDroid/build.gradle:501",
+        "AnkiDroid/build.gradle:502",
+        "AnkiDroid/build.gradle:543",
+        "AnkiDroid/build.gradle:548",
+        "AnkiDroid/build.gradle:549",
+        "AnkiDroid/build.gradle:550",
+        "AnkiDroid/build.gradle:551",
+        "AnkiDroid/build.gradle:563",
+        "AnkiDroid/build.gradle:564",
+        "baselineprofile/build.gradle.kts:69",
+        "common/android/build.gradle.kts:25",
+        "libanki/build.gradle.kts:23",
+        "widgets/build.gradle.kts:25"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 5,
+      "title": "MASTG-TEST-0235: Android App Configurations Allowing Cleartext Traffic",
+      "where": [
+        "AnkiDroid/src/main/res/xml/network_security_config.xml:3"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 6,
+      "title": "MASTG-TEST-0285: Outdated Android Version Allowing Trust in User-Provided CAs",
+      "where": [
+        "AnkiDroid/src/main/res/xml/network_security_config.xml:11"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 7,
+      "title": "MASTG-TEST-0286: Network Security Configuration Allowing Trust in User-Provided CAs",
+      "where": [
+        "AnkiDroid/src/main/res/xml/network_security_config.xml:11"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 8,
+      "title": "MASTG-TEST-0227: Debugging Enabled for WebViews",
+      "where": [
+        "AnkiDroid/src/main/java/com/ichi2/anki/AnkiDroidApp.kt:173",
+        "AnkiDroid/src/main/java/com/ichi2/anki/preferences/DeveloperOptionsFragment.kt:211",
+        "AnkiDroid/src/main/java/com/ichi2/utils/WebViewUtils.kt:227",
+        "AnkiDroid/src/main/java/com/ichi2/utils/WebViewUtils.kt:229"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 9,
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "where": [
+        "AnkiDroid/src/main/AndroidManifest.xml:29",
+        "AnkiDroid/src/main/AndroidManifest.xml:33",
+        "AnkiDroid/src/main/AndroidManifest.xml:41"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 10,
+      "title": "MASWE-0073: Inadequate Data Collection Declarations",
+      "where": [
+        "AnkiDroid/src/main/res/values/constants.xml:132"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 11,
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "where": [
+        "AnkiDroid/src/main/java/com/ichi2/anki/account/LoggedInFragment.kt:70",
+        "AnkiDroid/src/main/java/com/ichi2/anki/account/LoggedInFragment.kt:99",
+        "AnkiDroid/src/main/java/com/ichi2/anki/account/LoggedInFragment.kt:100",
+        "AnkiDroid/src/main/java/com/ichi2/anki/account/LoggedInFragment.kt:101",
+        "AnkiDroid/src/main/java/com/ichi2/anki/account/LoginFragment.kt:194"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 12,
+      "title": "MASTG-TEST-0216: Sensitive Data Not Excluded From Backup",
+      "where": [
+        "AnkiDroid/src/main/AndroidManifest.xml:90"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 13,
+      "title": "MASTG-TEST-0262: References to Backup Configurations Not Excluding Sensitive Data",
+      "where": [
+        "AnkiDroid/src/main/AndroidManifest.xml:90"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASVS-CODE-3",
+      "exists": true,
+      "indexTitle": "The app only uses software components without known vulnerabilities.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASWE-0044",
+      "exists": true,
+      "indexTitle": "Dependencies with Known Vulnerabilities",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASWE-0026",
+      "exists": true,
+      "indexTitle": "Network Traffic Not Encrypted",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-PLATFORM-2",
+      "exists": true,
+      "indexTitle": "The app uses WebViews securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-RESILIENCE-4",
+      "exists": true,
+      "indexTitle": "The app implements anti-dynamic analysis techniques.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASWE-0063",
+      "exists": true,
+      "indexTitle": "Debug Mechanisms Not Disabled",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASWE-0066",
+      "exists": true,
+      "indexTitle": "Inadequate Permission Management",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 10,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 10,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 10,
+      "id": "MASWE-0073",
+      "exists": true,
+      "indexTitle": "Inadequate Data Collection Declarations",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 11,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 11,
+      "id": "MASWE-0072",
+      "exists": true,
+      "indexTitle": "Inadequate Privacy Policy",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 12,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 12,
+      "id": "MASWE-0006",
+      "exists": true,
+      "indexTitle": "Sensitive Data Not Excluded From Backup",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 13,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 13,
+      "id": "MASWE-0006",
+      "exists": true,
+      "indexTitle": "Sensitive Data Not Excluded From Backup",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}

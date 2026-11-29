@@ -536,6 +536,9 @@ describe("analyzeDependencies", () => {
     expect(r.modules).toEqual(["", "app", "sync"]);
     // Compose UI libraries come from the BOM: MANUAL for the rest.
     expect(r.verdicts.at(-1)?.verdict).toBe("MANUAL");
+    // The verdicts merge into one reason: the data date is said once.
+    const all = r.verdicts.map((v) => v.reason).join(" ");
+    expect(all.match(/OSV Maven data downloaded/g)).toHaveLength(1);
   });
 
   it("names 10 advisories in the reason and counts the rest", async () => {

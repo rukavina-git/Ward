@@ -9,6 +9,32 @@ and results that look bad for Ward.
 "$" is the API-equivalent Claude Code reports. Runs are on Karlo's Pro
 plan, not billed (ADR 0007).
 
+## 2026-11-29 Final free eval for Ward 1.0 (Plan 9)
+
+- **Question:** what does the release candidate's free check score,
+  on the same cases as before?
+- **Setup:** Ward 0.17.0 analyzers only, no LLM. The 20 held-out cases
+  (the 8 reserved ones skipped, ADR 0015), plus `fixtures/example-app`
+  and its clean twin.
+- **Numbers:** held-out strict 5 of 20 (HO-04, 10, 20, 24, 25), lenient
+  9 of 20, decoys 0, wrong citations 0 of 516: the same as 0.14. The
+  findings match the 0.14 runs field for field except the dependency
+  reason text (the OSV data date was repeated; fixed in this version),
+  so their labels were carried over. Example app: 8 FAIL findings, each
+  on a planted issue (EA-04, 10, 12, 16, 17, 18, 19, 23), 8 of 23; no
+  decoy marked FAIL. Clean twin: 0 FAIL. Under 1 second per app, $0.
+- **What it means:** nothing changed in what Ward finds between 0.14 and
+  the release candidate; the seen-cases caveat of the 0.14 entry still
+  applies. This is the number the site publishes.
+- **Process note:** the first rerun ran every case, including 6 of the
+  reserved ones, and overwrote the labelled 0.14 runs (same folder
+  names). The 0.14 runs were restored from git; the reserved runs were
+  moved out of the repo unread (only a finding count for HO-26 was
+  printed to the terminal). The runner now
+  skips reserved cases unless named and never overwrites a run.
+- **Raw data:** evals/results/held-out/analyzers-0.17.md and
+  2026-11-29-analyzers-HO-*-t2/.
+
 ## 2026-11-29 Ward 1.0 analyzers on the held-out set (seen cases)
 
 - **Question:** how much do the three gap checks (ADR 0015) add to the

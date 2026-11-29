@@ -134,14 +134,15 @@ Learn: local tools that are safe by design.
 - [x] .ward/decisions.json; reruns show new or changed items; /ward:fix
 
 ## Plan 9: website and v1 release
-- [ ] Final eval: the analyzers on the 20 held-out cases and the example
+- [x] Final eval: the analyzers on the 20 held-out cases and the example
       app (free, no agent runs; ADR 0015). The agent numbers from Plan 6
-      are published beside it as the 2.0 baseline
+      are published beside it as the 2.0 baseline. Done 2026-11-29 on
+      0.17.0: 5 of 20 strict, same as 0.14 (docs/measurements.md)
 - [x] Design pass (2026-11-29): developer-tool standard look for the
       report and site, recorded in DESIGN.md; `npm run site:build`
       builds landing, install, sample report, eval and search
-- [ ] Static site, still to do: demo video or slideshow (the landing
-      shows the real summary for now) and eval traces
+- [x] Static site: demo page (a real run, generated at build time) and
+      eval traces (each case links to its run folder and fix commit)
 - [ ] (me) Deploy, DNS for ward.rukavina.app
 - [ ] Publish the plugin (npm, trusted publishing); weekly source-update job
 - [ ] Case study on rukavina.app

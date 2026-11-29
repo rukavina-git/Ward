@@ -13,6 +13,7 @@
  */
 import {
   copyFileSync,
+  readdirSync,
   cpSync,
   mkdirSync,
   mkdtempSync,
@@ -58,6 +59,53 @@ const report = JSON.parse(
   readFileSync(path.join(app, ".ward/report.json"), "utf8"),
 );
 const reportHtml = readFileSync(path.join(app, ".ward/report.html"), "utf8");
+
+// The demo's later steps, on the same app: decisions as /ward:review
+// saves them, the review page, and the rerun summary.
+const rep = await import(path.join(repo, "packages/report/dist/index.js"));
+const { sourceLinks } = await import(
+  path.join(repo, "packages/mcp/dist/write-report-tool.js")
+);
+const { knowledgeBase } = await import(
+  path.join(repo, "packages/mcp/dist/knowledge.js")
+);
+const DEMO_DECISIONS = [
+  { check: "MASTG-TEST-0226", decision: "fix" },
+  { check: "MASTG-TEST-0227", decision: "fix" },
+  { check: "MASTG-TEST-0272", decision: "fix" },
+  {
+    check: "MASTG-TEST-0355",
+    decision: "accept",
+    reason: "Read-only provider for our own sync module; reviewed by hand.",
+  },
+  { check: "MASWE-0042", decision: "skip" },
+];
+const { decisions, problems } = rep.applyDecisions(
+  report,
+  rep.emptyDecisions(),
+  DEMO_DECISIONS,
+  "2026-11-29T10:00:00.000Z",
+);
+if (problems.length > 0)
+  throw new Error(`demo decisions refused: ${JSON.stringify(problems)}`);
+const decisionsJson = `${JSON.stringify(decisions, null, 2)}\n`;
+const reviewHtml = rep
+  .renderHtml(report, {
+    links: sourceLinks(report, knowledgeBase()),
+    triage: rep.triage(report, decisions),
+    review: {
+      action: "#",
+      message: `Saved ${String(DEMO_DECISIONS.length)} decisions.`,
+    },
+  })
+  .replace(
+    '<button type="submit">',
+    '<button type="button" disabled title="Saving is off in this demo">',
+  );
+writeFileSync(path.join(app, ".ward/decisions.json"), decisionsJson);
+const rerun = await writeReportTool.handler({ projectRoot: app });
+if (rerun.isError) throw new Error("demo rerun failed");
+const rerunSummary = rerun.structuredContent.summary;
 rmSync(app, { recursive: true, force: true });
 
 // ---------------------------------------------------------------- layout
@@ -69,6 +117,7 @@ const NO = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r=
 const SEARCH = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
 const NAV = [
+  ["demo/", "Demo", "opt"],
   ["install/", "Install"],
   ["sample-report/", "Sample report"],
   ["eval/", "Eval"],
@@ -209,7 +258,7 @@ const indexBody = `<main>
     <h1>Every control accounted for. Every finding&nbsp;cited.</h1>
     <p class="lede">Ward is a pre-publish check for Android apps that runs inside Claude Code. It checks your app against OWASP MASVS with plain code, cites file:line for every finding, and says plainly what it couldn't check.</p>
     <div class="cmd"><code>${esc(INSTALL)}</code>${copyBtn(INSTALL)}</div>
-    <p class="after"><a href="sample-report/">See a sample report →</a><span>Free, local, no API key.</span></p>
+    <p class="after"><a href="demo/">See a real run →</a><span>Free, local, no API key.</span></p>
   </div>
   ${shot}
 </div>
@@ -311,7 +360,22 @@ function tableRows(text, header) {
   }
   return rows;
 }
-const a10 = md("evals/results/held-out/analyzers-1.0.md");
+const a10 = md("evals/results/held-out/analyzers-0.17.md");
+const metric = (name) =>
+  tableRows(a10, "| Metric | Result").find((r) => r[0].startsWith(name))?.[1] ??
+  "?";
+const shortOf = (m) => m.replace(/ \(.*$/, "");
+const keyCases = new Map(
+  ["held-out.json", "held-out-2.json"].flatMap((f) =>
+    JSON.parse(md(`evals/answer-keys/${f}`)).cases.map((c) => [c.id, c]),
+  ),
+);
+const runDirs = readdirSync(path.join(repo, "evals/results/held-out"));
+const traceOf = (id) =>
+  runDirs
+    .filter((d) => d.startsWith("2") && d.includes(`-analyzers-${id}-t`))
+    .sort()
+    .at(-1);
 const v2 = md("evals/results/held-out/ward-check-v2.md");
 const caseRows = tableRows(a10, "| Case | Kind | Result");
 const agentResult = new Map(
@@ -329,25 +393,32 @@ const evalBody = `<main class="page"><div class="wrap">
 <p>20 security fixes from open-source Android apps. Each app is checked out at the commit just before its fix, and Ward runs on it. <b>Strict</b> means Ward marks the fixed problem FAIL. <b>Lenient</b> means a finding near the fixed code describes the problem, with any verdict. Decoys are planted look-alikes: code that seems risky but is fine.</p>
 <table class="tbl">
   <tr><th></th><th>Ward 1.0 free check</th><th>Agent hunts (2.0 baseline)</th></tr>
-  <tr><td>Found, strict</td><td>5 of 20</td><td>5 of 20</td></tr>
-  <tr><td>Found, lenient</td><td>9 of 20</td><td>8 of 20</td></tr>
-  <tr><td>Decoys flagged</td><td>0</td><td>0</td></tr>
-  <tr><td>Wrong citations</td><td>0 of 516</td><td>0 of 809</td></tr>
-  <tr><td>Time and cost, all 20</td><td>about 27 s, $0</td><td>about 2 h, $46 API-equivalent</td></tr>
+  <tr><td>Found, strict</td><td>${esc(shortOf(metric("Found (strict")))}</td><td>5 of 20</td></tr>
+  <tr><td>Found, lenient</td><td>${esc(shortOf(metric("Found (lenient")))}</td><td>8 of 20</td></tr>
+  <tr><td>Decoys flagged</td><td>${esc(metric("Decoys flagged"))}</td><td>0</td></tr>
+  <tr><td>Wrong citations</td><td>${esc(shortOf(metric("Wrong citations")))}</td><td>0 of 809</td></tr>
+  <tr><td>Time and cost, all 20</td><td>under 30 s, $0</td><td>about 2 h, $46 API-equivalent</td></tr>
 </table>
 <div class="callout"><b>Read the 5 of 20 with care.</b> Ward's last three checks (version variables in build files, FileProvider paths, WebView debugging) were written after studying cases HO-10, HO-20 and HO-24, so those three go up by construction. Eight cases nobody has looked at are kept for a fair test. With 20 cases, a found rate is uncertain by about ±22 points.</div>
 <p>Why the agent isn't in 1.0: it found the same number of real bugs strictly, at about $2.40 and 7 minutes a check. Ward 2.0 brings it back only if focused hunts find at least 2 of those 8 unseen cases beyond the free check, with no wrong citations.</p>
 </div>
-<div class="scroll"><table class="tbl" style="min-width:640px">
-  <tr><th>Case</th><th>Kind</th><th>Ward 1.0 free check</th><th>Agent (2.0 baseline)</th><th class="r">Findings</th><th class="r">Files read</th></tr>
-  ${caseRows.map((r) => `<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td>${resCell(r[2])}${resCell(agentResult.get(r[0]) ?? "-")}<td class="r">${esc(r[3])}</td><td class="r">${esc(r[4])}</td></tr>`).join("\n  ")}
+<div class="scroll"><table class="tbl cases" style="min-width:860px">
+  <tr><th>Case</th><th>The fixed problem</th><th>Kind</th><th>Ward 1.0 free check</th><th>Agent (2.0 baseline)</th><th class="r">Trace</th></tr>
+  ${caseRows
+    .map((r) => {
+      const k = keyCases.get(r[0]);
+      const repoName = k ? k.repo.replace("https://github.com/", "") : "";
+      const trace = traceOf(r[0]);
+      return `<tr><td><code>${esc(r[0])}</code></td><td>${k ? `${esc(k.title)}<br><a class="sm" href="${esc(k.repo)}/commit/${esc(k.fix)}">${esc(repoName)} fix ${esc(k.fix.slice(0, 7))}</a>` : ""}</td><td>${esc(r[1])}</td>${resCell(r[2])}${resCell(agentResult.get(r[0]) ?? "-")}<td class="r">${trace ? `<a href="${GH}/tree/develop/evals/results/held-out/${esc(trace)}">${esc(r[3])} findings</a>` : "-"}</td></tr>`;
+    })
+    .join("\n  ")}
 </table></div>
 <div class="narrow" style="max-width:760px">
-<p>Raw data: <a href="${GH}/tree/develop/evals/results/held-out">evals/results/held-out</a>. Labels were set by Claude; the caveats are in the measurements log.</p>
+<p>Raw data: <a href="${GH}/tree/develop/evals/results/held-out">evals/results/held-out</a>. Each trace is the run folder: <code>findings.json</code> (what Ward reported, with file:line) and <code>grades.json</code> (how each finding was scored). Labels were set by Claude; the caveats are in the measurements log. Full transcripts of the agent runs stay local.</p>
 
 <h2 id="example">Example app with planted issues</h2>
 <p>A small Android app with 23 planted issues, and a clean twin without them. This was the starting point: Claude Code alone already found 21.7 of 23 on average (3 runs, precision 97%), and adding a plain MASVS checklist skill or OWASP's own skills changed nothing measurable. That is why Ward doesn't try to find more bugs. It aims at a report you can trust: a verdict for every control, exact facts, and a plain list of what wasn't checked.</p>
-<p>On the same app, Ward 1.0's free check flags ${findingCount} problems as FAIL with file:line (${counts.FAIL} failing checks) and gives every other check a status: no finding, manual, needs a running app, to review or N/A. <a href="../sample-report/">Open that report</a>.</p>
+<p>On the same app, Ward 1.0's free check flags ${findingCount} problems as FAIL with file:line (${counts.FAIL} failing checks). Each is a planted issue, ${findingCount} of the 23; no decoy is marked FAIL, and the clean twin gets no FAIL at all. Every other check gets a status: no finding, manual, needs a running app, to review or N/A. <a href="../sample-report/">Open that report</a>.</p>
 
 <h2 id="search">Search over OWASP sources</h2>
 <p>80 developer questions with known right answers. Ward's tuned keyword search (BM25) puts the right MASVS, MASTG or MASWE entry in the top 5 for 93.8% of them (MRR 0.811). Adding vector search raised that only to 96.3%, so Ward ships keyword search alone. No search could tell "nothing relevant" questions apart. <a href="../search/">Try it</a>.</p>
@@ -360,6 +431,35 @@ const evalBody = `<main class="page"><div class="wrap">
 </ul>
 <p>The full log of every measurement is in <a href="${GH}/blob/develop/docs/measurements.md">docs/measurements.md</a>.</p>
 </div>
+</div></main>`;
+
+// ---------------------------------------------------------------- demo
+const termOf = (cmd, text) =>
+  `<pre class="term"><span class="p">&gt; ${esc(cmd)}</span>\n\n${text}</pre>`;
+const demoBody = `<main class="page"><div class="wrap">
+<div class="narrow" style="max-width:760px">
+<h1>A real run, step by step</h1>
+<p class="lede">Ward on its example app, an Android app with planted issues. Every output below was produced by Ward when this site was built. Nothing is mocked or edited.</p>
+</div>
+<ol class="demo">
+  <li><div class="dtext"><h2><code>/ward:check</code></h2><p>Ward's analyzers read the project: merged manifest, network security config, build files, dependencies against OSV, and things that must exist. Your agent shows this summary. It takes seconds and makes no AI calls of its own.</p></div>
+  <div class="dart">${termOf("/ward:check", term)}</div></li>
+  <li><div class="dtext"><h2>The report</h2><p><code>.ward/report.html</code> opens in any browser. FAILs come first, each with its file:line and the OWASP rule. Every control is listed with a status, and filters narrow the list. Scroll inside the frame, or <a href="../sample-report/">open it full size</a>.</p></div>
+  <div class="dart"><iframe class="frame" src="../sample-report/" title="Sample report" loading="lazy"></iframe></div></li>
+  <li><div class="dtext"><h2><code>/ward:review</code></h2><p>The same report with a decision on every open item: fix, accept (a reason is required) or skip. It's served only on your machine behind a one-time link. Here five items were decided; saving is turned off in this copy.</p></div>
+  <div class="dart"><iframe class="frame" src="review.html#c-MASTG-TEST-0355" title="Review page" loading="lazy"></iframe></div></li>
+  <li><div class="dtext"><h2><code>.ward/decisions.json</code></h2><p>Decisions are plain JSON you commit, so the team sees them in the pull request. Each one stores a fingerprint of the evidence. Moving code doesn't reopen a decision; changed evidence does.</p></div>
+  <div class="dart"><pre class="term json">${esc(decisionsJson)}</pre></div></li>
+  <li><div class="dtext"><h2>The next run</h2><p>Rerun <code>/ward:check</code> and the summary counts your decisions. The report marks anything new or changed since you decided.</p></div>
+  <div class="dart">${termOf("/ward:check", esc(rerunSummary).replace(/^(Decided:.*)$/m, '<span class="h">$1</span>'))}</div></li>
+  <li><div class="dtext"><h2><code>/ward:fix</code></h2><p>Your agent fixes only the items marked fix, one at a time, then reruns the check. This step is your agent's work, not Ward's, and it isn't part of Ward's eval yet.</p></div>
+  <div class="dart"><div class="callout" style="margin:0">Marked fix in this run: ${DEMO_DECISIONS.filter(
+    (d) => d.decision === "fix",
+  )
+    .map((d) => `<code>${d.check}</code>`)
+    .join(", ")}.</div></div></li>
+</ol>
+<p class="more"><a class="btn btn-primary" href="../install/">Install Ward ${ARROW}</a></p>
 </div></main>`;
 
 // ---------------------------------------------------------------- search
@@ -446,6 +546,18 @@ write(
   }),
 );
 write("sample-report/index.html", reportHtml);
+write("demo/review.html", reviewHtml);
+write(
+  "demo/index.html",
+  page({
+    title: "Ward demo: a real run",
+    description:
+      "Ward's check, report, review and decisions on its example app, step by step.",
+    here: "demo/",
+    body: demoBody,
+    depth: 1,
+  }),
+);
 write("assets/search-data.json", JSON.stringify({ records, chunks }));
 for (const f of ["site.css", "icon.svg", "search-page.js"])
   copyFileSync(path.join(src, f), path.join(out, "assets", f));

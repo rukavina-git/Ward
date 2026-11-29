@@ -426,6 +426,7 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:6px;pad
 .savebar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 0;margin-top:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
 .savebar button{font:inherit;font-weight:600;font-size:14px;padding:9px 18px;border-radius:8px;border:0;background:var(--fg);color:var(--bg);cursor:pointer}
 .savebar button:hover{opacity:.88}
+.savebar button:disabled{opacity:.45;cursor:not-allowed}
 .saved{border:1px solid var(--ok);background:var(--ok-bg);color:var(--fg);border-radius:8px;padding:10px 14px;margin:18px 0 0;font-size:14px}
 .saved.unsaved{border-color:var(--fail);background:var(--fail-bg)}
 .ids .dec-fix{color:var(--fail)}.ids .dec-accept{color:var(--ok)}.ids .dec-skip{color:var(--muted)}

@@ -703,6 +703,9 @@ export async function analyzeDependencies(
   const failed = verdicts.length;
   const rest =
     failed > 0 ? "the other dependencies" : "the declared dependencies";
+  // A FAIL above already names the data date; the verdicts are merged
+  // into one reason, so say it once.
+  const restData = failed > 0 ? "" : ` ${dataText}`;
   if (!index) {
     verdicts.push({
       ...base,
@@ -714,7 +717,7 @@ export async function analyzeDependencies(
     verdicts.push({
       ...base,
       verdict: "MANUAL",
-      reason: `${String(resolvedCount - failed)} of ${rest} with exact versions match no OSV advisory, but ${String(unresolved.length)} declarations have no version Ward can read (see evidence). Check those, and transitive dependencies, with a Gradle-aware scanner. ${dataText}`,
+      reason: `${String(resolvedCount - failed)} of ${rest} with exact versions match no OSV advisory, but ${String(unresolved.length)} declarations have no version Ward can read (see evidence). Check those, and transitive dependencies, with a Gradle-aware scanner.${restData}`,
       evidence: unresolved.slice(0, 50).map((d) => ({
         file: d.file,
         line: d.line,
@@ -725,7 +728,7 @@ export async function analyzeDependencies(
     verdicts.push({
       ...base,
       verdict: "NO FINDING",
-      reason: `None of ${rest} (${String(resolvedCount - failed)} with exact versions) is in an OSV advisory's affected range. Direct dependencies only (see limits). ${dataText}`,
+      reason: `None of ${rest} (${String(resolvedCount - failed)} with exact versions) is in an OSV advisory's affected range. Direct dependencies only (see limits).${restData}`,
       evidence: [],
     });
   }

@@ -52,7 +52,11 @@ function armOf(setup: string, dir: string): string {
       }
     ).wardVersion;
     const [major = 0, minor = 0] = (v ?? "0.0").split(".").map(Number);
-    return major > 0 || minor >= 14 ? "analyzers-1.0" : setup;
+    // From 0.17 on (the release candidate, Plan 9) each version gets
+    // its own table, so reruns never mix with the 0.14 runs.
+    if (major > 0 || minor >= 17)
+      return `analyzers-${String(major)}.${String(minor)}`;
+    return minor >= 14 ? "analyzers-1.0" : setup;
   }
   const reportPath = join(dir, "report.json");
   if (setup !== "ward-check" || !existsSync(reportPath)) return setup;

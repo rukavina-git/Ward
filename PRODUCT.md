@@ -41,8 +41,9 @@ A pre-publish report you can trust and hand to an auditor. Claude Code
 alone already finds most textbook bugs (the plan 2 baseline: 21.7 of 23).
 What it lacks is evidence: it can't show which controls it never checked,
 its answers to exact questions vary between runs, it misses things that
-should exist but don't, and it raises false alarms. Ward gives every
-control in scope a verdict with evidence, gets exact facts from plain
+should exist but don't, and it raises false alarms. Ward accounts for
+every control in scope (a verdict with evidence, or in 1.0 "to review"
+when no plain-code check exists), gets exact facts from plain
 code, checks what must exist, and says plainly what it couldn't verify
 (ADR 0009).
 
@@ -56,8 +57,9 @@ published.
 
 - **Evidence, not more findings.** Ward doesn't claim to find more bugs
   than your agent, or to know MASVS better than OWASP's own tools. It makes
-  the report trustworthy: a verdict with evidence for every control in
-  scope, exact facts from plain code, and must-exist checks. Modules widen
+  the report trustworthy: every control in scope accounted for, every
+  finding cited with evidence, exact facts from plain code, and
+  must-exist checks. Modules widen
   the scope (security, privacy and GDPR, later store policy and licences).
 - **Measured, not claimed.** The public eval compares Claude Code alone,
   + a plain checklist skill, + OWASP's plugin, + Ward, and Ward's analyzers
