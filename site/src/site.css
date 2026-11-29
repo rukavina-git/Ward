@@ -320,17 +320,19 @@ svg {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 6px 6px 6px 16px;
-  max-width: 520px;
+  max-width: 620px;
 }
 .cmd code {
   flex: 1;
   min-width: 0;
   font-size: 14px;
   color: var(--fg);
-  white-space: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  /* Wraps between words when narrow; never hides part of a command. */
+  white-space: normal;
   padding: 8px 0;
+}
+.cmd code span {
+  white-space: nowrap;
 }
 .cmd code::before {
   content: "> ";
