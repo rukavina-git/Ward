@@ -189,6 +189,8 @@ export function summaryText(
   report: Report,
   issues: readonly CitationIssue[],
   rejected: readonly RejectedFill[],
+  /** Saved decisions (/ward:review), when the user has any. */
+  decided?: { fix: number; accept: number; skip: number; open: number },
 ): string {
   const lines: string[] = [];
   const scope =
@@ -212,6 +214,12 @@ export function summaryText(
     const title = d["title only"] ?? 0;
     lines.push(
       `Depth:    ${String(d.analyzer ?? 0)} by Ward's code${read + title > 0 ? ` · ${String(read)} of ${String(read + title)} agent answers after reading the test text` : ""}`,
+    );
+  }
+
+  if (decided && decided.fix + decided.accept + decided.skip > 0) {
+    lines.push(
+      `Decided:  ${String(decided.fix)} to fix · ${String(decided.accept)} accepted · ${String(decided.skip)} skipped · ${String(decided.open)} new or changed since`,
     );
   }
 
@@ -261,6 +269,7 @@ export function summaryText(
     "",
     "NO FINDING means Ward found nothing, not that the app is safe.",
     "Full report: .ward/report.html (open it in a browser) and .ward/report.json",
+    "Triage it: /ward:review (mark fix, accept or skip)",
   );
 
   // One line per finding (first evidence file:line) with its checks, in

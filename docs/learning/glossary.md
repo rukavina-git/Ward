@@ -97,6 +97,8 @@ training data, so the model "remembers" the answers instead of working
 them out. Well-known vulnerable apps like InsecureBankv2 are
 contaminated, which is why Ward's evals use its own example app.
 
+**Content Security Policy (CSP).** A header (or meta tag) that tells the browser what a page may load or run. Ward's report pages say `default-src 'none'`: no scripts, no outside files, only inline styles. So even if text from a checked app slipped through as HTML, the browser wouldn't run it.
+
 **Corpus.** All the source text Ward can search: for v1, OWASP MASVS
 and MASTG, split into about 2,500 chunks. "The library of documents."
 
@@ -105,6 +107,8 @@ close. It compares the direction of the two lists of numbers; higher
 means closer in meaning. The scale depends on the model: with bge models
 even unrelated texts score fairly high, so Ward's "nothing relevant"
 cut-off has to be measured, not guessed.
+
+**CSRF (cross-site request forgery).** Another website making your browser send a request to a site you're logged into, like a hidden form that posts to it. Ward's review page refuses posts that don't come from its own page (Origin and Sec-Fetch-Site headers) and needs a random token in the URL.
 
 **CVE.** A public ID for one known vulnerability, like CVE-2022-25647
 (a Gson bug). Advisory databases list which versions of which library
@@ -135,6 +139,8 @@ answer key item's queries on one side, so dev can't teach test's words.
 **Dimensions (of an embedding).** How many numbers are in one embedding,
 e.g. 384. More dimensions can capture more nuance but take more space.
 All embeddings in one index must have the same dimensions.
+
+**DNS rebinding.** A trick where a website's domain name is switched to point at 127.0.0.1, so a page from the internet can talk to a server on your own machine. Ward's review server answers only when the Host header is exactly 127.0.0.1 and its port.
 
 **Embedding.** A list of numbers that represents what a piece of text
 means. Texts with similar meaning get similar numbers, which is how

@@ -1,5 +1,4 @@
-import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { readFile } from "node:fs/promises";
 import {
   applyFills,
   checkReport,
@@ -8,21 +7,30 @@ import {
   markDepth,
   summaryText,
   renderHtml,
+  triage,
+  triageCounts,
   type Report,
+  type TriageItem,
 } from "@ward/report";
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { MAX_ISSUES } from "./check-report-tool.js";
 import { knowledgeBase } from "./knowledge.js";
-import { isInside, resolveFile, resolveRoot } from "./project-path.js";
+import { resolveFile, resolveRoot } from "./project-path.js";
 import { buildReport, reportSkeletonInput } from "./report-skeleton-tool.js";
 import { servedIds } from "./served.js";
+import {
+  HTML_FILE,
+  readDecisions,
+  REPORT_DIR,
+  REPORT_FILE,
+  WARD_GITIGNORE,
+  writeWardFile,
+} from "./ward-dir.js";
 
 /** Fills for every check in scope fit easily; more isn't a fills file. */
 export const MAX_FILLS_BYTES = 2_000_000;
-export const REPORT_DIR = ".ward";
-export const REPORT_FILE = "report.json";
-export const HTML_FILE = "report.html";
+export { REPORT_DIR, REPORT_FILE, HTML_FILE } from "./ward-dir.js";
 
 /** Fixed text: nothing from the report or the app goes into it. */
 export const WRITE_NOTICE =
@@ -89,27 +97,32 @@ export const writeReportTool = {
     const first = await checkReport(filled, root, kb);
     const report = dropBadEvidence(filled, first.issues);
 
-    const dir = path.join(root, REPORT_DIR);
+    // Saved decisions (/ward:review) mark what's new or changed. A broken
+    // decisions file doesn't stop the report: it is shown without them.
+    let items: TriageItem[] | undefined;
+    let decisionsNote: string | undefined;
     try {
-      await mkdir(dir, { recursive: true });
-      if (!isInside(root, await realpath(dir))) throw new Error();
-      for (const name of [REPORT_FILE, HTML_FILE, ".gitignore"]) {
-        const info = await lstat(path.join(dir, name)).catch(() => null);
-        if (info && !info.isFile()) throw new Error();
-      }
-      await writeFile(
-        path.join(dir, REPORT_FILE),
+      items = triage(report, await readDecisions(root));
+    } catch (e) {
+      decisionsNote = (e as Error).message;
+    }
+    try {
+      await writeWardFile(
+        root,
+        REPORT_FILE,
         `${JSON.stringify(report, null, 2)}\n`,
       );
-      await writeFile(
-        path.join(dir, HTML_FILE),
+      await writeWardFile(
+        root,
+        HTML_FILE,
         renderHtml(report, {
           links: sourceLinks(report, kb),
           generatedAt: new Date().toISOString(),
           citationsOk: first.ok,
+          ...(items && { triage: items }),
         }),
       );
-      await writeFile(path.join(dir, ".gitignore"), "*\n");
+      await writeWardFile(root, ".gitignore", WARD_GITIGNORE);
     } catch {
       return error(
         `Couldn't write ${REPORT_DIR}/${REPORT_FILE} inside projectRoot.`,
@@ -120,7 +133,13 @@ export const writeReportTool = {
       notice: WRITE_NOTICE,
       written: `${REPORT_DIR}/${REPORT_FILE}`,
       html: `${REPORT_DIR}/${HTML_FILE}`,
-      summary: summaryText(report, first.issues, rejected),
+      summary: summaryText(
+        report,
+        first.issues,
+        rejected,
+        items ? triageCounts(items) : undefined,
+      ),
+      ...(decisionsNote && { decisionsNote }),
       counts: report.counts,
       gaps: report.gaps,
       fills: { total: parsed.data.fills.length, applied, rejected },
@@ -148,7 +167,7 @@ function error(message: string): CallToolResult {
 }
 
 /** Each ID's OWASP page, from Ward's index (never from the report). */
-function sourceLinks(
+export function sourceLinks(
   report: Report,
   kb: ReturnType<typeof knowledgeBase>,
 ): Map<string, string> {

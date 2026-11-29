@@ -1,7 +1,7 @@
 {
   "name": "ward",
-  "version": "0.16.0",
-  "description": "Pre-publish check for Android apps: OWASP MASVS checklist, static analyzers and a cited report via /ward:check. No LLM calls of its own.",
+  "version": "0.17.0",
+  "description": "Pre-publish check for Android apps: OWASP MASVS checklist, static analyzers and a cited report via /ward:check; triage it in your browser with /ward:review, fix what you marked with /ward:fix. No LLM calls of its own.",
   "author": {
     "name": "Ivan Karlo Rukavina"
   },

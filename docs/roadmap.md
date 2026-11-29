@@ -129,9 +129,9 @@ Learn: when to cut an AI part, and shipping what the numbers support.
 Learn: local tools that are safe by design.
 - [x] Read-only HTML report (moved from plan 5, ADR 0012):
       .ward/report.html, no JavaScript, strict CSP, app text escaped
-- [ ] /ward:review: local report UI (localhost only, random token), bulk
-      fix / accept / skip
-- [ ] .ward/decisions.json; reruns show new or changed items; /ward:fix
+- [x] /ward:review: local report UI (localhost only, random token), bulk
+      fix / accept / skip (one form, no JavaScript)
+- [x] .ward/decisions.json; reruns show new or changed items; /ward:fix
 
 ## Plan 9: website and v1 release
 - [ ] Final eval: the analyzers on the 20 held-out cases and the example

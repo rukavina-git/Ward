@@ -118,7 +118,7 @@ describe("write_report", () => {
     expect(get(analyzerRow?.id)?.verdict).toBe(analyzerRow?.verdict);
     expect(get(owaspRow?.id)?.verdict).toBe(owaspRow?.verdict);
     expect(readFileSync(path.join(app, ".ward/.gitignore"), "utf8")).toBe(
-      "*\n",
+      "*\n!.gitignore\n!decisions.json\n",
     );
   });
 

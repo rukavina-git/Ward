@@ -184,9 +184,11 @@ describe("hostile text in the summary", () => {
 
   it("stays within the line limit and ends with Ward's own disclaimer", () => {
     expect(lines.length).toBeLessThanOrEqual(SUMMARY_MAX_LINES);
-    expect(lines.at(-2)).toBe(
+    expect(lines.slice(-3)).toEqual([
       "NO FINDING means Ward found nothing, not that the app is safe.",
-    );
+      "Full report: .ward/report.html (open it in a browser) and .ward/report.json",
+      "Triage it: /ward:review (mark fix, accept or skip)",
+    ]);
   });
 
   it("displaySafe keeps ordinary text as it is", () => {

@@ -105,6 +105,17 @@ describe("renderHtml", () => {
     expect(html).toContain("NO FINDING means Ward found nothing");
   });
 
+  it("review mode: one form to its own action, fields escaped, form-action self", () => {
+    const html = renderHtml(report(), {
+      review: { action: "/?t=abc", message: HOSTILE },
+      triage: [],
+    });
+    expect(html).toContain('<form method="post" action="/?t=abc">');
+    expect(html).toContain("form-action 'self'");
+    expect(html).not.toMatch(/<(script|img)\b/i);
+    expect(renderHtml(report())).toContain("form-action 'none'");
+  });
+
   it("esc replaces control characters and escapes quotes", () => {
     expect(esc(`a"b'c\u0007`)).toBe("a&quot;b&#39;c�");
   });
