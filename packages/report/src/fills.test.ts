@@ -218,7 +218,7 @@ describe("summaryText", () => {
     const lines = text.split("\n");
     expect(lines.length).toBeLessThanOrEqual(SUMMARY_MAX_LINES);
     expect(text).toMatch(/more in the report/);
-    expect(text).toMatch(/Full report: \.ward\/report\.json/);
+    expect(text).toMatch(/Full report: \.ward\/report\.html/);
     expect(text).toMatch(/Citation check: 50 issue/);
     expect(text).not.toMatch(/\bPASS\b|ready/);
   });

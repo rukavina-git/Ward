@@ -7,6 +7,8 @@ import {
   fillsSchema,
   markDepth,
   summaryText,
+  renderHtml,
+  type Report,
 } from "@ward/report";
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
@@ -20,6 +22,7 @@ import { servedIds } from "./served.js";
 export const MAX_FILLS_BYTES = 2_000_000;
 export const REPORT_DIR = ".ward";
 export const REPORT_FILE = "report.json";
+export const HTML_FILE = "report.html";
 
 /** Fixed text: nothing from the report or the app goes into it. */
 export const WRITE_NOTICE =
@@ -90,13 +93,21 @@ export const writeReportTool = {
     try {
       await mkdir(dir, { recursive: true });
       if (!isInside(root, await realpath(dir))) throw new Error();
-      for (const name of [REPORT_FILE, ".gitignore"]) {
+      for (const name of [REPORT_FILE, HTML_FILE, ".gitignore"]) {
         const info = await lstat(path.join(dir, name)).catch(() => null);
         if (info && !info.isFile()) throw new Error();
       }
       await writeFile(
         path.join(dir, REPORT_FILE),
         `${JSON.stringify(report, null, 2)}\n`,
+      );
+      await writeFile(
+        path.join(dir, HTML_FILE),
+        renderHtml(report, {
+          links: sourceLinks(report, kb),
+          generatedAt: new Date().toISOString(),
+          citationsOk: first.ok,
+        }),
       );
       await writeFile(path.join(dir, ".gitignore"), "*\n");
     } catch {
@@ -108,6 +119,7 @@ export const writeReportTool = {
     const out = {
       notice: WRITE_NOTICE,
       written: `${REPORT_DIR}/${REPORT_FILE}`,
+      html: `${REPORT_DIR}/${HTML_FILE}`,
       summary: summaryText(report, first.issues, rejected),
       counts: report.counts,
       gaps: report.gaps,
@@ -133,4 +145,21 @@ function error(message: string): CallToolResult {
     content: [{ type: "text", text: JSON.stringify(out) }],
     structuredContent: out,
   };
+}
+
+/** Each ID's OWASP page, from Ward's index (never from the report). */
+function sourceLinks(
+  report: Report,
+  kb: ReturnType<typeof knowledgeBase>,
+): Map<string, string> {
+  const links = new Map<string, string>();
+  const add = (id: string) => {
+    const url = kb.get(id)?.record.source.url;
+    if (url) links.set(id, url);
+  };
+  for (const c of report.controls) {
+    add(c.id);
+    for (const t of c.checks) add(t.id);
+  }
+  return links;
 }

@@ -96,6 +96,9 @@ describe("write_report", () => {
     expect(r.isError).toBeFalsy();
     const o = out(r);
     expect(o.written).toBe(".ward/report.json");
+    const html = readFileSync(path.join(app, ".ward/report.html"), "utf8");
+    expect(html).toContain("<title>Ward report</title>");
+    expect(html).toMatch(/href="https:\/\/github\.com\/OWASP\//);
     expect(o.fills).toMatchObject({ total: 4, applied: 2 });
     expect(o.fills.rejected).toHaveLength(2);
     expect(o.citations.issues).toEqual([

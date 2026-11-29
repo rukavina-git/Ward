@@ -46,7 +46,8 @@ profile, variant `release`.
      file:line;
    - "to review" checks are ones Ward has no plain-code check for:
      review them by hand (`get_check <ID>` shows what to look for);
-   - the full report is in `.ward/report.json`;
+   - the full report: `.ward/report.html` (open in a browser), data in
+     `.ward/report.json`;
    - NO FINDING means Ward found nothing, not that the app is safe.
 5. If the user asks about one check, use `get_check` or `search` to
    explain it. Answer from those results and cite the ID.

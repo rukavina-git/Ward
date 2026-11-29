@@ -260,7 +260,7 @@ export function summaryText(
   tail.push(
     "",
     "NO FINDING means Ward found nothing, not that the app is safe.",
-    "Full report: .ward/report.json",
+    "Full report: .ward/report.html (open it in a browser) and .ward/report.json",
   );
 
   // One line per finding (first evidence file:line) with its checks, in
