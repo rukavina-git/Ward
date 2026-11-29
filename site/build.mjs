@@ -174,6 +174,11 @@ ${scripts}
 `;
 }
 
+const cmdBlock = (text) =>
+  `<div class="cmd"><code>${text
+    .split(" ")
+    .map((w) => `<span>${esc(w)}</span>`)
+    .join(" ")}</code>${copyBtn(text)}</div>`;
 const copyBtn = (text) =>
   `<button class="copy" type="button" data-copy="${esc(text)}">${COPY}<span>Copy</span></button>`;
 const COPY_JS = `<script src="assets/copy.js" defer></script>`;
@@ -249,26 +254,38 @@ const shot = `<figure style="margin:0">
 </figure>`;
 
 // Terminal: the real summary, lightly coloured.
-const term = summary
-  .split("\n")
-  .map((l) => {
-    const e = esc(l);
-    if (/^Ward check/.test(l)) return `<span class="h">${e}</span>`;
-    if (/^FAIL \(by finding\)/.test(l)) return `<span class="f">${e}</span>`;
-    if (/^(Not checked|Citation check)/.test(l))
-      return `<span class="h">${e}</span>`;
-    return e;
-  })
-  .join("\n");
+// The home page shows a short excerpt of the real summary: the header,
+// three findings, what wasn't checked and the citation check. The demo
+// page has the whole output.
+const sumLines = summary.split("\n");
+const failAt = sumLines.indexOf("FAIL (by finding)");
+const failLines = [];
+for (let i = failAt + 1; sumLines[i]?.startsWith("  "); i++)
+  failLines.push(sumLines[i]);
+const shown = [...failLines].sort((a, b) => a.length - b.length).slice(0, 3);
+const notAt = sumLines.indexOf("Not checked");
+const citation = sumLines.find((l) => l.startsWith("Citation check"));
+if (failAt < 0 || notAt < 0 || !citation || shown.length === 0)
+  throw new Error("home terminal: summary format changed");
+const term = [
+  `<span class="h">${esc(sumLines[0])}</span>`,
+  "",
+  `<span class="f">FAIL (by finding)</span>`,
+  ...shown.map(esc),
+  `<span class="p">  … ${String(failLines.length - shown.length)} more</span>`,
+  "",
+  `<span class="h">Not checked</span>`,
+  esc(sumLines[notAt + 1]),
+  "",
+  `<span class="h">${esc(citation)}</span>`,
+].join("\n");
 
 const indexBody = `<main>
 <div class="wrap hero">
   <div>
     <h1>Every control accounted for. Every finding&nbsp;cited.</h1>
     <p class="lede">Ward is a pre-publish check for Android apps that runs inside Claude Code. It checks your app against OWASP MASVS with plain code, cites file:line for every finding, and says plainly what it couldn't check.</p>
-    <div class="cmd"><code>${INSTALL.split(" ")
-      .map((w) => `<span>${esc(w)}</span>`)
-      .join(" ")}</code>${copyBtn(INSTALL)}</div>
+    ${cmdBlock(INSTALL)}
     <p class="after"><a href="demo/">See a real run →</a><span>Free, local, no API key.</span></p>
   </div>
   ${shot}
@@ -276,7 +293,7 @@ const indexBody = `<main>
 
 <section class="band tint" id="run"><div class="wrap">
   <h2>One command in your project. A report you can hand to an auditor.</h2>
-  <p class="sub">This is the actual output of <code>/ward:check</code> on the example app. Ward reads the facts that have exact answers, and leaves the rest marked for you.</p>
+  <p class="sub">From the real output of <code>/ward:check</code> on the example app (<a href="demo/">all of it in the demo</a>). Ward reads the facts that have exact answers, and leaves the rest marked for you.</p>
   <div class="run">
     <pre class="term" aria-label="Output of /ward:check"><span class="p">&gt; /ward:check</span>\n\n${term}</pre>
     <ol class="steps">
@@ -334,11 +351,10 @@ const installBody = `<main class="page"><div class="wrap narrow">
 <h1>Install Ward</h1>
 <p class="lede">About two minutes. You need Claude Code and Node 26 on your PATH.</p>
 <ol class="how">
-  <li><h2>Add the plugin</h2><p>In Claude Code:</p><pre><code>${esc(INSTALL)}</code></pre><p>On older Claude Code versions:</p><pre><code>/plugin marketplace add rukavina-git/Ward
-/plugin install ward@ward</code></pre><p>Then restart Claude Code.</p></li>
-  <li><h2>Run the check</h2><p>Open your Android project (the folder with <code>settings.gradle</code> or <code>settings.gradle.kts</code>) and run:</p><pre><code>/ward:check</code></pre><p>You can also ask "is this app ready to publish?". It takes seconds, prints a one-screen summary and writes <code>.ward/report.json</code> and <code>.ward/report.html</code>.</p></li>
-  <li><h2>Triage in the browser</h2><pre><code>/ward:review</code></pre><p>Opens the report on a local address with a one-time link. Mark items fix, accept (needs a reason) or skip, then save. Commit <code>.ward/decisions.json</code>; everything else in <code>.ward/</code> is ignored by its own <code>.gitignore</code>.</p></li>
-  <li><h2>Fix what you marked</h2><pre><code>/ward:fix</code></pre><p>Your agent works through the items marked fix, one at a time, and reruns the check.</p></li>
+  <li><h2>Add the plugin</h2><p>In Claude Code:</p>${cmdBlock(INSTALL)}<p>On older Claude Code versions, two commands:</p>${cmdBlock("/plugin marketplace add rukavina-git/Ward")}${cmdBlock("/plugin install ward@ward")}<p>Then restart Claude Code.</p></li>
+  <li><h2>Run the check</h2><p>Open your Android project (the folder with <code>settings.gradle</code> or <code>settings.gradle.kts</code>) and run:</p>${cmdBlock("/ward:check")}<p>You can also ask "is this app ready to publish?". It takes seconds, prints a one-screen summary and writes <code>.ward/report.json</code> and <code>.ward/report.html</code>.</p></li>
+  <li><h2>Triage in the browser</h2>${cmdBlock("/ward:review")}<p>Opens the report on a local address with a one-time link. Mark items fix, accept (needs a reason) or skip, then save. Commit <code>.ward/decisions.json</code>; everything else in <code>.ward/</code> is ignored by its own <code>.gitignore</code>.</p></li>
+  <li><h2>Fix what you marked</h2>${cmdBlock("/ward:fix")}<p>Your agent works through the items marked fix, one at a time, and reruns the check.</p></li>
 </ol>
 <div class="callout"><b>For the best manifest evidence,</b> build the app once (<code>./gradlew assembleRelease</code> or any variant) before checking. Ward then reads the merged manifest and points each finding at the source line that caused it.</div>
 <h2>What it reads and writes</h2>
@@ -643,6 +659,7 @@ write(
     here: "install/",
     body: installBody,
     depth: 1,
+    scripts: '<script src="../assets/copy.js" defer></script>',
   }),
 );
 write(
