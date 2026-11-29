@@ -211,15 +211,18 @@ function targets(
  */
 function apply(check: Check, analyzer: string, v: AnalyzerVerdict): void {
   const merge = check.by === "analyzer";
-  check.verdict =
-    (merge && check.verdict && worst([check.verdict, v.verdict])) || v.verdict;
+  const before = check.verdict;
+  check.verdict = (merge && before && worst([before, v.verdict])) || v.verdict;
+  // The reason that decided the verdict comes first.
   const reason =
-    merge && check.reason ? `${check.reason} ${v.reason}` : v.reason;
+    merge && check.reason
+      ? before !== check.verdict
+        ? `${v.reason} ${check.reason}`
+        : `${check.reason} ${v.reason}`
+      : v.reason;
   // Two long analyzer reasons can pass the schema's cap together.
   check.reason =
-    reason.length > REASON_MAX
-      ? `${reason.slice(0, REASON_MAX - 1)}…`
-      : reason;
+    reason.length > REASON_MAX ? `${reason.slice(0, REASON_MAX - 1)}…` : reason;
   check.evidence = merge ? [...check.evidence, ...v.evidence] : [...v.evidence];
   check.analyzer =
     merge && check.analyzer && check.analyzer !== analyzer

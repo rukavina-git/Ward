@@ -203,12 +203,12 @@ describe("buildSkeleton", () => {
     });
   });
 
-  it("merges analyzer verdicts on one test: worst wins, evidence joined", () => {
+  it("merges analyzer verdicts on one test: worst wins, its reason first, evidence joined", () => {
     expect(row("MASTG-TEST-0001")).toMatchObject({
       verdict: "MANUAL",
       by: "analyzer",
       analyzer: "network, manifest",
-      reason: "no cleartext can't resolve",
+      reason: "can't resolve no cleartext",
     });
     expect(row("MASTG-TEST-0001")?.evidence).toHaveLength(2);
   });
@@ -236,7 +236,9 @@ describe("buildSkeleton", () => {
       stamps: { wardVersion: "0.6.0", mastg: null, osvDate: null },
       allGroups: ["MASVS-NETWORK"],
     });
-    const merged = r.controls[0]?.checks.find((c) => c.id === "MASTG-TEST-0001");
+    const merged = r.controls[0]?.checks.find(
+      (c) => c.id === "MASTG-TEST-0001",
+    );
     expect(merged?.reason).toHaveLength(REASON_MAX);
     expect(merged?.reason?.endsWith("…")).toBe(true);
     expect(reportSchema.safeParse(r).success).toBe(true);

@@ -396,6 +396,59 @@ dependencies {
     ]);
   });
 
+  it("resolves a version variable set once in the file, at its line", () => {
+    const deps = readDependencies(
+      "app",
+      "app/build.gradle",
+      `def lib_version = "1.18.3"
+val ktVersion: String = "2.0"
+ext {
+    shared = '3.1'
+}
+dependencies {
+    implementation "org.example:a:$lib_version"
+    implementation "org.example:b:\${ktVersion}"
+    implementation "org.example:c:$shared"
+    implementation 'org.example:d:$lib_version'
+    implementation "org.example:e:$unknown"
+}`,
+      undefined,
+      "release",
+    );
+    expect(
+      deps.map((d) => [d.name, d.version, d.versionAt?.line, d.unresolved]),
+    ).toEqual([
+      ["a", "1.18.3", 1, undefined],
+      ["b", "2.0", 2, undefined],
+      ["c", "3.1", 4, undefined],
+      // Single quotes: Groovy doesn't interpolate, so no version.
+      ["d", undefined, undefined, "version is a variable, range or dynamic"],
+      ["e", undefined, undefined, "version is a variable, range or dynamic"],
+    ]);
+  });
+
+  it("uses root ext variables, and never guesses a variable set twice", () => {
+    const deps = readDependencies(
+      "app",
+      "app/build.gradle",
+      `def twice = "1.0"
+def twice = "2.0"
+dependencies {
+    implementation "org.example:a:$rootProject.ext.fromRoot"
+    implementation "org.example:b:$twice"
+}`,
+      undefined,
+      "release",
+      new Map([
+        ["fromRoot", { value: "4.2", at: { file: "build.gradle", line: 7 } }],
+      ]),
+    );
+    expect(deps.map((d) => [d.version, d.versionAt, d.unresolved])).toEqual([
+      ["4.2", { file: "build.gradle", line: 7 }, undefined],
+      [undefined, undefined, "variable twice is set more than once"],
+    ]);
+  });
+
   it("scopes debug dependencies as shipped for a debug variant", () => {
     expect(scopeOf("debugImplementation", "debug")).toBe("release");
     expect(scopeOf("androidTestImplementation", "release")).toBe("test");

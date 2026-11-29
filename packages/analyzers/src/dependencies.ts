@@ -296,6 +296,51 @@ export function settingsModules(text: string): string[] {
   return out;
 }
 
+/** A version variable set once in a build file: its value and where. */
+export interface VersionVar {
+  value: string;
+  at: Location;
+}
+
+/**
+ * Plain string variables a build file sets: Groovy `def x = "1.2"`,
+ * Kotlin `val x = "1.2"`, `ext.x = "1.2"`, `x = "1.2"` inside `ext { }`,
+ * `extra["x"] = "1.2"`. Only literals without `$`; a name set more than
+ * once maps to undefined (Ward doesn't pick one).
+ */
+export function versionVariables(
+  file: string,
+  original: string,
+): Map<string, VersionVar | undefined> {
+  const text = stripComments(original);
+  const lineOf = lineFinder(text);
+  const out = new Map<string, VersionVar | undefined>();
+  const add = (name: string, value: string, index: number) => {
+    const at = { file, line: lineOf(index) };
+    out.set(name, out.has(name) ? undefined : { value, at });
+  };
+  const LIT = String.raw`["']([^"'$\n]*)["']`;
+  for (const m of text.matchAll(
+    new RegExp(
+      String.raw`^[ \t]*(?:(?:def|val|var)[ \t]+|ext\.|(?:project\.)?extra\[\s*["'])([A-Za-z_]\w*)["']?\s*\]?\s*(?::\s*String\s*)?=\s*${LIT}[ \t]*;?[ \t]*$`,
+      "gm",
+    ),
+  )) {
+    if (m[1] && m[2] !== undefined) add(m[1], m[2], m.index);
+  }
+  for (const e of text.matchAll(/\bext\s*\{/g)) {
+    const b = block(text, /\bext\s*\{/g, e.index);
+    if (!b) continue;
+    const body = text.slice(b.start, b.end);
+    for (const m of body.matchAll(
+      new RegExp(String.raw`^[ \t]*([A-Za-z_]\w*)\s*=\s*${LIT}[ \t]*$`, "gm"),
+    )) {
+      if (m[1] && m[2] !== undefined) add(m[1], m[2], b.start + m.index);
+    }
+  }
+  return out;
+}
+
 /** Declarations in one build file's top-level `dependencies { }` blocks. */
 export function readDependencies(
   module: string,
@@ -303,9 +348,13 @@ export function readDependencies(
   original: string,
   catalog: Catalog | undefined,
   buildType: string,
+  /** Variables from the root build file (`ext`), seen by every module. */
+  inherited: Map<string, VersionVar | undefined> = new Map(),
 ): DependencyFact[] {
   const text = stripComments(original);
   const lineOf = lineFinder(text);
+  const vars = new Map(inherited);
+  for (const [k, v] of versionVariables(file, original)) vars.set(k, v);
   const script = block(text, /\bbuildscript\s*\{/);
   const out: DependencyFact[] = [];
   for (const m of text.matchAll(/\bdependencies\s*\{/g)) {
@@ -346,7 +395,7 @@ export function readDependencies(
         file,
         line,
       };
-      for (const fact of notation((d[2] ?? "").trim(), catalog)) {
+      for (const fact of notation((d[2] ?? "").trim(), catalog, vars)) {
         out.push({ ...base, ...fact });
       }
     }
@@ -359,7 +408,11 @@ type NotationFact = Omit<
   "module" | "configuration" | "scope" | "file" | "line"
 >;
 
-function notation(raw: string, catalog: Catalog | undefined): NotationFact[] {
+function notation(
+  raw: string,
+  catalog: Catalog | undefined,
+  vars: Map<string, VersionVar | undefined> = new Map(),
+): NotationFact[] {
   let arg = raw.replace(/\s*\{\s*$/, "").trim();
   arg = arg.replace(/^(?:enforcedPlatform|platform)\s*\(\s*/, "");
   if (/^(project|files|fileTree|gradleApi|localGroovy)\s*\(/.test(arg)) {
@@ -376,6 +429,30 @@ function notation(raw: string, catalog: Catalog | undefined): NotationFact[] {
     };
     if (version !== undefined && plainVersion(version)) {
       return [{ ...base, version }];
+    }
+    // `"g:n:$v"` or `"g:n:${v}"` in double quotes (Groovy doesn't
+    // interpolate single quotes), with v set once as a plain literal.
+    const ref =
+      /^\$(?:\{\s*)?(?:(?:rootProject|project)\.)?(?:ext\.)?([A-Za-z_]\w*)(?:\s*\})?$/.exec(
+        version ?? "",
+      );
+    if (ref?.[1] !== undefined && arg.startsWith('"') && vars.has(ref[1])) {
+      const v = vars.get(ref[1]);
+      if (v === undefined) {
+        return [
+          { ...base, unresolved: `variable ${ref[1]} is set more than once` },
+        ];
+      }
+      if (plainVersion(v.value)) {
+        return [
+          {
+            ...base,
+            version: v.value,
+            versionAt: v.at,
+            via: `string notation, variable ${ref[1]}`,
+          },
+        ];
+      }
     }
     return [
       {
@@ -497,6 +574,8 @@ export async function analyzeDependencies(
 
   const buildType = buildTypeOf(variant);
   const dependencies: DependencyFact[] = [];
+  // Root build file variables (`ext { }`) are visible in every module.
+  let rootVars = new Map<string, VersionVar | undefined>();
   for (const module of modules) {
     for (const name of ["build.gradle.kts", "build.gradle"]) {
       const rel = module === "" ? name : `${module}/${name}`;
@@ -504,8 +583,9 @@ export async function analyzeDependencies(
         () => undefined,
       );
       if (text === undefined) continue;
+      if (module === "") rootVars = versionVariables(rel, text);
       dependencies.push(
-        ...readDependencies(module, rel, text, catalog, buildType),
+        ...readDependencies(module, rel, text, catalog, buildType, rootVars),
       );
       break;
     }

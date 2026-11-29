@@ -1,0 +1,51 @@
+{
+  "findings": [
+    {
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CODE-3"
+      ],
+      "maswe": [
+        "MASWE-0044"
+      ],
+      "locations": [
+        {
+          "file": "build.gradle",
+          "line": 79
+        },
+        {
+          "file": "build.gradle",
+          "line": 80
+        }
+      ],
+      "explanation": "com.fasterxml.jackson.core:jackson-databind:2.22.2 is in the affected range of 2 OSV advisories: GHSA-cxp5-3px4-pw24/CVE-2026-91777, GHSA-wv8q-qhhj-9h54/CVE-2026-91776. OSV Maven data downloaded 2026-11-28T09:21:03.418Z (published Fri, 27 Nov 2026 10:03:35 GMT). com.fasterxml.jackson.core:jackson-core:2.22.2 is in the affected range of 2 OSV advisories: GHSA-7hhh-6rmp-j9qf/CVE-2026-89425, GHSA-p6pp-m3f8-5c89/CVE-2026-89407. OSV Maven data downloaded 2026-11-28T09:21:03.418Z (published Fri, 27 Nov 2026 10:03:35 GMT). None of the other dependencies (9 with exact versions) is in an OSV advisory's affected range. Direct dependencies only (see limits). OSV Maven data downloaded 2026-11-28T09:21:03.418Z (published Fri, 27 Nov 2026 10:03:35 GMT).\nbuild.gradle:79: api (string notation) in module (root)\nbuild.gradle:80: api (string notation) in module (root)"
+    },
+    {
+      "title": "MASTG-TEST-0227: Debugging Enabled for WebViews",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-PLATFORM-2",
+        "MASVS-RESILIENCE-4"
+      ],
+      "maswe": [
+        "MASWE-0063"
+      ],
+      "locations": [
+        {
+          "file": "src/itkach/aard2/ArticleWebView.java",
+          "line": 134
+        }
+      ],
+      "explanation": "WebView.setWebContentsDebuggingEnabled(true) is called with no debuggable check (BuildConfig.DEBUG or FLAG_DEBUGGABLE) on the line or just above it, so release builds let a connected computer inspect and change every WebView. WebView already enables debugging for debuggable builds: remove the call, or guard it.\nsrc/itkach/aard2/ArticleWebView.java:134: setWebContentsDebuggingEnabled(true)"
+    }
+  ],
+  "inspected": [
+    "build.gradle",
+    "src/itkach/aard2/ArticleWebView.java"
+  ]
+}

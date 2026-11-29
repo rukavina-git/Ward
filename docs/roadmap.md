@@ -115,9 +115,10 @@ Scope from the council of 2026-11-24
 Learn: when to cut an AI part, and shipping what the numbers support.
 - [x] `/ward:check` runs plain-code checks only (skill v3.0); agent skill
       archived in prompts/ward-check-agent/
-- [ ] Plain-code checks for the gaps both arms missed: Groovy `def`
+- [x] Plain-code checks for the gaps both arms missed: Groovy `def`
       version variables (HO-24), WebView debugging in code (HO-10),
-      FileProvider path "." (HO-20); scored on the 20 as "seen cases"
+      FileProvider path "." (HO-20); scored on the 20 as "seen cases":
+      strict 5 of 20, was 2 (docs/measurements.md, 2026-11-29)
 - [ ] Summary wording: "pending" reads as "review by hand"
 
 ## Plan 8: triage UI

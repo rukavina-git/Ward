@@ -9,6 +9,28 @@ and results that look bad for Ward.
 "$" is the API-equivalent Claude Code reports. Runs are on Karlo's Pro
 plan, not billed (ADR 0007).
 
+## 2026-11-29 Ward 1.0 analyzers on the held-out set (seen cases)
+
+- **Question:** how much do the three gap checks (ADR 0015) add to the
+  free, plain-code check?
+- **Setup:** the same 20 held-out cases, analyzers only, no LLM, Ward
+  0.14.0 plus: version variables in build files (`def x = "1.2"`,
+  `ext`, root `ext`), FileProvider paths sharing a whole root
+  (MASTG-TEST-0357), `setWebContentsDebuggingEnabled(true)` without a
+  debuggable check (MASTG-TEST-0227). About 27 seconds for all 20, $0.
+- **Numbers:** strict 5 of 20 (HO-04, 10, 20, 24, 25), was 2 of 20.
+  Lenient 9 of 20, was 6. Decoys 0. Wrong citations 0 of 516.
+  Example app: planted WebView debugging now FAIL; clean twin gains no
+  FAIL.
+- **What it means:** the free check now matches the agent's strict 5 of
+  20, at no cost and in seconds. **But these are seen cases:** the three
+  checks were written after looking at HO-10, 20 and 24, so this number
+  goes up by construction. It shows the checks work on real code, not
+  how often they'd catch an unseen bug. A fair test is the 8 unseen cases
+  (Ward 2.0, or a free analyzers-only pass on them before release).
+- **Raw data:** evals/results/held-out/analyzers-1.0.md and
+  2026-11-29-analyzers-HO-*-t1/.
+
 ## 2026-11-28 Skill v2 on the held-out set, plus analyzers-only (plan 6, step 06)
 
 - **Question:** does the agent find more real bugs than Ward's plain-code

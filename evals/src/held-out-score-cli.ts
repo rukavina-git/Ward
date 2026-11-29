@@ -40,9 +40,20 @@ interface Meta {
 
 /**
  * The table a run goes into: its setup, with "-v2" for ward-check runs
- * from Ward 0.11 on (skill v2, plan 6), so v1 and v2 never mix.
+ * from Ward 0.11 on (skill v2, plan 6), so v1 and v2 never mix, and
+ * "-1.0" for analyzer runs from Ward 0.14 on (ADR 0015: the gap checks
+ * written after seeing these cases).
  */
 function armOf(setup: string, dir: string): string {
+  if (setup === "analyzers") {
+    const v = (
+      JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) as {
+        wardVersion?: string;
+      }
+    ).wardVersion;
+    const [major = 0, minor = 0] = (v ?? "0.0").split(".").map(Number);
+    return major > 0 || minor >= 14 ? "analyzers-1.0" : setup;
+  }
   const reportPath = join(dir, "report.json");
   if (setup !== "ward-check" || !existsSync(reportPath)) return setup;
   const version = (

@@ -1,0 +1,381 @@
+{
+  "run": "2026-11-29-analyzers-HO-25-t1",
+  "case": "HO-25",
+  "kind": "dependency",
+  "found": {
+    "candidates": [
+      3
+    ],
+    "proposed": "found",
+    "label": "found"
+  },
+  "strict": {
+    "failCandidates": [
+      3
+    ],
+    "proposed": "found",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "found"
+  },
+  "decoysFlagged": {
+    "candidates": [],
+    "proposed": 0,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0357: References to Oversharing of File-Based Content Providers",
+      "where": [
+        "app/src/main/res/xml/file_providers.xml:9",
+        "libraries/push/impl/src/main/res/xml/notifications_provider_paths.xml:5"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "where": [
+        "app/src/main/AndroidManifest.xml:54"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0366: Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality",
+      "where": [
+        "libraries/pushproviders/unifiedpush/src/main/AndroidManifest.xml:11"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 3,
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "where": [
+        "gradle/libs.versions.toml:202",
+        "features/messages/impl/build.gradle.kts:71",
+        "app/build.gradle.kts:274",
+        "app/build.gradle.kts:261",
+        "app/build.gradle.kts:263",
+        "app/build.gradle.kts:264",
+        "app/build.gradle.kts:267",
+        "app/build.gradle.kts:268",
+        "app/build.gradle.kts:269",
+        "app/build.gradle.kts:270",
+        "app/build.gradle.kts:271",
+        "app/build.gradle.kts:277",
+        "app/build.gradle.kts:292",
+        "appnav/build.gradle.kts:27",
+        "appnav/build.gradle.kts:29",
+        "appnav/build.gradle.kts:30",
+        "appnav/build.gradle.kts:31",
+        "appnav/build.gradle.kts:32",
+        "appnav/build.gradle.kts:33",
+        "appnav/build.gradle.kts:34",
+        "appnav/build.gradle.kts:35",
+        "appnav/build.gradle.kts:36",
+        "appnav/build.gradle.kts:37",
+        "appnav/build.gradle.kts:38",
+        "appnav/build.gradle.kts:39",
+        "appnav/build.gradle.kts:40",
+        "appnav/build.gradle.kts:41",
+        "appnav/build.gradle.kts:42",
+        "appnav/build.gradle.kts:43",
+        "appnav/build.gradle.kts:44",
+        "appnav/build.gradle.kts:45",
+        "appnav/build.gradle.kts:46",
+        "appnav/build.gradle.kts:47",
+        "appnav/build.gradle.kts:51",
+        "appnav/build.gradle.kts:52",
+        "appnav/build.gradle.kts:53",
+        "appnav/build.gradle.kts:54",
+        "appnav/build.gradle.kts:56",
+        "appnav/build.gradle.kts:57",
+        "appnav/build.gradle.kts:58",
+        "appconfig/build.gradle.kts:54",
+        "tests/uitests/build.gradle.kts:48",
+        "tests/uitests/build.gradle.kts:52",
+        "tests/uitests/build.gradle.kts:53",
+        "tests/testutils/build.gradle.kts:25",
+        "tests/testutils/build.gradle.kts:26",
+        "tests/testutils/build.gradle.kts:27",
+        "tests/testutils/build.gradle.kts:28",
+        "tests/testutils/build.gradle.kts:29",
+        "tests/testutils/build.gradle.kts:30",
+        "tests/testutils/build.gradle.kts:33",
+        "codegen/build.gradle.kts:14"
+      ],
+      "role": "case",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 4,
+      "title": "MASTG-TEST-0235: Android App Configurations Allowing Cleartext Traffic",
+      "where": [
+        "app/src/main/res/xml/network_security_config.xml:17",
+        "app/src/main/res/xml/network_security_config.xml:18",
+        "app/src/main/res/xml/network_security_config.xml:20",
+        "app/src/main/res/xml/network_security_config.xml:22",
+        "app/src/main/res/xml/network_security_config.xml:26",
+        "app/src/main/res/xml/network_security_config.xml:27",
+        "app/src/main/res/xml/network_security_config.xml:28",
+        "app/src/main/res/xml/network_security_config.xml:30",
+        "app/src/main/res/xml/network_security_config.xml:31",
+        "app/src/main/res/xml/network_security_config.xml:32"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 5,
+      "title": "MASTG-TEST-0285: Outdated Android Version Allowing Trust in User-Provided CAs",
+      "where": [
+        "app/src/main/res/xml/network_security_config.xml:8"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 6,
+      "title": "MASTG-TEST-0286: Network Security Configuration Allowing Trust in User-Provided CAs",
+      "where": [
+        "app/src/main/res/xml/network_security_config.xml:8"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 7,
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "where": [
+        "features/call/impl/src/main/AndroidManifest.xml:18",
+        "features/call/impl/src/main/AndroidManifest.xml:19",
+        "features/call/impl/src/main/AndroidManifest.xml:20",
+        "features/location/impl/src/main/AndroidManifest.xml:12",
+        "features/location/impl/src/main/AndroidManifest.xml:13",
+        "libraries/androidutils/src/main/AndroidManifest.xml:11"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 8,
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "where": [
+        "features/preferences/impl/src/main/kotlin/io/element/android/features/preferences/impl/about/ElementLegal.kt:19",
+        "features/preferences/impl/src/main/kotlin/io/element/android/features/preferences/impl/about/ElementLegal.kt:27",
+        "features/preferences/impl/src/main/kotlin/io/element/android/features/preferences/impl/about/ElementLegal.kt:34",
+        "libraries/ui-strings/src/main/res/values-be/translations.xml:245",
+        "libraries/ui-strings/src/main/res/values-bg/translations.xml:217"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-CODE-3",
+      "exists": true,
+      "indexTitle": "The app only uses software components without known vulnerabilities.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASWE-0044",
+      "exists": true,
+      "indexTitle": "Dependencies with Known Vulnerabilities",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASWE-0026",
+      "exists": true,
+      "indexTitle": "Network Traffic Not Encrypted",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASWE-0066",
+      "exists": true,
+      "indexTitle": "Inadequate Permission Management",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASWE-0072",
+      "exists": true,
+      "indexTitle": "Inadequate Privacy Policy",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}
