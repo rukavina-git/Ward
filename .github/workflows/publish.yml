@@ -1,0 +1,49 @@
+name: Publish
+
+# Publishes plugin/ to npm as @rukavina/ward when a version tag is pushed
+# (git tag v0.17.0 && git push origin v0.17.0). npm trusted publishing:
+# no token in the repo; npm checks this workflow's OIDC identity and adds
+# a provenance statement. Setup steps: docs/release.md.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build
+      # Same gates as CI: the committed bundle must match the source.
+      - run: npm run plugin:build
+      - run: test -z "$(git status --porcelain plugin/)"
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Tag matches the package version
+        run: |
+          want="v$(node -p "require('./plugin/package.json').version")"
+          test "$GITHUB_REF_NAME" = "$want" || { echo "tag $GITHUB_REF_NAME, package $want"; exit 1; }
+      - run: npm publish --provenance --access public
+        working-directory: plugin

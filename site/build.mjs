@@ -161,13 +161,7 @@ ${scripts}
 
 const copyBtn = (text) =>
   `<button class="copy" type="button" data-copy="${esc(text)}">${COPY}<span>Copy</span></button>`;
-const COPY_JS = `<script>
-document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
-  const l = b.querySelector("span"); b.dataset.done = ""; l.textContent = "Copied";
-  setTimeout(() => { delete b.dataset.done; l.textContent = "Copy"; }, 1600);
-}));
-</script>`;
+const COPY_JS = `<script src="assets/copy.js" defer></script>`;
 
 // ---------------------------------------------------------------- verdicts
 const ORDER = [
@@ -397,7 +391,7 @@ const evalBody = `<main class="page"><div class="wrap">
   <tr><td>Found, lenient</td><td>${esc(shortOf(metric("Found (lenient")))}</td><td>8 of 20</td></tr>
   <tr><td>Decoys flagged</td><td>${esc(metric("Decoys flagged"))}</td><td>0</td></tr>
   <tr><td>Wrong citations</td><td>${esc(shortOf(metric("Wrong citations")))}</td><td>0 of 809</td></tr>
-  <tr><td>Time and cost, all 20</td><td>under 30 s, $0</td><td>about 2 h, $46 API-equivalent</td></tr>
+  <tr><td>Time and cost, all 20</td><td>under 30 s, $0</td><td>over 2 h, $46 API-equivalent</td></tr>
 </table>
 <div class="callout"><b>Read the 5 of 20 with care.</b> Ward's last three checks (version variables in build files, FileProvider paths, WebView debugging) were written after studying cases HO-10, HO-20 and HO-24, so those three go up by construction. Eight cases nobody has looked at are kept for a fair test. With 20 cases, a found rate is uncertain by about ±22 points.</div>
 <p>Why the agent isn't in 1.0: it found the same number of real bugs strictly, at about $2.40 and 7 minutes a check. Ward 2.0 brings it back only if focused hunts find at least 2 of those 8 unseen cases beyond the free check, with no wrong citations.</p>
@@ -466,7 +460,7 @@ const demoBody = `<main class="page"><div class="wrap">
 const searchBody = `<main class="page"><div class="wrap">
 <h1>Search OWASP MASVS, MASTG and MASWE</h1>
 <p class="lede">The same search Ward's tools use, running in your browser. No server, no AI: keyword matching (BM25) over ${"{N}"} passages from the pinned OWASP sources.</p>
-<form class="sbox" role="search" onsubmit="return false"><label for="q" class="sr" style="position:absolute;left:-9999px">Search</label>${SEARCH}<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. cleartext traffic, MASTG-TEST-0226, backup"></form>
+<form class="sbox" role="search"><label for="q" class="sr" style="position:absolute;left:-9999px">Search</label>${SEARCH}<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. cleartext traffic, MASTG-TEST-0226, backup"></form>
 <div class="chips" aria-label="Examples"><button type="button">android:debuggable</button><button type="button">certificate pinning</button><button type="button">MASVS-STORAGE-1</button><button type="button">exported content provider</button><button type="button">WebView JavaScript</button></div>
 <p class="status" id="status" role="status" aria-live="polite">Loading the index…</p>
 <ol class="results" id="results"></ol>
@@ -559,7 +553,7 @@ write(
   }),
 );
 write("assets/search-data.json", JSON.stringify({ records, chunks }));
-for (const f of ["site.css", "icon.svg", "search-page.js"])
+for (const f of ["site.css", "icon.svg", "search-page.js", "copy.js"])
   copyFileSync(path.join(src, f), path.join(out, "assets", f));
 cpSync(path.join(src, "fonts"), path.join(out, "assets/fonts"), {
   recursive: true,

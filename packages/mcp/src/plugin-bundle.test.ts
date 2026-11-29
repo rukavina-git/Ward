@@ -88,4 +88,20 @@ describe("plugin bundle", () => {
     ) as { version: string };
     expect(manifest.version).toBe(WARD_VERSION);
   });
+
+  it("the npm package and the marketplace entry carry the same version", () => {
+    const pkg = JSON.parse(readFileSync(plugin("package.json"), "utf8")) as {
+      name: string;
+      version: string;
+      bin: Record<string, string>;
+    };
+    expect(pkg.version).toBe(WARD_VERSION);
+    expect(pkg.bin["ward-mcp"]).toBe("server/index.mjs");
+    const market = JSON.parse(
+      readFileSync(plugin("../.claude-plugin/marketplace.json"), "utf8"),
+    ) as { plugins: { name: string; version: string }[] };
+    expect(market.plugins.find((p) => p.name === "ward")?.version).toBe(
+      WARD_VERSION,
+    );
+  });
 });

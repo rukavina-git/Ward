@@ -102,6 +102,7 @@ function run(query) {
   list.innerHTML = out.join("");
 }
 
+q.form?.addEventListener("submit", (e) => e.preventDefault());
 let timer;
 q.addEventListener("input", () => {
   clearTimeout(timer);

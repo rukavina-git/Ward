@@ -143,9 +143,11 @@ Learn: local tools that are safe by design.
       builds landing, install, sample report, eval and search
 - [x] Static site: demo page (a real run, generated at build time) and
       eval traces (each case links to its run folder and fix commit)
-- [ ] (me) Deploy, DNS for ward.rukavina.app
-- [ ] Publish the plugin (npm, trusted publishing); weekly source-update job
-- [ ] Case study on rukavina.app
+- [ ] (me) Deploy, DNS for ward.rukavina.app (steps: docs/release.md; vercel.json ready)
+- [ ] Publish the plugin as @rukavina/ward: package and publish
+      workflow ready (docs/release.md); first publish is Karlo's.
+      Weekly source-update job still to do
+- [ ] Case study on rukavina.app (draft: docs/case-study.md)
 
 ## Ward 2.0 (ADR 0015)
 Everything here builds on what's kept: Plan 6 results, the council of

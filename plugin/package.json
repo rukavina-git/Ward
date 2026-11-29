@@ -1,0 +1,43 @@
+{
+  "name": "@rukavina/ward",
+  "version": "0.17.0",
+  "description": "Pre-publish check for Android apps: an MCP server with OWASP MASVS/MASTG checks, plain-code analyzers and a cited report. No LLM calls of its own.",
+  "license": "MIT AND CC-BY-SA-4.0",
+  "author": "Ivan Karlo Rukavina",
+  "homepage": "https://ward.rukavina.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rukavina-git/Ward.git",
+    "directory": "plugin"
+  },
+  "bugs": "https://github.com/rukavina-git/Ward/issues",
+  "keywords": [
+    "android",
+    "security",
+    "owasp",
+    "masvs",
+    "mastg",
+    "mcp",
+    "claude-code"
+  ],
+  "type": "module",
+  "bin": {
+    "ward-mcp": "server/index.mjs"
+  },
+  "files": [
+    "server",
+    "data",
+    "skills",
+    ".claude-plugin",
+    ".mcp.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
