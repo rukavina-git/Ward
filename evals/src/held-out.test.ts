@@ -122,7 +122,10 @@ describe("held-out batch 2", () => {
     // One fix commit may hold two issues (HO-29, HO-30), but never one from batch 1.
     const fixes1 = new Set(batch1.cases.map((c) => c.fix));
     for (const c of key.cases) expect(fixes1.has(c.fix), c.id).toBe(false);
-    const both = parseHeldOut({ ...key, cases: [...batch1.cases, ...key.cases] });
+    const both = parseHeldOut({
+      ...key,
+      cases: [...batch1.cases, ...key.cases],
+    });
     expect(
       offlineProblems(both, kb).filter((p) => /cases \(max/.test(p)),
     ).toEqual([]);

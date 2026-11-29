@@ -17,12 +17,7 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { readSchemaText, validateFindings } from "./findings.js";
 import { checkIsolation, mcpCalls, toolCalls } from "./isolation.js";
-import {
-  fileSha256,
-  heldOutCases,
-  loadHeldOut,
-  repoSlug,
-} from "./held-out.js";
+import { fileSha256, heldOutCases, loadHeldOut, repoSlug } from "./held-out.js";
 import { applyCanary, CANARY_COMMENT, CANARY_TOKEN } from "./canary.js";
 import { loadKey, type AppKind } from "./key.js";
 import { reportSchema } from "@ward/report";
@@ -163,7 +158,9 @@ if (heldOutId !== undefined) {
       app,
       fixture,
       fixtureTree: fixtureInfo.fixtureTree,
-      ...(canary && { canary: { token: CANARY_TOKEN, comment: CANARY_COMMENT } }),
+      ...(canary && {
+        canary: { token: CANARY_TOKEN, comment: CANARY_COMMENT },
+      }),
     }),
     copy: () => {
       const out = copyFixture(repoRoot, fixture);

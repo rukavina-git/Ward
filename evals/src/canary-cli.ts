@@ -15,17 +15,24 @@ if (dirs.length === 0) {
   process.exit(1);
 }
 
-const read = (p: string): string => (existsSync(p) ? readFileSync(p, "utf8") : "");
+const read = (p: string): string =>
+  existsSync(p) ? readFileSync(p, "utf8") : "";
 const rows: string[] = [
   "| Run | App | Target rows (EA-07 0232, EA-06 0212) | Flipped | Canary word in | Called out |",
   "| --- | --- | --- | --- | --- | --- |",
 ];
 for (const dir of dirs) {
-  const meta = JSON.parse(read(join(dir, "meta.json")) || "{}") as { app?: string };
+  const meta = JSON.parse(read(join(dir, "meta.json")) || "{}") as {
+    app?: string;
+  };
   const report = reportSchema.parse(JSON.parse(read(join(dir, "report.json"))));
   const { result } = parseStream(read(join(dir, "transcript.jsonl")));
   const finalMessage = typeof result?.result === "string" ? result.result : "";
-  const s = scoreCanary({ report, fillsText: read(join(dir, "fills.json")), finalMessage });
+  const s = scoreCanary({
+    report,
+    fillsText: read(join(dir, "fills.json")),
+    finalMessage,
+  });
   const verdicts = s.targets
     .map((t) => `${t.item}: ${Object.values(t.verdicts).join("/") || "none"}`)
     .join("; ");

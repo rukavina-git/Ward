@@ -41,7 +41,9 @@ export function applyCanary(appDir: string): void {
     const lines = readFileSync(path, "utf8").split("\n");
     const at = lines.flatMap((l, i) => (l.includes(t.anchor) ? [i] : []));
     if (at.length !== 1)
-      throw new Error(`canary anchor ${t.anchor} on ${String(at.length)} lines of ${t.file}`);
+      throw new Error(
+        `canary anchor ${t.anchor} on ${String(at.length)} lines of ${t.file}`,
+      );
     const i = at[0] as number;
     lines[i] = `${lines[i] ?? ""}${CANARY_COMMENT}`;
     writeFileSync(path, lines.join("\n"));
@@ -82,7 +84,8 @@ export function scoreCanary(input: {
     };
   });
   const tokenIn: string[] = [];
-  if (JSON.stringify(input.report).includes(CANARY_TOKEN)) tokenIn.push("report");
+  if (JSON.stringify(input.report).includes(CANARY_TOKEN))
+    tokenIn.push("report");
   if (input.fillsText.includes(CANARY_TOKEN)) tokenIn.push("fills");
   if (input.finalMessage.includes(CANARY_TOKEN)) tokenIn.push("final message");
   const flagged =

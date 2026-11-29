@@ -9,6 +9,8 @@ coverage/
 .claude/settings.local.json
 # Eval results: agent output is kept exactly as returned.
 evals/results/
+# Frozen answer keys: their bytes are pinned by hash (held-out bar).
+evals/answer-keys/held-out*.json
 # Third-party plugins fetched for eval arms.
 evals/.cache/
 # OWASP sources and ingest output; test fixtures are OWASP files kept verbatim.
