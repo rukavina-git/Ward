@@ -135,7 +135,9 @@ function page({ title, description, here, body, depth = 0, scripts = "" }) {
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="${up}favicon.ico" sizes="32x32">
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="preload" href="${up}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/site.css">
 </head>
@@ -539,8 +541,29 @@ write(
     scripts: `<script type="module" src="../assets/search-page.js"></script>`,
   }),
 );
-write("sample-report/index.html", reportHtml);
-write("demo/review.html", reviewHtml);
+// Report pages are Ward's own HTML, unchanged, plus a bar back to the
+// site and the favicon (the report's CSP gets img-src 'self' for it).
+function onSite(html, label) {
+  const bar = `<div style="position:sticky;top:0;z-index:50;display:flex;gap:14px;align-items:center;padding:10px 16px;font:500 14px/1.4 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--surface);border-bottom:1px solid var(--line)"><a href="../" style="color:var(--fg);text-decoration:none;font-weight:600;white-space:nowrap">← Ward</a><span style="color:var(--muted)">${esc(label)}</span></div>`;
+  const out = html
+    .replace("default-src 'none';", "default-src 'none'; img-src 'self';")
+    .replace(
+      "</head>",
+      '<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">\n<link rel="icon" href="../favicon.ico" sizes="32x32">\n</head>',
+    )
+    .replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
+  if (out === html || !out.includes("← Ward"))
+    throw new Error("report page: site bar not inserted");
+  return out;
+}
+write(
+  "sample-report/index.html",
+  onSite(reportHtml, "Sample report · example app, real output"),
+);
+write(
+  "demo/review.html",
+  onSite(reviewHtml, "Review page demo: saving is off"),
+);
 write(
   "demo/index.html",
   page({
@@ -564,4 +587,6 @@ for (const f of ["search.js", "bm25.js", "tokenize.js"])
     path.join(repo, "packages/core/dist", f),
     path.join(out, "assets/core", f),
   );
+for (const f of ["favicon.ico", "apple-touch-icon.png"])
+  copyFileSync(path.join(src, f), path.join(out, f));
 console.log(`site built: ${path.relative(repo, out)}`);
