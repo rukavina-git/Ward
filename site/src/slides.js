@@ -1,38 +1,38 @@
 /* global document, window, IntersectionObserver, setTimeout, clearTimeout */
-// Demo slides: a horizontal scroll-snap track that works on its own
-// (swipe, scrollbar, the dot links). This adds the arrows, the counter,
-// keyboard keys and the current dot.
-const root = document.querySelector(".slides");
+// Demo tour: a horizontal scroll-snap track that works on its own (swipe,
+// the step links). This adds the side arrows, the step bar's state,
+// arrow keys, and fits the box to the current step's height.
+const root = document.querySelector(".tour");
 if (root) {
   const track = root.querySelector(".track");
   const slides = [...track.children];
   const prev = root.querySelector(".prev");
   const next = root.querySelector(".next");
-  const count = root.querySelector(".slides-count b");
-  const dots = [...root.querySelectorAll(".dots a")];
+  const steps = [...root.querySelectorAll(".tour-steps a")];
+  const live = root.querySelector("[aria-live]");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let at = 0;
+  let at = -1;
   let jumping = 0;
 
-  // Each slide keeps its own height instead of the tallest one's.
   const fit = () => {
     track.style.height = `${slides[at].offsetHeight}px`;
   };
   const show = (n) => {
+    if (n === at) return;
     at = n;
     fit();
-    count.textContent = String(n + 1);
     prev.disabled = n === 0;
     next.disabled = n === slides.length - 1;
-    dots.forEach((d, i) =>
-      i === n
-        ? d.setAttribute("aria-current", "step")
-        : d.removeAttribute("aria-current"),
-    );
+    steps.forEach((a, i) => {
+      a.classList.toggle("done", i < n);
+      if (i === n) a.setAttribute("aria-current", "step");
+      else a.removeAttribute("aria-current");
+    });
+    live.textContent = `Step ${n + 1} of ${slides.length}: ${slides[n].querySelector("h2").textContent}`;
   };
   const go = (n) => {
     const to = Math.max(0, Math.min(slides.length - 1, n));
-    // Ignore the slides passed on the way while the scroll runs.
+    // Ignore the steps passed on the way while the scroll runs.
     clearTimeout(jumping);
     jumping = setTimeout(() => (jumping = 0), 900);
     track.scrollTo({
@@ -43,6 +43,22 @@ if (root) {
   };
 
   root.classList.add("js-on");
+  show(0);
+  live.textContent = "";
+  prev.addEventListener("click", () => go(at - 1));
+  next.addEventListener("click", () => go(at + 1));
+  steps.forEach((a, i) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      go(i);
+    }),
+  );
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") go(at + 1);
+    else if (e.key === "ArrowLeft") go(at - 1);
+    else return;
+    e.preventDefault();
+  });
   window.addEventListener("resize", fit);
   track.addEventListener("scrollend", () => {
     clearTimeout(jumping);
@@ -51,22 +67,7 @@ if (root) {
   root
     .querySelectorAll("img")
     .forEach((img) => img.addEventListener("load", fit));
-  show(0);
-  prev.addEventListener("click", () => go(at - 1));
-  next.addEventListener("click", () => go(at + 1));
-  dots.forEach((d, i) =>
-    d.addEventListener("click", (e) => {
-      e.preventDefault();
-      go(i);
-    }),
-  );
-  track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") go(at + 1);
-    else if (e.key === "ArrowLeft") go(at - 1);
-    else return;
-    e.preventDefault();
-  });
-  // Swipes and scrollbar drags update the counter too.
+  // Swipes update the step bar too.
   const seen = new IntersectionObserver(
     (entries) => {
       for (const e of entries)

@@ -463,8 +463,10 @@ const shotImg = (name, alt) => {
     `<source media="${media}" srcset="../assets/demo/${file}" ${shotSize(file)}>`;
   return `<picture>${source("(max-width: 600px) and (prefers-color-scheme: dark)", f("dark", "-sm"))}${source("(max-width: 600px)", f("light", "-sm"))}${source("(prefers-color-scheme: dark)", f("dark"))}<img src="../assets/demo/${f("light")}" alt="${esc(alt)}" ${shotSize(f("light"))} decoding="async"></picture>`;
 };
+const CHEV = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SLIDES = [
   {
+    short: "Check",
     title: "Run <code>/ward:check</code>",
     text: "In your Android project, in Claude Code. Ward's analyzers read the merged manifest, network config, build files and dependencies. Seconds, and no AI calls of Ward's own. Your agent shows this summary.",
     media: termOf(
@@ -480,6 +482,7 @@ const SLIDES = [
     kind: "term",
   },
   {
+    short: "Report",
     title: "Every control gets a status",
     text: `The report opens in your browser. ${total} checks across all MASVS groups, each one FAIL, to review, manual, needs a running app, no finding or N/A. Nothing is silently skipped, and nothing says PASS.`,
     media: shotImg(
@@ -488,6 +491,7 @@ const SLIDES = [
     ),
   },
   {
+    short: "Finding",
     title: "A finding you can check",
     text: `Follow one finding through the run: <code>${esc(debuggable.id)}</code>. The release build is debuggable. Ward gives the file and line, the line it read, and the OWASP test it fails; the ID links to the OWASP text.`,
     media: shotImg(
@@ -496,6 +500,7 @@ const SLIDES = [
     ),
   },
   {
+    short: "Not checked",
     title: "What Ward didn't check, said plainly",
     text: "Where Ward has no plain-code check, the check is marked to review or manual, with the OWASP text one click away. That list is the part an agent's own review never shows you.",
     media: shotImg(
@@ -504,11 +509,13 @@ const SLIDES = [
     ),
   },
   {
+    short: "Fix",
     title: "Decide: fix",
     text: "<code>/ward:review</code> serves the same report on your machine with a decision on each open item. This one gets Fix.",
     media: shotImg("decide", `Review page: ${debuggable.id} with Fix selected`),
   },
   {
+    short: "Accept",
     title: "Or accept, with a reason",
     text: "An exported content provider may be public on purpose. Accept needs a written reason, so the call is on record for your team and your auditor.",
     media: shotImg(
@@ -517,12 +524,14 @@ const SLIDES = [
     ),
   },
   {
+    short: "Decisions",
     title: "Decisions you commit",
     text: "Decisions go to <code>.ward/decisions.json</code>, so they show up in the pull request. Each stores a fingerprint of the evidence: moving code keeps the decision, changed evidence reopens it. (2 of the 5 decisions in this run.)",
     media: `<pre class="term json"><span class="p">.ward/decisions.json</span>\n\n${esc(decisionsExcerpt)}</pre>`,
     kind: "term",
   },
   {
+    short: "Rerun",
     title: "<code>/ward:fix</code>, then check again",
     text: "Your agent fixes only what you marked fix, one item at a time, and reruns the check. The fixing is your agent's work, not Ward's, and isn't part of Ward's eval. The rerun counts your decisions:",
     media: termOf("/ward:check", rerunTop),
@@ -534,23 +543,26 @@ const demoBody = `<main class="page"><div class="wrap">
 <h1>A real run, step by step</h1>
 <p class="lede">Ward on its example app, an Android app with planted issues. Every screen and output below comes from this site's build, made by Ward ${esc(VERSION)}. Nothing is mocked or edited.</p>
 </div>
-<section class="slides" aria-roledescription="carousel" aria-label="Demo">
-  <div class="slides-bar">
-    <p class="slides-count" aria-live="polite"><b>1</b> / ${SLIDES.length}</p>
-    <div class="slides-nav"><button type="button" class="prev" aria-label="Previous step" disabled>${ARROW}</button><button type="button" class="next" aria-label="Next step">${ARROW}</button></div>
-  </div>
-  <ol class="track" tabindex="0">
+<section class="tour" aria-roledescription="carousel" aria-label="Demo in ${SLIDES.length} steps">
+  <div class="tour-box">
+    <div class="tour-head">
+      <button type="button" class="tour-arrow prev" aria-label="Previous step" disabled>${CHEV}</button>
+      <ol class="tour-steps">${SLIDES.map((s, i) => `<li><a href="#step-${i + 1}"${i === 0 ? ' aria-current="step"' : ""}><span class="seg"></span><span class="lbl">${s.short}</span></a></li>`).join("")}</ol>
+      <button type="button" class="tour-arrow next" aria-label="Next step">${CHEV}</button>
+    </div>
+    <ol class="track" tabindex="0" aria-label="Steps; arrow keys move between them">
 ${SLIDES.map(
   (
     s,
     i,
-  ) => `    <li class="slide${s.kind ? ` is-${s.kind}` : ""}" id="step-${i + 1}" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}">
-      <div class="cap"><span class="n">${i + 1}</span><h2>${s.title}</h2><p>${s.text}</p></div>
+  ) => `    <li class="slide${s.kind ? ` is-${s.kind}` : ""}" id="step-${i + 1}" aria-roledescription="slide" aria-label="Step ${i + 1} of ${SLIDES.length}">
+      <div class="cap"><h2>${s.title}</h2><p>${s.text}</p></div>
       <div class="media">${s.media}</div>
     </li>`,
 ).join("\n")}
-  </ol>
-  <ol class="dots">${SLIDES.map((s, i) => `<li><a href="#step-${i + 1}" aria-label="Step ${i + 1}"${i === 0 ? ' aria-current="step"' : ""}></a></li>`).join("")}</ol>
+    </ol>
+  </div>
+  <p class="sr" aria-live="polite"></p>
 </section>
 <div class="after-demo">
   <a class="btn btn-primary" href="../install/">Run it on your app ${ARROW}</a>
