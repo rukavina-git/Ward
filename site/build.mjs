@@ -266,7 +266,9 @@ const indexBody = `<main>
   <div>
     <h1>Every control accounted for. Every finding&nbsp;cited.</h1>
     <p class="lede">Ward is a pre-publish check for Android apps that runs inside Claude Code. It checks your app against OWASP MASVS with plain code, cites file:line for every finding, and says plainly what it couldn't check.</p>
-    <div class="cmd"><code>${INSTALL.split(" ").map((w) => `<span>${esc(w)}</span>`).join(" ")}</code>${copyBtn(INSTALL)}</div>
+    <div class="cmd"><code>${INSTALL.split(" ")
+      .map((w) => `<span>${esc(w)}</span>`)
+      .join(" ")}</code>${copyBtn(INSTALL)}</div>
     <p class="after"><a href="demo/">See a real run →</a><span>Free, local, no API key.</span></p>
   </div>
   ${shot}
