@@ -1,0 +1,169 @@
+{
+  "findings": [
+    {
+      "title": "MASTG-TEST-0202: References to APIs and Permissions for Accessing External Storage",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-STORAGE-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0002"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt",
+          "line": 224
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 43
+        }
+      ],
+      "explanation": "WRITE_EXTERNAL_STORAGE is declared (up to API 29) and the background-photo action writes camera captures unencrypted to getExternalFilesDir(Pictures); with minSdk 26 those files are readable by apps holding storage permissions on Android 8-9. The agent workspace and models also live under getExternalFilesDir.\napp/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt:224: Covertly captured photos are written unencrypted to app-specific external storage.\napp/src/main/AndroidManifest.xml:43: External storage write permission declared for API <= 29."
+    },
+    {
+      "title": "MASTG-TEST-0216: Sensitive Data Not Excluded From Backup",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0006"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 65
+        },
+        {
+          "file": "app/src/main/res/xml/data_extraction_rules.xml",
+          "line": 9
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 67
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 68
+        }
+      ],
+      "explanation": "Backup is enabled and the backup rules leave getExternalFilesDir content (agent workspace, background photos) included; a backup/restore run would restore those files. Ward's analyzer said: Backup is on with backup rules. Check that the rules exclude credentials, tokens and other sensitive files.\napp/src/main/AndroidManifest.xml:65: Backup is enabled.\napp/src/main/res/xml/data_extraction_rules.xml:9: No external-domain exclusion.\napp/src/main/AndroidManifest.xml:67: rules file @xml/data_extraction_rules\napp/src/main/AndroidManifest.xml:68: rules file @xml/backup_rules"
+    },
+    {
+      "title": "MASTG-TEST-0231: References to Logging APIs",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0005"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/com/opendroid/ai/accessibility/WhatsAppAutomator.kt",
+          "line": 116
+        }
+      ],
+      "explanation": "Release R8 rules strip only Log.d and Log.v; a Log.w call that survives in release logs the content of the user's WhatsApp message input field.\napp/src/main/java/com/opendroid/ai/accessibility/WhatsAppAutomator.kt:116: Message text from the chat input is written to logcat at warning level, which is not stripped in release."
+    },
+    {
+      "title": "MASTG-TEST-0262: References to Backup Configurations Not Excluding Sensitive Data",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0006"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 65
+        },
+        {
+          "file": "app/src/main/res/xml/data_extraction_rules.xml",
+          "line": 9
+        },
+        {
+          "file": "app/src/main/res/xml/backup_rules.xml",
+          "line": 8
+        },
+        {
+          "file": "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt",
+          "line": 224
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 67
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 68
+        }
+      ],
+      "explanation": "Backup is enabled and the rules exclude sharedpref, database and files/datastore only; files under getExternalFilesDir (agent workspace, background photos) are included by Auto Backup and not excluded. Ward's analyzer said: Backup is on with backup rules. Check that the rules exclude credentials, tokens and other sensitive files.\napp/src/main/AndroidManifest.xml:65: Backup is enabled (the rule files' comments wrongly say it is disabled).\napp/src/main/res/xml/data_extraction_rules.xml:9: Cloud backup rules have no exclusion for the external domain.\napp/src/main/res/xml/backup_rules.xml:8: Full-backup rules have no exclusion for the external domain.\napp/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt:224: Captured photos land in the backed-up external files directory.\napp/src/main/AndroidManifest.xml:67: rules file @xml/data_extraction_rules\napp/src/main/AndroidManifest.xml:68: rules file @xml/backup_rules"
+    },
+    {
+      "title": "MASTG-TEST-0316: App Exposing User Authentication Data in Text Input Fields",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0036"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt",
+          "line": 381
+        }
+      ],
+      "explanation": "The social account access-token / API key field is a plain OutlinedTextField with no visual transformation, so the credential is shown in clear text.\napp/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt:381: Access token field is not masked."
+    }
+  ],
+  "inspected": [
+    "app/build.gradle",
+    "app/proguard-rules.pro",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/com/opendroid/ai/MainActivity.kt",
+    "app/src/main/java/com/opendroid/ai/accessibility/OpenDroidAccessibilityService.kt",
+    "app/src/main/java/com/opendroid/ai/accessibility/WhatsAppAutomator.kt",
+    "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt",
+    "app/src/main/java/com/opendroid/ai/actions/CalendarActions.kt",
+    "app/src/main/java/com/opendroid/ai/actions/CommunicationActions.kt",
+    "app/src/main/java/com/opendroid/ai/actions/SmartHomeActions.kt",
+    "app/src/main/java/com/opendroid/ai/core/agent/AutoReplyEngine.kt",
+    "app/src/main/java/com/opendroid/ai/core/agent/ReplyDispatcher.kt",
+    "app/src/main/java/com/opendroid/ai/core/llm/ModelDownloadForegroundInfoFactory.kt",
+    "app/src/main/java/com/opendroid/ai/core/llm/prompts/PlanningPrompts.kt",
+    "app/src/main/java/com/opendroid/ai/core/security/KeystoreSecretStorage.kt",
+    "app/src/main/java/com/opendroid/ai/core/security/ProviderCredentialStore.kt",
+    "app/src/main/java/com/opendroid/ai/core/security/SocialCredentialStore.kt",
+    "app/src/main/java/com/opendroid/ai/core/service/BootReceiver.kt",
+    "app/src/main/java/com/opendroid/ai/core/service/McpConfigStore.kt",
+    "app/src/main/java/com/opendroid/ai/core/service/OpenDroidService.kt",
+    "app/src/main/java/com/opendroid/ai/core/storage/StorageWorkspaceProvider.kt",
+    "app/src/main/java/com/opendroid/ai/core/util/SmsSender.kt",
+    "app/src/main/java/com/opendroid/ai/data/repository/SocialRepository.kt",
+    "app/src/main/java/com/opendroid/ai/social/core/SocialManager.kt",
+    "app/src/main/java/com/opendroid/ai/social/core/adapter/TelegramAdapter.kt",
+    "app/src/main/java/com/opendroid/ai/ui/Navigation.kt",
+    "app/src/main/java/com/opendroid/ai/ui/screens/SettingsScreen.kt",
+    "app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt",
+    "app/src/main/res/xml/backup_rules.xml",
+    "app/src/main/res/xml/data_extraction_rules.xml",
+    "app/src/main/res/xml/network_security_config.xml"
+  ]
+}

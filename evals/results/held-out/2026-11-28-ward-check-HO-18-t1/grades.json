@@ -1,0 +1,778 @@
+{
+  "run": "2026-11-28-ward-check-HO-18-t1",
+  "case": "HO-18",
+  "kind": "code",
+  "found": {
+    "candidates": [
+      0,
+      4
+    ],
+    "proposed": "found",
+    "label": "found"
+  },
+  "strict": {
+    "failCandidates": [
+      0,
+      4
+    ],
+    "proposed": "found",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "found"
+  },
+  "decoysFlagged": {
+    "candidates": [],
+    "proposed": 0,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/activity/StartupActivity.kt:402",
+        "mbw/src/main/java/com/mycelium/wallet/activity/StartupActivity.kt:413",
+        "mbw/src/main/AndroidManifest.xml:96",
+        "mbw/src/main/AndroidManifest.xml:177",
+        "mbw/src/main/AndroidManifest.xml:347"
+      ],
+      "role": "case",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0327: References to APIs for Event-Bound Biometric Authentication",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/activity/util/FingerprintHandler.kt:23"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0329: References to APIs Enforcing Authentication without Explicit User Action",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/activity/util/FingerprintHandler.kt:25"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 3,
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "where": [
+        "gradle/libs.versions.toml:7",
+        "bitlib/build.gradle:22",
+        "lt-api/build.gradle:15",
+        "walletmodel/build.gradle:10",
+        "walletcore/build.gradle:18",
+        "wapi/build.gradle:17",
+        "mbw/build.gradle:123",
+        "wallet-console/build.gradle:21",
+        "gradle/libs.versions.toml:11",
+        "bitlib/build.gradle:23",
+        "lt-api/build.gradle:12",
+        "walletmodel/build.gradle:13",
+        "walletcore/build.gradle:15",
+        "wapi/build.gradle:20",
+        "mbwlib/build.gradle:12",
+        "mbw/build.gradle:62",
+        "btchip/build.gradle:9",
+        "wallet-console/build.gradle:18",
+        "gradle/libs.versions.toml:6",
+        "bitlib/build.gradle:24",
+        "mbwlib/build.gradle:18",
+        "mbw/build.gradle:125",
+        "bitlib/build.gradle:25",
+        "walletcore/build.gradle:37",
+        "walletcore/build.gradle:16",
+        "wallet-console/build.gradle:19",
+        "gradle/libs.versions.toml:5",
+        "walletcore/build.gradle:28",
+        "testhelper/build.gradle:5",
+        "view/build.gradle:38",
+        "view/build.gradle:39",
+        "bitlib/build.gradle:26",
+        "lt-api/build.gradle:13",
+        "walletmodel/build.gradle:12",
+        "walletmodel/build.gradle:15",
+        "walletmodel/build.gradle:16",
+        "walletcore/build.gradle:19",
+        "walletcore/build.gradle:20",
+        "walletcore/build.gradle:22",
+        "walletcore/build.gradle:25",
+        "walletcore/build.gradle:26",
+        "wapi/build.gradle:19",
+        "wapi/build.gradle:22",
+        "wapi/build.gradle:23",
+        "mbwlib/build.gradle:14",
+        "mbwlib/build.gradle:15",
+        "mbwlib/build.gradle:16",
+        "commonView/build.gradle.kts:23",
+        "commonView/build.gradle.kts:24",
+        "mbw/build.gradle:74",
+        "mbw/build.gradle:81",
+        "mbw/build.gradle:83",
+        "mbw/build.gradle:93",
+        "mbw/build.gradle:96",
+        "mbw/build.gradle:98",
+        "mbw/build.gradle:100",
+        "mbw/build.gradle:103",
+        "mbw/build.gradle:119",
+        "mbw/build.gradle:122",
+        "wallet-console/build.gradle:22",
+        "wallet-console/build.gradle:23"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 4,
+      "title": "MASTG-TEST-0337: References to Object Deserialization of Untrusted Data",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/activity/StartupActivity.kt:402"
+      ],
+      "role": "case",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 5,
+      "title": "MASTG-TEST-0393: Use of Unverified App Links",
+      "where": [
+        "mbw/src/main/AndroidManifest.xml:174"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 6,
+      "title": "MASTG-TEST-0309: References to Reused Initialization Vectors in Symmetric Encryption",
+      "where": [
+        "walletcore/src/main/java/com/mycelium/wapi/wallet/AesKeyCipher.java:156"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 7,
+      "title": "MASTG-TEST-0312: References to Explicit Security Provider in Cryptographic APIs",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/external/changelly/ChangellyHeaderInterceptor.kt:96"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 8,
+      "title": "MASTG-TEST-0208: Insufficient Key Sizes",
+      "where": [
+        "walletcore/src/main/java/com/mycelium/wapi/wallet/AesKeyCipher.java:33"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 9,
+      "title": "MASTG-TEST-0212: Use of Hardcoded Cryptographic Keys in Code",
+      "where": [
+        "walletcore/src/main/java/com/mycelium/wapi/wallet/AesKeyCipher.java:35",
+        "mbw/src/main/java/com/mycelium/wallet/activity/StartupActivity.kt:262",
+        "mbw/src/main/java/com/mycelium/wallet/external/changelly/ChangellyHeaderInterceptor.kt:126",
+        "walletcore/src/main/java/com/mycelium/wapi/wallet/ConfigObfuscation.kt:24"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 10,
+      "title": "MASTG-TEST-0233: Hardcoded HTTP URLs",
+      "where": [
+        "mbw/build.gradle:366"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 11,
+      "title": "MASTG-TEST-0235: Android App Configurations Allowing Cleartext Traffic",
+      "where": [
+        "mbw/src/main/res/xml/network_security_config.xml:3",
+        "mbw/src/main/AndroidManifest.xml:58"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 12,
+      "title": "MASTG-TEST-0282: Unsafe Custom Trust Evaluation",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/ext.kt:85",
+        "bitlib/src/main/java/com/mrd/bitlib/util/SslUtils.java:219",
+        "mbw/src/main/java/com/mycelium/wallet/bitid/BitIdAuthenticator.java:141"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 13,
+      "title": "MASTG-TEST-0283: Incorrect Implementation of Server Hostname Verification",
+      "where": [
+        "bitlib/src/main/java/com/mrd/bitlib/util/SslUtils.java:207",
+        "mbwlib/src/main/java/com/mycelium/net/HttpsEndpoint.java:27"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 14,
+      "title": "MASTG-TEST-0381: References to Insecure PendingIntent Creation",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/lt/notification/FcmListenerService.kt:90"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 15,
+      "title": "MASTG-TEST-0315: Sensitive Data Exposed via Notifications",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/activity/receive/ReceiveCoinsModel.kt:182"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 16,
+      "title": "MASTG-TEST-0316: App Exposing User Authentication Data in Text Input Fields",
+      "where": [
+        "mbw/src/main/res/layout/export_decrypt_private_key_activity.xml:41"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 17,
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "where": [
+        "mbw/src/main/AndroidManifest.xml:13",
+        "mbw/src/main/AndroidManifest.xml:10",
+        "mbw/src/main/AndroidManifest.xml:11"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 18,
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "where": [
+        "mbw/src/main/res/layout/activity_set_segwit_change.xml:52",
+        "mbw/src/main/res/values-fil/strings.xml:322",
+        "mbw/src/main/res/values-in/strings.xml:355",
+        "mbw/src/main/res/values-iw/strings.xml:488",
+        "mbw/src/main/res/values/strings.xml:249"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 19,
+      "title": "MASTG-TEST-0265: References to StrictMode APIs",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/MbwManager.java:275"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 20,
+      "title": "MASWE-0004: Sensitive Data Hardcoded in the App Package",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/external/changelly/ChangellyHeaderInterceptor.kt:126",
+        "mbw/build.gradle:330"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 21,
+      "title": "MASTG-TEST-0231: References to Logging APIs",
+      "where": [
+        "mbw/src/main/java/com/mycelium/wallet/extsig/common/ExternalSignatureDeviceManager.kt:157",
+        "mbw/src/main/java/com/mycelium/wallet/lt/notification/FcmListenerService.kt:48"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-AUTH-2",
+      "exists": true,
+      "indexTitle": "The app performs local authentication securely according to the platform best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0020",
+      "exists": true,
+      "indexTitle": "Local Authentication Can Be Bypassed",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-AUTH-2",
+      "exists": true,
+      "indexTitle": "The app performs local authentication securely according to the platform best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0020",
+      "exists": true,
+      "indexTitle": "Local Authentication Can Be Bypassed",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-CODE-3",
+      "exists": true,
+      "indexTitle": "The app only uses software components without known vulnerabilities.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASWE-0044",
+      "exists": true,
+      "indexTitle": "Dependencies with Known Vulnerabilities",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASVS-CODE-4",
+      "exists": true,
+      "indexTitle": "The app validates and sanitizes all untrusted inputs.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASWE-0050",
+      "exists": true,
+      "indexTitle": "Unsafe Handling of Untrusted Data",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-CODE-4",
+      "exists": true,
+      "indexTitle": "The app validates and sanitizes all untrusted inputs.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASWE-0029",
+      "exists": true,
+      "indexTitle": "Insecure Deep Links",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASVS-CRYPTO-1",
+      "exists": true,
+      "indexTitle": "The app employs current strong cryptography and uses it according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASWE-0007",
+      "exists": true,
+      "indexTitle": "Improper Encryption",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASVS-CRYPTO-1",
+      "exists": true,
+      "indexTitle": "The app employs current strong cryptography and uses it according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASWE-0007",
+      "exists": true,
+      "indexTitle": "Improper Encryption",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASWE-0013",
+      "exists": true,
+      "indexTitle": "Improper Cryptographic Key Generation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASVS-STORAGE-1",
+      "exists": true,
+      "indexTitle": "The app securely stores sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASWE-0003",
+      "exists": true,
+      "indexTitle": "Cryptographic Keys Stored Outside of Platform Keystore",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 10,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 10,
+      "id": "MASWE-0026",
+      "exists": true,
+      "indexTitle": "Network Traffic Not Encrypted",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 11,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 11,
+      "id": "MASWE-0026",
+      "exists": true,
+      "indexTitle": "Network Traffic Not Encrypted",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 12,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 12,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 13,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 13,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 14,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 14,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 14,
+      "id": "MASWE-0032",
+      "exists": true,
+      "indexTitle": "Insecure Intents",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 15,
+      "id": "MASVS-PLATFORM-3",
+      "exists": true,
+      "indexTitle": "The app uses the user interface securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 15,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 15,
+      "id": "MASWE-0037",
+      "exists": true,
+      "indexTitle": "Unnecessary Exposure of Sensitive Data via Notifications",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 16,
+      "id": "MASVS-PLATFORM-3",
+      "exists": true,
+      "indexTitle": "The app uses the user interface securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 16,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 16,
+      "id": "MASWE-0036",
+      "exists": true,
+      "indexTitle": "Unnecessary Exposure of Sensitive Data via the User Interface",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 17,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 17,
+      "id": "MASWE-0066",
+      "exists": true,
+      "indexTitle": "Inadequate Permission Management",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 18,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 18,
+      "id": "MASWE-0072",
+      "exists": true,
+      "indexTitle": "Inadequate Privacy Policy",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 19,
+      "id": "MASVS-RESILIENCE-3",
+      "exists": true,
+      "indexTitle": "The app implements anti-static analysis mechanisms.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 19,
+      "id": "MASWE-0061",
+      "exists": true,
+      "indexTitle": "Debug Artifacts Not Removed",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 20,
+      "id": "MASVS-STORAGE-1",
+      "exists": true,
+      "indexTitle": "The app securely stores sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 20,
+      "id": "MASWE-0004",
+      "exists": true,
+      "indexTitle": "Sensitive Data Hardcoded in the App Package",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 21,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 21,
+      "id": "MASWE-0005",
+      "exists": true,
+      "indexTitle": "Insertion of Sensitive Data into Logs",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}

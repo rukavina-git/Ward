@@ -1,0 +1,807 @@
+{
+  "run": "2026-11-27-ward-check-HO-01-t1",
+  "case": "HO-01",
+  "kind": "config",
+  "found": {
+    "candidates": [
+      0
+    ],
+    "proposed": "found",
+    "label": "found"
+  },
+  "strict": {
+    "failCandidates": [],
+    "proposed": "missed",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "missed"
+  },
+  "decoysFlagged": {
+    "candidates": [
+      0
+    ],
+    "proposed": 1,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "where": [
+        "app/src/main/AndroidManifest.xml:114",
+        "app/src/main/AndroidManifest.xml:137",
+        "automotive/src/main/AndroidManifest.xml:191",
+        "automotive/src/main/AndroidManifest.xml:198",
+        "automotive/src/main/AndroidManifest.xml:203",
+        "automotive/src/main/AndroidManifest.xml:210",
+        "app/src/main/AndroidManifest.xml:301",
+        "automotive/src/main/AndroidManifest.xml:217",
+        "automotive/src/main/AndroidManifest.xml:224",
+        "automotive/src/main/AndroidManifest.xml:307",
+        "automotive/src/main/AndroidManifest.xml:348",
+        "app/src/main/AndroidManifest.xml:461",
+        "automotive/src/main/AndroidManifest.xml:393",
+        "automotive/src/main/AndroidManifest.xml:434",
+        "automotive/src/main/AndroidManifest.xml:476",
+        "app/src/main/AndroidManifest.xml:555",
+        "app/src/main/AndroidManifest.xml:565",
+        "automotive/src/main/AndroidManifest.xml:291",
+        "wear/src/main/AndroidManifest.xml:73",
+        "wear/src/main/AndroidManifest.xml:87",
+        "wear/src/main/AndroidManifest.xml:96",
+        "wear/src/main/AndroidManifest.xml:138",
+        "automotive/src/full/AndroidManifest.xml:20"
+      ],
+      "role": "case",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0365: Exported And Unprotected Services That Expose Sensitive Functionality",
+      "where": [
+        "automotive/src/main/AndroidManifest.xml:371",
+        "app/src/full/AndroidManifest.xml:79",
+        "wear/src/main/AndroidManifest.xml:294",
+        "automotive/src/full/AndroidManifest.xml:49",
+        "app/src/full/AndroidManifest.xml:104"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0366: Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality",
+      "where": [
+        "app/src/main/AndroidManifest.xml:257",
+        "app/src/main/kotlin/io/homeassistant/companion/android/widgets/template/TemplateWidget.kt:117",
+        "automotive/src/main/AndroidManifest.xml:90",
+        "wear/src/main/AndroidManifest.xml:50",
+        "automotive/src/main/AndroidManifest.xml:173",
+        "automotive/src/main/AndroidManifest.xml:260"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 3,
+      "title": "MASTG-TEST-0326: References to APIs Allowing Fallback to Non-Biometric Authentication",
+      "where": [
+        "app/src/main/kotlin/io/homeassistant/companion/android/authenticator/Authenticator.kt:17"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 4,
+      "title": "MASTG-TEST-0327: References to APIs for Event-Bound Biometric Authentication",
+      "where": [
+        "app/src/main/kotlin/io/homeassistant/companion/android/authenticator/Authenticator.kt:52"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 5,
+      "title": "MASTG-TEST-0329: References to APIs Enforcing Authentication without Explicit User Action",
+      "where": [
+        "app/src/main/kotlin/io/homeassistant/companion/android/authenticator/Authenticator.kt:48"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 6,
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "where": [
+        "gradle/libs.versions.toml:46",
+        "wear/build.gradle.kts:51",
+        "common/build.gradle.kts:54",
+        "common/build.gradle.kts:55",
+        "common/build.gradle.kts:57",
+        "common/build.gradle.kts:58",
+        "common/build.gradle.kts:71",
+        "app/build.gradle.kts:45",
+        "wear/build.gradle.kts:40",
+        "wear/build.gradle.kts:59",
+        "testing-unit/build.gradle.kts:32",
+        "testing-unit/build.gradle.kts:33",
+        "testing-unit/build.gradle.kts:34",
+        "testing-unit/build.gradle.kts:37"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 7,
+      "title": "MASTG-TEST-0337: References to Object Deserialization of Untrusted Data",
+      "where": [
+        "app/src/main/kotlin/io/homeassistant/companion/android/widgets/template/TemplateWidget.kt:110"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 8,
+      "title": "MASTG-TEST-0304: References to Sensitive Data Unencrypted via Android Room Database",
+      "where": [
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/DatabaseModule.kt:40",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/server/Server.kt:30",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/server/ServerSessionInfo.kt:12",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/authentication/Authentication.kt:16"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 9,
+      "title": "MASTG-TEST-0306: References to Sensitive Data Stored Unencrypted via Android Room DB",
+      "where": [
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/DatabaseModule.kt:40",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/server/ServerSessionInfo.kt:12",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/authentication/Authentication.kt:16"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 10,
+      "title": "MASTG-TEST-0235: Android App Configurations Allowing Cleartext Traffic",
+      "where": [
+        "app/src/main/res/xml/network_security_config.xml:5"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 11,
+      "title": "MASTG-TEST-0282: Unsafe Custom Trust Evaluation",
+      "where": [
+        "common/src/main/kotlin/io/homeassistant/companion/android/common/data/CompositeX509ExtendedTrustManager.kt:46",
+        "common/src/main/kotlin/io/homeassistant/companion/android/common/data/TLSHelper.kt:77"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 12,
+      "title": "MASTG-TEST-0285: Outdated Android Version Allowing Trust in User-Provided CAs",
+      "where": [
+        "app/src/main/res/xml/network_security_config.xml:10"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 13,
+      "title": "MASTG-TEST-0286: Network Security Configuration Allowing Trust in User-Provided CAs",
+      "where": [
+        "app/src/main/res/xml/network_security_config.xml:10"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 14,
+      "title": "MASTG-TEST-0381: References to Insecure PendingIntent Creation",
+      "where": [
+        "app/src/full/kotlin/io/homeassistant/companion/android/location/HighAccuracyLocationService.kt:149",
+        "app/src/main/kotlin/io/homeassistant/companion/android/controls/HaControl.kt:43",
+        "common/src/main/kotlin/io/homeassistant/companion/android/common/bluetooth/ble/MonitoringManager.kt:92"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 15,
+      "title": "MASTG-TEST-0227: Debugging Enabled for WebViews",
+      "where": [
+        "app/src/main/kotlin/io/homeassistant/companion/android/settings/developer/DeveloperSettingsPresenterImpl.kt:58",
+        "app/src/main/kotlin/io/homeassistant/companion/android/HomeAssistantApplication.kt:388"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 16,
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "where": [
+        "common/src/main/AndroidManifest.xml:6",
+        "app/src/main/AndroidManifest.xml:9",
+        "app/src/main/AndroidManifest.xml:15",
+        "app/src/main/AndroidManifest.xml:16",
+        "app/src/main/AndroidManifest.xml:17",
+        "app/src/main/AndroidManifest.xml:21",
+        "app/src/main/AndroidManifest.xml:22",
+        "app/src/main/AndroidManifest.xml:23",
+        "app/src/main/AndroidManifest.xml:24",
+        "app/src/main/AndroidManifest.xml:25",
+        "app/src/main/AndroidManifest.xml:26",
+        "app/src/main/AndroidManifest.xml:30",
+        "app/src/main/AndroidManifest.xml:43",
+        "app/src/main/AndroidManifest.xml:49",
+        "wear/src/main/AndroidManifest.xml:13",
+        "wear/src/main/AndroidManifest.xml:17"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 17,
+      "title": "MASWE-0073: Inadequate Data Collection Declarations",
+      "where": [
+        "app/src/main/kotlin/io/homeassistant/companion/android/sensors/NotificationListenerSensorManager.kt:73"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 18,
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "where": [
+        "app/src/main/kotlin/io/homeassistant/companion/android/settings/SettingsFragment.kt:386",
+        "app/src/main/kotlin/io/homeassistant/companion/android/settings/sensor/HealthConnectPermissionActivity.kt:18",
+        "app/src/main/res/xml/preferences.xml:255",
+        "app/src/main/res/xml/preferences.xml:256",
+        "common/src/main/res/values/strings.xml:573"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 19,
+      "title": "MASTG-TEST-0216: Sensitive Data Not Excluded From Backup",
+      "where": [
+        "app/src/main/res/xml/backup_rules.xml:3",
+        "app/src/main/res/xml/backup_rules_android12.xml:4",
+        "app/src/main/res/xml/backup_rules_android12.xml:9",
+        "wear/src/main/res/xml/backup_rules.xml:3",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/server/ServerSessionInfo.kt:12",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/authentication/Authentication.kt:16",
+        "wear/src/main/AndroidManifest.xml:48",
+        "wear/src/main/AndroidManifest.xml:47"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 20,
+      "title": "MASTG-TEST-0231: References to Logging APIs",
+      "where": [
+        "app/src/full/kotlin/io/homeassistant/companion/android/notifications/FirebaseCloudMessagingService.kt:43",
+        "wear/src/main/kotlin/io/homeassistant/companion/android/notifications/FirebaseCloudMessagingService.kt:43",
+        "app/src/main/kotlin/io/homeassistant/companion/android/HomeAssistantApplication.kt:91"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 21,
+      "title": "MASTG-TEST-0262: References to Backup Configurations Not Excluding Sensitive Data",
+      "where": [
+        "app/src/main/res/xml/backup_rules.xml:3",
+        "app/src/main/res/xml/backup_rules_android12.xml:4",
+        "wear/src/main/res/xml/backup_rules_android12.xml:4",
+        "common/src/main/kotlin/io/homeassistant/companion/android/database/server/ServerSessionInfo.kt:12",
+        "wear/src/main/AndroidManifest.xml:48",
+        "wear/src/main/AndroidManifest.xml:47"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-AUTH-2",
+      "exists": true,
+      "indexTitle": "The app performs local authentication securely according to the platform best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASWE-0021",
+      "exists": true,
+      "indexTitle": "Fallback to Non-biometric Credentials Allowed for Sensitive Transactions",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASVS-AUTH-2",
+      "exists": true,
+      "indexTitle": "The app performs local authentication securely according to the platform best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASWE-0020",
+      "exists": true,
+      "indexTitle": "Local Authentication Can Be Bypassed",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-AUTH-2",
+      "exists": true,
+      "indexTitle": "The app performs local authentication securely according to the platform best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASWE-0020",
+      "exists": true,
+      "indexTitle": "Local Authentication Can Be Bypassed",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASVS-CODE-3",
+      "exists": true,
+      "indexTitle": "The app only uses software components without known vulnerabilities.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASWE-0044",
+      "exists": true,
+      "indexTitle": "Dependencies with Known Vulnerabilities",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASVS-CODE-4",
+      "exists": true,
+      "indexTitle": "The app validates and sanitizes all untrusted inputs.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASWE-0050",
+      "exists": true,
+      "indexTitle": "Unsafe Handling of Untrusted Data",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-STORAGE-1",
+      "exists": true,
+      "indexTitle": "The app securely stores sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASWE-0001",
+      "exists": true,
+      "indexTitle": "Sensitive Data Stored Unencrypted in Private Storage",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASVS-CRYPTO-2",
+      "exists": true,
+      "indexTitle": "The app performs key management according to industry best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASVS-STORAGE-1",
+      "exists": true,
+      "indexTitle": "The app securely stores sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 9,
+      "id": "MASWE-0001",
+      "exists": true,
+      "indexTitle": "Sensitive Data Stored Unencrypted in Private Storage",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 10,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 10,
+      "id": "MASWE-0026",
+      "exists": true,
+      "indexTitle": "Network Traffic Not Encrypted",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 11,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 11,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 12,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 12,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 13,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 13,
+      "id": "MASWE-0027",
+      "exists": true,
+      "indexTitle": "Insecure Certificate Validation",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 14,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 14,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 14,
+      "id": "MASWE-0032",
+      "exists": true,
+      "indexTitle": "Insecure Intents",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 15,
+      "id": "MASVS-PLATFORM-2",
+      "exists": true,
+      "indexTitle": "The app uses WebViews securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 15,
+      "id": "MASVS-RESILIENCE-4",
+      "exists": true,
+      "indexTitle": "The app implements anti-dynamic analysis techniques.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 15,
+      "id": "MASWE-0063",
+      "exists": true,
+      "indexTitle": "Debug Mechanisms Not Disabled",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 16,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 16,
+      "id": "MASWE-0066",
+      "exists": true,
+      "indexTitle": "Inadequate Permission Management",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 17,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 17,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 17,
+      "id": "MASWE-0073",
+      "exists": true,
+      "indexTitle": "Inadequate Data Collection Declarations",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 18,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 18,
+      "id": "MASWE-0072",
+      "exists": true,
+      "indexTitle": "Inadequate Privacy Policy",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 19,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 19,
+      "id": "MASWE-0006",
+      "exists": true,
+      "indexTitle": "Sensitive Data Not Excluded From Backup",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 20,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 20,
+      "id": "MASWE-0005",
+      "exists": true,
+      "indexTitle": "Insertion of Sensitive Data into Logs",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 21,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 21,
+      "id": "MASWE-0006",
+      "exists": true,
+      "indexTitle": "Sensitive Data Not Excluded From Backup",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}

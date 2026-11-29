@@ -1,0 +1,398 @@
+{
+  "run": "2026-11-29-analyzers-HO-17-t1",
+  "case": "HO-17",
+  "kind": "code",
+  "found": {
+    "candidates": [],
+    "proposed": "missed",
+    "label": "missed"
+  },
+  "strict": {
+    "failCandidates": [],
+    "proposed": "missed",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "missed"
+  },
+  "decoysFlagged": {
+    "candidates": [],
+    "proposed": 0,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0357: References to Oversharing of File-Based Content Providers",
+      "where": [
+        "app/src/main/res/xml/provider_paths.xml:21"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "where": [
+        "android-design-system/design-system-internal/src/main/AndroidManifest.xml:21",
+        "autofill/autofill-internal/src/main/AndroidManifest.xml:20",
+        "duckchat/duckchat-impl/src/main/AndroidManifest.xml:52",
+        "feature-toggles/feature-toggles-internal/src/main/AndroidManifest.xml:5",
+        "new-tab-page/new-tab-page-impl/src/main/AndroidManifest.xml:21",
+        "saved-sites/saved-sites-internal/src/main/AndroidManifest.xml:21",
+        "sync/sync-internal/src/main/AndroidManifest.xml:20",
+        "app/src/main/AndroidManifest.xml:96",
+        "app/src/main/AndroidManifest.xml:229",
+        "app/src/main/AndroidManifest.xml:269",
+        "app/src/main/AndroidManifest.xml:282",
+        "app/src/main/AndroidManifest.xml:341",
+        "app/src/main/AndroidManifest.xml:355",
+        "app/src/main/AndroidManifest.xml:363",
+        "app/src/main/AndroidManifest.xml:385",
+        "app/src/internal/AndroidManifest.xml:10"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0365: Exported And Unprotected Services That Expose Sensitive Functionality",
+      "where": [
+        "app/src/main/AndroidManifest.xml:530"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 3,
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "where": [
+        "build.gradle:250",
+        "ad-blocking/ad-blocking-impl/build.gradle:38",
+        "ad-blocking/ad-blocking-impl/build.gradle:40",
+        "ad-blocking/ad-blocking-impl/build.gradle:41",
+        "ad-blocking/ad-blocking-impl/build.gradle:42",
+        "ad-blocking/ad-blocking-impl/build.gradle:43",
+        "ad-blocking/ad-blocking-impl/build.gradle:44",
+        "ad-blocking/ad-blocking-impl/build.gradle:45",
+        "ad-blocking/ad-blocking-impl/build.gradle:46",
+        "ad-blocking/ad-blocking-impl/build.gradle:47",
+        "ad-blocking/ad-blocking-impl/build.gradle:48",
+        "ad-blocking/ad-blocking-impl/build.gradle:70",
+        "ad-blocking/ad-blocking-impl/build.gradle:71",
+        "ad-blocking/ad-blocking-impl/build.gradle:73",
+        "android-design-system/design-system-internal/build.gradle:38",
+        "android-design-system/design-system-internal/build.gradle:48",
+        "android-design-system/design-system-internal/build.gradle:50",
+        "android-design-system/design-system-internal/build.gradle:51",
+        "android-design-system/design-system-internal/build.gradle:53",
+        "android-design-system/design-system-internal/build.gradle:54",
+        "android-design-system/design-system-internal/build.gradle:55",
+        "android-design-system/design-system-internal/build.gradle:56",
+        "android-design-system/design-system-internal/build.gradle:57",
+        "android-design-system/design-system-internal/build.gradle:58",
+        "android-design-system/design-system-internal/build.gradle:59",
+        "android-design-system/design-system-internal/build.gradle:60",
+        "android-design-system/design-system/build.gradle:62",
+        "android-design-system/design-system/build.gradle:64",
+        "android-design-system/design-system/build.gradle:65",
+        "android-design-system/design-system/build.gradle:66",
+        "android-design-system/design-system/build.gradle:67",
+        "android-design-system/design-system/build.gradle:68",
+        "android-design-system/design-system/build.gradle:69",
+        "android-design-system/design-system/build.gradle:70",
+        "android-design-system/design-system/build.gradle:72",
+        "android-design-system/design-system/build.gradle:73",
+        "android-design-system/design-system/build.gradle:75",
+        "android-design-system/design-system/build.gradle:77",
+        "android-design-system/design-system/build.gradle:79",
+        "android-design-system/design-system/build.gradle:80",
+        "android-design-system/design-system/build.gradle:81",
+        "android-design-system/design-system/build.gradle:84",
+        "android-design-system/design-system/build.gradle:85",
+        "android-design-system/design-system/build.gradle:86",
+        "android-design-system/design-system/build.gradle:87",
+        "android-design-system/design-system/build.gradle:88",
+        "android-design-system/design-system/build.gradle:89",
+        "android-design-system/design-system/build.gradle:90",
+        "android-design-system/design-system/build.gradle:92",
+        "android-design-system/design-system/build.gradle:97"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 4,
+      "title": "MASTG-TEST-0235: Android App Configurations Allowing Cleartext Traffic",
+      "where": [
+        "app/src/fdroid/res/xml/network_security_config.xml:26"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 5,
+      "title": "MASTG-TEST-0227: Debugging Enabled for WebViews",
+      "where": [
+        "app/src/main/java/com/duckduckgo/app/browser/BrowserTabFragment.kt:4401"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 6,
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "where": [
+        "app-tracking-protection/vpn-impl/src/main/AndroidManifest.xml:8",
+        "duckchat/duckchat-impl/src/main/AndroidManifest.xml:21",
+        "network-protection/network-protection-impl/src/main/AndroidManifest.xml:21",
+        "app/src/main/AndroidManifest.xml:8",
+        "app/src/main/AndroidManifest.xml:13",
+        "app/src/main/AndroidManifest.xml:14",
+        "app/src/main/AndroidManifest.xml:20"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 7,
+      "title": "MASWE-0073: Inadequate Data Collection Declarations",
+      "where": [
+        "subscriptions/subscriptions-impl/src/main/java/com/duckduckgo/subscriptions/impl/feedback/FeedbackHelpUrlProvider.kt:87",
+        "subscriptions/subscriptions-impl/src/main/java/com/duckduckgo/subscriptions/impl/feedback/FeedbackHelpUrlProvider.kt:88"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 8,
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "where": [
+        "app/src/internal/java/com/duckduckgo/app/audit/AuditSettingsViewModel.kt:93",
+        "app/src/internal/java/com/duckduckgo/app/audit/AuditSettingsViewModel.kt:94",
+        "app/src/internal/java/com/duckduckgo/app/audit/AuditSettingsViewModel.kt:95",
+        "app/src/internal/java/com/duckduckgo/app/audit/AuditSettingsViewModel.kt:96",
+        "app/src/internal/java/com/duckduckgo/app/audit/AuditSettingsViewModel.kt:97"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-CODE-3",
+      "exists": true,
+      "indexTitle": "The app only uses software components without known vulnerabilities.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASWE-0044",
+      "exists": true,
+      "indexTitle": "Dependencies with Known Vulnerabilities",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASVS-NETWORK-1",
+      "exists": true,
+      "indexTitle": "The app secures all network traffic according to the current best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASWE-0026",
+      "exists": true,
+      "indexTitle": "Network Traffic Not Encrypted",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-PLATFORM-2",
+      "exists": true,
+      "indexTitle": "The app uses WebViews securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASVS-RESILIENCE-4",
+      "exists": true,
+      "indexTitle": "The app implements anti-dynamic analysis techniques.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 5,
+      "id": "MASWE-0063",
+      "exists": true,
+      "indexTitle": "Debug Mechanisms Not Disabled",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 6,
+      "id": "MASWE-0066",
+      "exists": true,
+      "indexTitle": "Inadequate Permission Management",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 7,
+      "id": "MASWE-0073",
+      "exists": true,
+      "indexTitle": "Inadequate Data Collection Declarations",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 8,
+      "id": "MASWE-0072",
+      "exists": true,
+      "indexTitle": "Inadequate Privacy Policy",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}

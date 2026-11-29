@@ -17,3 +17,4 @@ export * from "./maven-version.js";
 export * from "./osv.js";
 export * from "./dependencies.js";
 export * from "./must-exist.js";
+export * from "./code-signals.js";

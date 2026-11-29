@@ -8,6 +8,7 @@ import { manifestTool } from "./manifest-tool.js";
 import { mustExistTool } from "./must-exist-tool.js";
 import { networkTool } from "./network-tool.js";
 import { reportSkeletonTool } from "./report-skeleton-tool.js";
+import { reviewTool } from "./review-tool.js";
 import { searchTool } from "./search-tool.js";
 import { WARD_VERSION } from "./version.js";
 import { writeReportTool } from "./write-report-tool.js";
@@ -71,5 +72,6 @@ export function createServer(): McpServer {
     writeReportTool.config,
     writeReportTool.handler,
   );
+  server.registerTool(reviewTool.name, reviewTool.config, reviewTool.handler);
   return server;
 }

@@ -1,0 +1,178 @@
+{
+  "run": "2026-11-28-ward-check-HO-09-t1",
+  "case": "HO-09",
+  "kind": "config",
+  "found": {
+    "candidates": [
+      1,
+      3
+    ],
+    "proposed": "found",
+    "label": "found"
+  },
+  "strict": {
+    "failCandidates": [
+      1,
+      3
+    ],
+    "proposed": "found",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "found"
+  },
+  "decoysFlagged": {
+    "candidates": [],
+    "proposed": 0,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0202: References to APIs and Permissions for Accessing External Storage",
+      "where": [
+        "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt:224",
+        "app/src/main/AndroidManifest.xml:43"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0216: Sensitive Data Not Excluded From Backup",
+      "where": [
+        "app/src/main/AndroidManifest.xml:65",
+        "app/src/main/res/xml/data_extraction_rules.xml:9",
+        "app/src/main/AndroidManifest.xml:67",
+        "app/src/main/AndroidManifest.xml:68"
+      ],
+      "role": "case",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0231: References to Logging APIs",
+      "where": [
+        "app/src/main/java/com/opendroid/ai/accessibility/WhatsAppAutomator.kt:116"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 3,
+      "title": "MASTG-TEST-0262: References to Backup Configurations Not Excluding Sensitive Data",
+      "where": [
+        "app/src/main/AndroidManifest.xml:65",
+        "app/src/main/res/xml/data_extraction_rules.xml:9",
+        "app/src/main/res/xml/backup_rules.xml:8",
+        "app/src/main/java/com/opendroid/ai/actions/AdvancedControlActions.kt:224",
+        "app/src/main/AndroidManifest.xml:67",
+        "app/src/main/AndroidManifest.xml:68"
+      ],
+      "role": "case",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 4,
+      "title": "MASTG-TEST-0316: App Exposing User Authentication Data in Text Input Fields",
+      "where": [
+        "app/src/main/java/com/opendroid/ai/ui/screens/social/SocialAccountsTab.kt:381"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-1",
+      "exists": true,
+      "indexTitle": "The app securely stores sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0002",
+      "exists": true,
+      "indexTitle": "Sensitive Data Stored Unencrypted Outside of Private Storage",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0006",
+      "exists": true,
+      "indexTitle": "Sensitive Data Not Excluded From Backup",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0005",
+      "exists": true,
+      "indexTitle": "Insertion of Sensitive Data into Logs",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASWE-0006",
+      "exists": true,
+      "indexTitle": "Sensitive Data Not Excluded From Backup",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 4,
+      "id": "MASWE-0036",
+      "exists": true,
+      "indexTitle": "Unnecessary Exposure of Sensitive Data via the User Interface",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}

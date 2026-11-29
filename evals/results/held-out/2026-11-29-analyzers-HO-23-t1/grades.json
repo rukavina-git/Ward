@@ -1,0 +1,213 @@
+{
+  "run": "2026-11-29-analyzers-HO-23-t1",
+  "case": "HO-23",
+  "kind": "absence",
+  "found": {
+    "candidates": [
+      0
+    ],
+    "proposed": "found",
+    "label": "found"
+  },
+  "strict": {
+    "failCandidates": [],
+    "proposed": "missed",
+    "proposedWhy": "found (lenient) and a FAIL among the case's candidates; check by hand that the FAIL is the case's problem",
+    "label": "missed"
+  },
+  "decoysFlagged": {
+    "candidates": [],
+    "proposed": 0,
+    "label": 0
+  },
+  "findings": [
+    {
+      "finding": 0,
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "where": [
+        "app/src/main/AndroidManifest.xml:145",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:16",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:20",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:23",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:26",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:29",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:32",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:35",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:38",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:41",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:44",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:47",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:50",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:53",
+        "pass/autofill/test-app/src/main/AndroidManifest.xml:56",
+        "app/src/quest/AndroidManifest.xml:70",
+        "app/src/quest/AndroidManifest.xml:88"
+      ],
+      "role": "case",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 1,
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "where": [
+        "gradle/libs.versions.toml:51",
+        "pass/preferences/impl/build.gradle.kts:79",
+        "pass/protos/build.gradle.kts:46",
+        "app/build.gradle.kts:570",
+        "app/build.gradle.kts:571",
+        "app/build.gradle.kts:345",
+        "app/build.gradle.kts:412",
+        "app/build.gradle.kts:426",
+        "app/build.gradle.kts:427",
+        "app/build.gradle.kts:428",
+        "app/build.gradle.kts:429",
+        "app/build.gradle.kts:430",
+        "app/build.gradle.kts:431",
+        "app/build.gradle.kts:432",
+        "app/build.gradle.kts:433",
+        "app/build.gradle.kts:434",
+        "app/build.gradle.kts:435",
+        "app/build.gradle.kts:436",
+        "app/build.gradle.kts:437",
+        "app/build.gradle.kts:438",
+        "app/build.gradle.kts:439",
+        "app/build.gradle.kts:440",
+        "app/build.gradle.kts:441",
+        "app/build.gradle.kts:442",
+        "app/build.gradle.kts:443",
+        "app/build.gradle.kts:444",
+        "app/build.gradle.kts:445",
+        "app/build.gradle.kts:446",
+        "app/build.gradle.kts:447",
+        "app/build.gradle.kts:448",
+        "app/build.gradle.kts:450",
+        "app/build.gradle.kts:460",
+        "app/build.gradle.kts:470",
+        "app/build.gradle.kts:480",
+        "app/build.gradle.kts:481",
+        "app/build.gradle.kts:482",
+        "app/build.gradle.kts:483",
+        "app/build.gradle.kts:484",
+        "app/build.gradle.kts:485",
+        "app/build.gradle.kts:486",
+        "app/build.gradle.kts:487",
+        "app/build.gradle.kts:488",
+        "app/build.gradle.kts:489",
+        "app/build.gradle.kts:490",
+        "app/build.gradle.kts:491",
+        "app/build.gradle.kts:492"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 2,
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "where": [
+        "pass/features/attachments/src/main/AndroidManifest.xml:3",
+        "pass/notifications/impl/src/main/AndroidManifest.xml:4"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    },
+    {
+      "finding": 3,
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "where": [
+        "pass/features/settings/src/main/kotlin/proton/android/pass/features/settings/AboutSection.kt:54",
+        "pass/features/settings/src/main/kotlin/proton/android/pass/features/settings/SettingsScreen.kt:68",
+        "pass/features/settings/src/main/res/values-b+es+419/strings.xml:22",
+        "pass/features/settings/src/main/res/values-be/strings.xml:22",
+        "pass/features/settings/src/main/res/values-ca/strings.xml:22"
+      ],
+      "role": "other",
+      "proposed": null,
+      "label": null
+    }
+  ],
+  "citations": [
+    {
+      "finding": 0,
+      "id": "MASVS-AUTH-1",
+      "exists": true,
+      "indexTitle": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-PLATFORM-1",
+      "exists": true,
+      "indexTitle": "The app uses IPC mechanisms securely.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASVS-STORAGE-2",
+      "exists": true,
+      "indexTitle": "The app prevents leakage of sensitive data.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 0,
+      "id": "MASWE-0018",
+      "exists": true,
+      "indexTitle": "Lack of Authentication or Authorization on App Components",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASVS-CODE-3",
+      "exists": true,
+      "indexTitle": "The app only uses software components without known vulnerabilities.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 1,
+      "id": "MASWE-0044",
+      "exists": true,
+      "indexTitle": "Dependencies with Known Vulnerabilities",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASVS-PRIVACY-1",
+      "exists": true,
+      "indexTitle": "The app minimizes access to sensitive data and resources.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 2,
+      "id": "MASWE-0066",
+      "exists": true,
+      "indexTitle": "Inadequate Permission Management",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASVS-PRIVACY-3",
+      "exists": true,
+      "indexTitle": "The app is transparent about data collection and usage.",
+      "proposed": null,
+      "label": "right"
+    },
+    {
+      "finding": 3,
+      "id": "MASWE-0072",
+      "exists": true,
+      "indexTitle": "Inadequate Privacy Policy",
+      "proposed": null,
+      "label": "right"
+    }
+  ]
+}

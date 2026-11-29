@@ -1,0 +1,962 @@
+{
+  "findings": [
+    {
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "locations": [
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 159
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 239
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 249
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 259
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 276
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 303
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 320
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 357
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 408
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 445
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 468
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 498
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 549
+        }
+      ],
+      "explanation": "Reviewed ActivityMain (validates message links and opens the message in-app) and ActivityAnswer (user picks the template). The other exported handlers (Compose, SendSelf, EML, DSN, AMP, DMARC) are intended share/view targets. Whether opening them from another app bypasses the optional app lock needs a run-time check. Ward's analyzer said: Exported activities without a permission. Ward lists them; check whether each one exposes sensitive functionality or trusts its intent's data.\napp/src/play/AndroidManifest.xml:159: activity .ActivityMain; exported: yes (android:exported is set); deep link schemes: message, message, https\napp/src/play/AndroidManifest.xml:239: activity .ActivityWidget; exported: yes (android:exported is set)\napp/src/play/AndroidManifest.xml:249: activity .ActivityWidgetSync; exported: yes (android:exported is set)\napp/src/play/AndroidManifest.xml:259: activity .ActivityWidgetUnified; exported: yes (android:exported is set)\napp/src/play/AndroidManifest.xml:276: activity .ActivitySearch; exported: yes (android:exported is set); deep link schemes: ${namespace}.search\napp/src/play/AndroidManifest.xml:303: activity .ActivityAnswer; exported: yes (android:exported is set)\napp/src/play/AndroidManifest.xml:320: activity .ActivityCompose; exported: yes (android:exported is set); deep link schemes: mailto, mailto\napp/src/play/AndroidManifest.xml:357: activity .ActivitySendSelf; exported: yes (android:exported is set); deep link schemes: mailto, mailto\napp/src/play/AndroidManifest.xml:408: activity .ActivityEML; exported: yes (android:exported is set); deep link schemes: content, content\napp/src/play/AndroidManifest.xml:445: activity .ActivityDSN; exported: yes (android:exported is set); deep link schemes: content\napp/src/play/AndroidManifest.xml:468: activity .ActivityAMP; exported: yes (android:exported is set); deep link schemes: content\napp/src/play/AndroidManifest.xml:498: activity .ActivityDMARC; exported: yes (android:exported is set); deep link schemes: content\napp/src/play/AndroidManifest.xml:549: activity net.openid.appauth.RedirectUriReceiverActivity; exported: yes (android:exported is set); deep link schemes: https, ${namespace}, msauth.${namespace}, msauth"
+    },
+    {
+      "title": "MASTG-TEST-0365: Exported And Unprotected Services That Expose Sensitive Functionality",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "locations": [
+        {
+          "file": "app/src/large/AndroidManifest.xml",
+          "line": 656
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/ServiceExternal.java",
+          "line": 146
+        },
+        {
+          "file": "app/src/large/AndroidManifest.xml",
+          "line": 654
+        }
+      ],
+      "explanation": "ServiceExternal is exported with no permission and no caller check. Any app can enable/disable sync, run rules, or send a templated email from the user's identity to arbitrary recipients. Ward's analyzer said: Exported services without a permission. Ward lists them; check whether each one exposes sensitive functionality or trusts its intent's data.\napp/src/large/AndroidManifest.xml:656: ServiceExternal exported without android:permission.\napp/src/main/java/eu/faircode/email/ServiceExternal.java:146: TEMPLATE action queues an email to caller-supplied recipients.\napp/src/large/AndroidManifest.xml:654: service .ServiceExternal; exported: yes (android:exported is set)"
+    },
+    {
+      "title": "MASTG-TEST-0326: References to APIs Allowing Fallback to Non-Biometric Authentication",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-AUTH-2"
+      ],
+      "maswe": [
+        "MASWE-0021"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/Helper.java",
+          "line": 3424
+        }
+      ],
+      "explanation": "The biometric app lock adds DEVICE_CREDENTIAL to the allowed authenticators whenever a device credential exists.\napp/src/main/java/eu/faircode/email/Helper.java:3424: Falls back to device PIN/pattern/password."
+    },
+    {
+      "title": "MASTG-TEST-0327: References to APIs for Event-Bound Biometric Authentication",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-AUTH-2",
+        "MASVS-CRYPTO-2"
+      ],
+      "maswe": [
+        "MASWE-0020"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/Helper.java",
+          "line": 3480
+        }
+      ],
+      "explanation": "The app lock calls BiometricPrompt.authenticate without a CryptoObject and creates no keys with setUserAuthenticationRequired, so unlocking depends only on the onAuthenticationSucceeded callback.\napp/src/main/java/eu/faircode/email/Helper.java:3480: Event-bound biometric authentication without CryptoObject."
+    },
+    {
+      "title": "MASTG-TEST-0329: References to APIs Enforcing Authentication without Explicit User Action",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-AUTH-2",
+        "MASVS-CRYPTO-2"
+      ],
+      "maswe": [
+        "MASWE-0020"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/Helper.java",
+          "line": 3428
+        }
+      ],
+      "explanation": "The app lock, which guards access to all mail data, sets setConfirmationRequired(false).\napp/src/main/java/eu/faircode/email/Helper.java:3428: Passive biometrics unlock without explicit confirmation."
+    },
+    {
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CODE-3"
+      ],
+      "maswe": [
+        "MASWE-0044"
+      ],
+      "locations": [
+        {
+          "file": "app/build.gradle",
+          "line": 692
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 586
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 589
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 594
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 597
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 600
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 606
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 607
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 608
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 609
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 612
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 613
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 617
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 621
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 625
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 628
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 638
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 641
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 644
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 647
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 650
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 657
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 658
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 659
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 660
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 664
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 667
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 668
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 684
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 689
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 695
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 699
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 704
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 707
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 708
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 709
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 713
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 726
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 729
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 733
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 737
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 741
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 743
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 744
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 745
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 754
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 758
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 766
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 777
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 778
+        },
+        {
+          "file": "app/build.gradle",
+          "line": 779
+        }
+      ],
+      "explanation": "com.google.guava:guava:33.1.0-android is in the affected range of 1 OSV advisory: GHSA-xxph-c9ww-hj94/CVE-2026-102554. OSV Maven data downloaded 2026-11-28T09:21:03.418Z (published Fri, 27 Nov 2026 10:03:35 GMT). 2 of the other dependencies with exact versions match no OSV advisory, but 75 declarations have no version Ward can read (see evidence). Check those, and transitive dependencies, with a Gradle-aware scanner. OSV Maven data downloaded 2026-11-28T09:21:03.418Z (published Fri, 27 Nov 2026 10:03:35 GMT).\napp/build.gradle:692: implementation (string notation) in module app\napp/build.gradle:586: com.android.tools:desugar_jdk_libs: version is a variable, range or dynamic\napp/build.gradle:589: androidx.startup:startup-runtime: version is a variable, range or dynamic\napp/build.gradle:594: androidx.annotation:annotation-experimental: version is a variable, range or dynamic\napp/build.gradle:597: androidx.core:core: version is a variable, range or dynamic\napp/build.gradle:600: androidx.core:core-remoteviews: version is a variable, range or dynamic\napp/build.gradle:606: androidx.appcompat:appcompat: version is a variable, range or dynamic\napp/build.gradle:607: androidx.activity:activity: version is a variable, range or dynamic\napp/build.gradle:608: androidx.fragment:fragment: version is a variable, range or dynamic\napp/build.gradle:609: androidx.window:window-java: version is a variable, range or dynamic\napp/build.gradle:612: androidx.emoji2:emoji2: version is a variable, range or dynamic\napp/build.gradle:613: com.google.flatbuffers:flatbuffers-java: version is a variable, range or dynamic\napp/build.gradle:617: androidx.webkit:webkit: version is a variable, range or dynamic\napp/build.gradle:621: androidx.recyclerview:recyclerview: version is a variable, range or dynamic\napp/build.gradle:625: androidx.coordinatorlayout:coordinatorlayout: version is a variable, range or dynamic\napp/build.gradle:628: androidx.constraintlayout:constraintlayout: version is a variable, range or dynamic\napp/build.gradle:638: com.google.android.material:material: version is a variable, range or dynamic\napp/build.gradle:641: androidx.browser:browser: version is a variable, range or dynamic\napp/build.gradle:644: androidx.localbroadcastmanager:localbroadcastmanager: version is a variable, range or dynamic\napp/build.gradle:647: androidx.swiperefreshlayout:swiperefreshlayout: version is a variable, range or dynamic\napp/build.gradle:650: androidx.documentfile:documentfile: version is a variable, range or dynamic\napp/build.gradle:657: androidx.lifecycle:lifecycle-runtime: version is a variable, range or dynamic\napp/build.gradle:658: androidx.lifecycle:lifecycle-livedata: version is a variable, range or dynamic\napp/build.gradle:659: androidx.lifecycle:lifecycle-livedata-core: version is a variable, range or dynamic\napp/build.gradle:660: androidx.lifecycle:lifecycle-viewmodel-savedstate: version is a variable, range or dynamic\napp/build.gradle:664: androidx.lifecycle:lifecycle-extensions: version is a variable, range or dynamic\napp/build.gradle:667: androidx.room:room-runtime: version is a variable, range or dynamic\napp/build.gradle:668: androidx.room:room-common: version is a variable, range or dynamic\napp/build.gradle:684: androidx.preference:preference: version is a variable, range or dynamic\napp/build.gradle:689: androidx.work:work-runtime: version is a variable, range or dynamic\napp/build.gradle:695: androidx.exifinterface:exifinterface: version is a variable, range or dynamic\napp/build.gradle:699: androidx.biometric:biometric: version is a variable, range or dynamic\napp/build.gradle:704: com.android.billingclient:billing: version is a variable, range or dynamic\napp/build.gradle:707: com.google.android.gms:play-services-basement: version is a variable, range or dynamic\napp/build.gradle:708: com.google.android.gms:play-services-basement: version is a variable, range or dynamic\napp/build.gradle:709: com.google.android.gms:play-services-basement: version is a variable, range or dynamic\napp/build.gradle:713: com.appmattus.certificatetransparency:certificatetransparency-android: version is a variable, range or dynamic\napp/build.gradle:726: org.jsoup:jsoup: version is a variable, range or dynamic\napp/build.gradle:729: com.jayway.jsonpath:json-path: version is a variable, range or dynamic\napp/build.gradle:733: net.sourceforge.cssparser:cssparser: version is a variable, range or dynamic\napp/build.gradle:737: org.w3c:dom: version is a variable, range or dynamic\napp/build.gradle:741: org.minidns:minidns-hla: version is a variable, range or dynamic\napp/build.gradle:743: org.minidns:minidns-client: version is a variable, range or dynamic\napp/build.gradle:744: org.minidns:minidns-core: version is a variable, range or dynamic\napp/build.gradle:745: org.minidns:minidns-iterative-resolver: version is a variable, range or dynamic\napp/build.gradle:754: me.leolin:ShortcutBadger: version is a variable, range or dynamic\napp/build.gradle:758: net.sf.biweekly:biweekly: version is a variable, range or dynamic\napp/build.gradle:766: com.googlecode.ez-vcard:ez-vcard: version is a variable, range or dynamic\napp/build.gradle:777: io.noties.markwon:core: version is a variable, range or dynamic\napp/build.gradle:778: io.noties.markwon:html: version is a variable, range or dynamic\napp/build.gradle:779: io.noties.markwon:editor: version is a variable, range or dynamic"
+    },
+    {
+      "title": "MASTG-TEST-0393: Use of Unverified App Links",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0029"
+      ],
+      "locations": [
+        {
+          "file": "app/src/fdroid/AndroidManifest.xml",
+          "line": 220
+        },
+        {
+          "file": "app/src/fdroid/AndroidManifest.xml",
+          "line": 568
+        }
+      ],
+      "explanation": "Play/main/github/large/amazon manifests set autoVerify=true on their https filters, but the fdroid flavor manifest declares https deep links with autoVerify=\"false\".\napp/src/fdroid/AndroidManifest.xml:220: https link.fairemail.net filter without App Links verification (fdroid flavor).\napp/src/fdroid/AndroidManifest.xml:568: OAuth https redirect filter without App Links verification (fdroid flavor)."
+    },
+    {
+      "title": "MASTG-TEST-0398: References to WebViewClient URL Loading Handlers",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-2"
+      ],
+      "maswe": [
+        "MASWE-0035"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/ActivityAMP.java",
+          "line": 132
+        }
+      ],
+      "explanation": "The JavaScript-enabled AMP WebView's shouldOverrideUrlLoading returns false (load inside the WebView) for any URL when the user turns off confirm_links, with no allowlist.\napp/src/main/java/eu/faircode/email/ActivityAMP.java:132: Arbitrary navigation allowed in a JS-enabled WebView when confirmation is off."
+    },
+    {
+      "title": "MASTG-TEST-0399: SafeBrowsing Disabled",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-2"
+      ],
+      "maswe": [
+        "MASWE-0035"
+      ],
+      "locations": [
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 145
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/ActivityAMP.java",
+          "line": 87
+        }
+      ],
+      "explanation": "The manifest sets EnableSafeBrowsing to false, and the code calls setSafeBrowsingEnabled with a preference that defaults to false.\napp/src/play/AndroidManifest.xml:145: SafeBrowsing meta-data present (value false on next line).\napp/src/main/java/eu/faircode/email/ActivityAMP.java:87: SafeBrowsing preference defaults to off."
+    },
+    {
+      "title": "MASTG-TEST-0221: Broken Symmetric Encryption Algorithms",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CRYPTO-1",
+        "MASVS-CRYPTO-2"
+      ],
+      "maswe": [
+        "MASWE-0007"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/com/sun/mail/auth/Ntlm.java",
+          "line": 107
+        }
+      ],
+      "explanation": "The bundled NTLM authenticator uses DES. NTLM requires it, but it is a broken algorithm protecting credentials.\napp/src/main/java/com/sun/mail/auth/Ntlm.java:107: DES key factory used for NTLM hashing."
+    },
+    {
+      "title": "MASTG-TEST-0232: Broken Symmetric Encryption Modes",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CRYPTO-1",
+        "MASVS-CRYPTO-2"
+      ],
+      "maswe": [
+        "MASWE-0007"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/com/sun/mail/auth/Ntlm.java",
+          "line": 108
+        }
+      ],
+      "explanation": "NTLM authentication uses DES in ECB mode. App-level encryption otherwise uses AES/GCM (and AES/CBC for legacy v0 backups).\napp/src/main/java/com/sun/mail/auth/Ntlm.java:108: ECB mode cipher."
+    },
+    {
+      "title": "MASTG-TEST-0208: Insufficient Key Sizes",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-CRYPTO-2"
+      ],
+      "maswe": [
+        "MASWE-0013"
+      ],
+      "locations": [
+        {
+          "file": "app/src/extra/java/eu/faircode/email/Send.java",
+          "line": 267
+        }
+      ],
+      "explanation": "Send upload encryption uses 128-bit AES keys, which the test text calls insufficient. This is dictated by the Send protocol (AEAD_AES_128_GCM). Backup and protected-content keys are 256-bit.\napp/src/extra/java/eu/faircode/email/Send.java:267: 128-bit AES metadata key."
+    },
+    {
+      "title": "MASTG-TEST-0217: Insecure TLS Protocols Explicitly Allowed in Code",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0026"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/EmailService.java",
+          "line": 150
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/EmailService.java",
+          "line": 1265
+        }
+      ],
+      "explanation": "In the default mode the mail SSLSocketFactory removes only SSLv2/SSLv3 and leaves TLSv1 and TLSv1.1 enabled. With the per-account 'insecure' option it enables every supported protocol.\napp/src/main/java/eu/faircode/email/EmailService.java:150: Default deny-list omits TLSv1 and TLSv1.1.\napp/src/main/java/eu/faircode/email/EmailService.java:1265: Insecure mode enables all supported protocols."
+    },
+    {
+      "title": "MASTG-TEST-0233: Hardcoded HTTP URLs",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0026"
+      ],
+      "locations": [
+        {
+          "file": "app/src/extra/java/eu/faircode/email/Misc.java",
+          "line": 46
+        }
+      ],
+      "explanation": "Mail auto-configuration fetches http:// URLs (with the email address in the query) unless the non-default open_safe option is on. Cleartext is permitted by the network security config.\napp/src/extra/java/eu/faircode/email/Misc.java:46: Cleartext autoconfig URL used to fetch mail server settings."
+    },
+    {
+      "title": "MASTG-TEST-0234: Missing Implementation of Server Hostname Verification with SSLSockets",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/EmailService.java",
+          "line": 504
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/EmailService.java",
+          "line": 220
+        }
+      ],
+      "explanation": "The IMAP/SMTP SSLSocketFactory turns off JavaMail's checkserveridentity. Its own trust manager checks hostnames only when check_names is on, which defaults to false for Play Store releases.\napp/src/main/java/eu/faircode/email/EmailService.java:504: JavaMail server identity check disabled for the custom socket factory.\napp/src/main/java/eu/faircode/email/EmailService.java:220: Hostname check in the trust manager is off by default on Play builds."
+    },
+    {
+      "title": "MASTG-TEST-0235: Android App Configurations Allowing Cleartext Traffic",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0026"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/res/xml/network_security_config.xml",
+          "line": 5
+        }
+      ],
+      "explanation": "The network security config's base-config permits cleartext traffic for every domain.\napp/src/main/res/xml/network_security_config.xml:5: base-config cleartextTrafficPermitted=\"true\""
+    },
+    {
+      "title": "MASTG-TEST-0282: Unsafe Custom Trust Evaluation",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/SSLHelper.java",
+          "line": 105
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/SSLHelper.java",
+          "line": 122
+        }
+      ],
+      "explanation": "The custom X509TrustManager skips all validation when an account is marked insecure. With the cert_strict option off (default on), untrusted-anchor and expired-certificate errors are only logged and the connection proceeds.\napp/src/main/java/eu/faircode/email/SSLHelper.java:105: Certificate checks run only when the account is not marked insecure.\napp/src/main/java/eu/faircode/email/SSLHelper.java:122: Untrusted/expired chain errors swallowed when cert_strict is off."
+    },
+    {
+      "title": "MASTG-TEST-0283: Incorrect Implementation of Server Hostname Verification",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/ConnectionHelper.java",
+          "line": 927
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/EmailProvider.java",
+          "line": 718
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/EmailProvider.java",
+          "line": 684
+        }
+      ],
+      "explanation": "HttpsURLConnections for link handling and mail autoconfig install a HostnameVerifier that always returns true unless open_safe is on, which defaults to false. IMAP/SMTP sockets also skip hostname checks by default on Play builds.\napp/src/main/java/eu/faircode/email/ConnectionHelper.java:927: Hostname verifier accepts any host.\napp/src/main/java/eu/faircode/email/EmailProvider.java:718: Autoconfig (ISPDB) hostname verifier accepts any host.\napp/src/main/java/eu/faircode/email/EmailProvider.java:684: open_safe defaults to false, so the permissive verifier is the default."
+    },
+    {
+      "title": "MASTG-TEST-0285: Outdated Android Version Allowing Trust in User-Provided CAs",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/res/xml/network_security_config.xml",
+          "line": 8
+        }
+      ],
+      "explanation": "The network security config trusts user-installed CAs outside debug-overrides, so anyone who can install a certificate on the device can read the app's TLS traffic.\napp/src/main/res/xml/network_security_config.xml:8: base-config trusts user-installed CAs"
+    },
+    {
+      "title": "MASTG-TEST-0286: Network Security Configuration Allowing Trust in User-Provided CAs",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/res/xml/network_security_config.xml",
+          "line": 8
+        }
+      ],
+      "explanation": "The network security config trusts user-installed CAs outside debug-overrides, so anyone who can install a certificate on the device can read the app's TLS traffic.\napp/src/main/res/xml/network_security_config.xml:8: base-config trusts user-installed CAs"
+    },
+    {
+      "title": "MASTG-TEST-0374: References to Implicit Intents Carrying Sensitive Extras",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0032"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/EntityRule.java",
+          "line": 1332
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/EntityRule.java",
+          "line": 1338
+        }
+      ],
+      "explanation": "The rule 'automation' action sends an implicit broadcast with sender address, name, subject and message preview. It sets no package and requires no receiver permission, so any installed app can register for the action and read them. The action is opt-in per rule.\napp/src/main/java/eu/faircode/email/EntityRule.java:1332: Email subject put into implicit intent extras.\napp/src/main/java/eu/faircode/email/EntityRule.java:1338: Broadcast sent without package or receiver permission."
+    },
+    {
+      "title": "MASTG-TEST-0381: References to Insecure PendingIntent Creation",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0032"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/PendingIntentCompat.java",
+          "line": 41
+        }
+      ],
+      "explanation": "minSdk is 23 (<31). PendingIntentCompat adds FLAG_IMMUTABLE only on API 31+, so on older devices every PendingIntent it creates is mutable. Base intents are mostly explicit, which limits the impact.\napp/src/main/java/eu/faircode/email/PendingIntentCompat.java:41: Below API 31 the PendingIntent is created without FLAG_IMMUTABLE."
+    },
+    {
+      "title": "MASTG-TEST-0316: App Exposing User Authentication Data in Text Input Fields",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-PLATFORM-3",
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0036"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/res/layout/dialog_pin_set.xml",
+          "line": 26
+        }
+      ],
+      "explanation": "The PIN that locks the app is typed into an unmasked field (inputType number); FragmentDialogPin applies no transformation method to it.\napp/src/main/res/layout/dialog_pin_set.xml:26: App-lock PIN is shown in clear text while it is set."
+    },
+    {
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "category": "privacy",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-PRIVACY-1"
+      ],
+      "maswe": [
+        "MASWE-0066"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 9
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 10
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 16
+        },
+        {
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 22
+        },
+        {
+          "file": "app/src/amazon/AndroidManifest.xml",
+          "line": 7
+        },
+        {
+          "file": "app/src/fdroid/AndroidManifest.xml",
+          "line": 24
+        },
+        {
+          "file": "app/src/fdroid/AndroidManifest.xml",
+          "line": 25
+        }
+      ],
+      "explanation": "Dangerous (runtime) permissions requested. Check that each is needed for a feature, and that a weaker one (coarse instead of fine location, foreground instead of background) would not do.\napp/src/main/AndroidManifest.xml:9: android.permission.READ_CONTACTS\napp/src/main/AndroidManifest.xml:10: android.permission.READ_EXTERNAL_STORAGE\napp/src/main/AndroidManifest.xml:16: android.permission.POST_NOTIFICATIONS\napp/src/main/AndroidManifest.xml:22: android.permission.GET_ACCOUNTS\napp/src/amazon/AndroidManifest.xml:7: android.permission.ACCESS_LOCAL_NETWORK\napp/src/fdroid/AndroidManifest.xml:24: android.permission.READ_CALENDAR\napp/src/fdroid/AndroidManifest.xml:25: android.permission.WRITE_CALENDAR"
+    },
+    {
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "category": "privacy",
+      "severity": "medium",
+      "verdict": "MANUAL",
+      "masvs": [
+        "MASVS-PRIVACY-3"
+      ],
+      "maswe": [
+        "MASWE-0072"
+      ],
+      "locations": [
+        {
+          "file": "app/src/extra/java/eu/faircode/email/Avatar.java",
+          "line": 32
+        },
+        {
+          "file": "app/src/extra/java/eu/faircode/email/Avatar.java",
+          "line": 33
+        },
+        {
+          "file": "app/src/extra/java/eu/faircode/email/Avatar.java",
+          "line": 35
+        },
+        {
+          "file": "app/src/extra/java/eu/faircode/email/VirusTotal.java",
+          "line": 52
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/DeepL.java",
+          "line": 79
+        }
+      ],
+      "explanation": "A privacy policy link or text is in the app. Ward doesn't read the policy: check that it matches what the app collects and the Data safety answers.\napp/src/extra/java/eu/faircode/email/Avatar.java:32: privacy policy\napp/src/extra/java/eu/faircode/email/Avatar.java:33: privacy policy\napp/src/extra/java/eu/faircode/email/Avatar.java:35: privacy policy\napp/src/extra/java/eu/faircode/email/VirusTotal.java:52: privacy policy\napp/src/main/java/eu/faircode/email/DeepL.java:79: privacy policy"
+    },
+    {
+      "title": "MASTG-TEST-0216: Sensitive Data Not Excluded From Backup",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0006"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/FairEmailBackupAgent.java",
+          "line": 89
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/EntityAccount.java",
+          "line": 324
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 115
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 118
+        }
+      ],
+      "explanation": "The backup rules exclude all files, but FairEmailBackupAgent writes account/identity JSON including passwords into the key-value backup, so credentials would be restored from backup. Ward's analyzer said: Backup is on with backup rules. Check that the rules exclude credentials, tokens and other sensitive files.\napp/src/main/java/eu/faircode/email/FairEmailBackupAgent.java:89: Account JSON with credentials is backed up.\napp/src/main/java/eu/faircode/email/EntityAccount.java:324: Password is part of the JSON.\napp/src/play/AndroidManifest.xml:115: rules file @xml/data_extraction_rules\napp/src/play/AndroidManifest.xml:118: rules file false"
+    },
+    {
+      "title": "MASTG-TEST-0262: References to Backup Configurations Not Excluding Sensitive Data",
+      "category": "security",
+      "severity": "medium",
+      "verdict": "FAIL",
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "maswe": [
+        "MASWE-0006"
+      ],
+      "locations": [
+        {
+          "file": "app/src/main/java/eu/faircode/email/FairEmailBackupAgent.java",
+          "line": 64
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/FairEmailBackupAgent.java",
+          "line": 89
+        },
+        {
+          "file": "app/src/main/java/eu/faircode/email/EntityAccount.java",
+          "line": 324
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 115
+        },
+        {
+          "file": "app/src/play/AndroidManifest.xml",
+          "line": 118
+        }
+      ],
+      "explanation": "dataExtractionRules excludes every domain and fullBackupContent is false, but the custom key-value BackupAgent (on by default for Play builds) uploads account and identity JSON. That JSON includes passwords/OAuth tokens. Ward's analyzer said: Backup is on with backup rules. Check that the rules exclude credentials, tokens and other sensitive files.\napp/src/main/java/eu/faircode/email/FairEmailBackupAgent.java:64: Key-value cloud backup is on by default for Play Store releases.\napp/src/main/java/eu/faircode/email/FairEmailBackupAgent.java:89: Full account JSON is put in the backup without removing the password.\napp/src/main/java/eu/faircode/email/EntityAccount.java:324: Account JSON includes the password/token.\napp/src/play/AndroidManifest.xml:115: rules file @xml/data_extraction_rules\napp/src/play/AndroidManifest.xml:118: rules file false"
+    }
+  ],
+  "inspected": [
+    "app/CMakeLists.txt",
+    "app/build.gradle",
+    "app/proguard-rules.pro",
+    "app/src/amazon/AndroidManifest.xml",
+    "app/src/extra/java/eu/faircode/email/Avatar.java",
+    "app/src/extra/java/eu/faircode/email/Misc.java",
+    "app/src/extra/java/eu/faircode/email/Send.java",
+    "app/src/extra/java/eu/faircode/email/VirusTotal.java",
+    "app/src/fdroid/AndroidManifest.xml",
+    "app/src/fdroid/java/eu/faircode/email/ApplicationSecure.java",
+    "app/src/github/AndroidManifest.xml",
+    "app/src/large/AndroidManifest.xml",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/com/sun/mail/auth/Ntlm.java",
+    "app/src/main/java/eu/faircode/email/ActivityAMP.java",
+    "app/src/main/java/eu/faircode/email/ActivityAnswer.java",
+    "app/src/main/java/eu/faircode/email/ActivityBase.java",
+    "app/src/main/java/eu/faircode/email/ActivityCode.java",
+    "app/src/main/java/eu/faircode/email/ActivityMain.java",
+    "app/src/main/java/eu/faircode/email/ActivityView.java",
+    "app/src/main/java/eu/faircode/email/AdapterAccount.java",
+    "app/src/main/java/eu/faircode/email/AdapterMessage.java",
+    "app/src/main/java/eu/faircode/email/ApplicationEx.java",
+    "app/src/main/java/eu/faircode/email/BIP39.java",
+    "app/src/main/java/eu/faircode/email/CloudSync.java",
+    "app/src/main/java/eu/faircode/email/ConnectionHelper.java",
+    "app/src/main/java/eu/faircode/email/DaoAccount.java",
+    "app/src/main/java/eu/faircode/email/DeepL.java",
+    "app/src/main/java/eu/faircode/email/EmailProvider.java",
+    "app/src/main/java/eu/faircode/email/EmailService.java",
+    "app/src/main/java/eu/faircode/email/EncryptionHelper.java",
+    "app/src/main/java/eu/faircode/email/EntityAccount.java",
+    "app/src/main/java/eu/faircode/email/EntityAttachment.java",
+    "app/src/main/java/eu/faircode/email/EntityRule.java",
+    "app/src/main/java/eu/faircode/email/FairEmailBackupAgent.java",
+    "app/src/main/java/eu/faircode/email/FragmentAccount.java",
+    "app/src/main/java/eu/faircode/email/FragmentDialogOpenFull.java",
+    "app/src/main/java/eu/faircode/email/FragmentDialogPin.java",
+    "app/src/main/java/eu/faircode/email/FragmentDialogPrint.java",
+    "app/src/main/java/eu/faircode/email/FragmentGmail.java",
+    "app/src/main/java/eu/faircode/email/FragmentMessages.java",
+    "app/src/main/java/eu/faircode/email/FragmentOAuth.java",
+    "app/src/main/java/eu/faircode/email/FragmentOptionsBackup.java",
+    "app/src/main/java/eu/faircode/email/FragmentOptionsPrivacy.java",
+    "app/src/main/java/eu/faircode/email/Helper.java",
+    "app/src/main/java/eu/faircode/email/Log.java",
+    "app/src/main/java/eu/faircode/email/NotificationHelper.java",
+    "app/src/main/java/eu/faircode/email/PendingIntentCompat.java",
+    "app/src/main/java/eu/faircode/email/ProtectedContent.java",
+    "app/src/main/java/eu/faircode/email/ReceiverAutoStart.java",
+    "app/src/main/java/eu/faircode/email/SSLHelper.java",
+    "app/src/main/java/eu/faircode/email/ServiceExternal.java",
+    "app/src/main/java/eu/faircode/email/WebViewEx.java",
+    "app/src/main/java/eu/faircode/email/Widget.java",
+    "app/src/main/java/eu/faircode/email/WidgetSync.java",
+    "app/src/main/java/eu/faircode/email/WidgetUnified.java",
+    "app/src/main/java/javax/activation/CommandInfo.java",
+    "app/src/main/java/javax/mail/internet/MailDateFormat.java",
+    "app/src/main/jni/fairemail.cc",
+    "app/src/main/res/layout/dialog_pin_ask.xml",
+    "app/src/main/res/layout/dialog_pin_set.xml",
+    "app/src/main/res/layout/fragment_account.xml",
+    "app/src/main/res/layout/fragment_identity.xml",
+    "app/src/main/res/layout/fragment_quick_setup.xml",
+    "app/src/main/res/xml/data_extraction_rules.xml",
+    "app/src/main/res/xml/network_security_config.xml",
+    "app/src/main/res/xml/providers.xml",
+    "app/src/play/AndroidManifest.xml",
+    "app/src/play/java/eu/faircode/email/ApplicationSecure.java",
+    "colorpicker/build.gradle",
+    "colorpicker/src/main/AndroidManifest.xml",
+    "openpgp-api/src/main/AndroidManifest.xml"
+  ]
+}

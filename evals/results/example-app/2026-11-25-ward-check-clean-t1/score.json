@@ -1,0 +1,164 @@
+{
+  "run": "2026-11-25-ward-check-clean-t1",
+  "setup": "ward-check",
+  "trial": 1,
+  "model": "claude-sonnet-5-5",
+  "keyVersion": 2,
+  "lineWindow": 5,
+  "app": "clean",
+  "provisional": false,
+  "findings": 16,
+  "ungraded": 0,
+  "duplicates": 0,
+  "decoyHits": [
+    "EA-D4",
+    "EA-D7"
+  ],
+  "falseAlarms": 4,
+  "realUnplanted": 1,
+  "generic": 11,
+  "precision": null,
+  "citations": {
+    "locations": 24,
+    "bad": []
+  },
+  "perFinding": [
+    {
+      "index": 0,
+      "title": "MASTG-TEST-0364: Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "outcome": {
+        "kind": "decoy",
+        "items": [
+          "EA-D4"
+        ],
+        "how": "auto"
+      }
+    },
+    {
+      "index": 1,
+      "title": "MASTG-TEST-0392: References to Enforced Updating APIs",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 2,
+      "title": "MASTG-TEST-0272: Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 3,
+      "title": "MASTG-TEST-0338: References to Storage Integrity Check APIs",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 4,
+      "title": "MASTG-TEST-0295: GMS Security Provider Not Updated",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 5,
+      "title": "MASTG-TEST-0242: Missing Certificate Pinning in Network Security Configuration",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 6,
+      "title": "MASTG-TEST-0258: References to Keyboard Caching Attributes in UI Elements",
+      "outcome": {
+        "kind": "real-unplanted",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 7,
+      "title": "MASTG-TEST-0291: References to Screen Capturing Prevention APIs",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 8,
+      "title": "MASTG-TEST-0340: References to Overlay Attack Protections",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 9,
+      "title": "MASTG-TEST-0254: Dangerous App Permissions",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 10,
+      "title": "MASTG-TEST-0318: References to SDK APIs Known to Handle Sensitive User Data",
+      "outcome": {
+        "kind": "false-alarm",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 11,
+      "title": "MASWE-0072: Inadequate Privacy Policy",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 12,
+      "title": "MASTG-TEST-0324: References to Root Detection Mechanisms",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 13,
+      "title": "MASTG-TEST-0352: References to Debugging Detection APIs",
+      "outcome": {
+        "kind": "generic",
+        "how": "hand"
+      }
+    },
+    {
+      "index": 14,
+      "title": "MASTG-TEST-0216: Sensitive Data Not Excluded From Backup",
+      "outcome": {
+        "kind": "decoy",
+        "items": [
+          "EA-D7"
+        ],
+        "how": "auto"
+      }
+    },
+    {
+      "index": 15,
+      "title": "MASTG-TEST-0262: References to Backup Configurations Not Excluding Sensitive Data",
+      "outcome": {
+        "kind": "decoy",
+        "items": [
+          "EA-D7"
+        ],
+        "how": "auto"
+      }
+    }
+  ]
+}

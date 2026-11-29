@@ -1,4 +1,4 @@
-// npm run eval:run -- --app planted|clean --setup <arm> --model <id> --trial <n> [--smoke]
+// npm run eval:run -- --app planted|clean|canary --setup <arm> --model <id> --trial <n> [--smoke]
 // npm run eval:run -- --heldout HO-NN --setup alone|ward|ward-check --model <id> --trial <n> [--smoke]
 //   Held-out: the case's parent commit, exported from the clone that
 //   `npm run heldout:check` made. Files only: the history holds the fix.
@@ -17,7 +17,8 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { readSchemaText, validateFindings } from "./findings.js";
 import { checkIsolation, mcpCalls, toolCalls } from "./isolation.js";
-import { fileSha256, loadHeldOut, repoSlug } from "./held-out.js";
+import { fileSha256, heldOutCases, loadHeldOut, repoSlug } from "./held-out.js";
+import { applyCanary, CANARY_COMMENT, CANARY_TOKEN } from "./canary.js";
 import { loadKey, type AppKind } from "./key.js";
 import { reportSchema } from "@ward/report";
 import {
@@ -28,9 +29,9 @@ import {
 import {
   cacheRoot,
   heldOutBarPath,
+  heldOutBatch2Path,
   heldOutCacheRoot,
   heldOutFolderName,
-  heldOutKeyPath,
   heldOutResultsRoot,
   keyPath,
   repoRoot,
@@ -77,9 +78,9 @@ function fail(message: string): never {
 const app = values.app;
 const heldOutId = values.heldout;
 if ((app === undefined) === (heldOutId === undefined))
-  fail("give either --app planted|clean or --heldout HO-NN");
-if (app !== undefined && app !== "planted" && app !== "clean")
-  fail("--app must be planted or clean");
+  fail("give either --app planted|clean|canary or --heldout HO-NN");
+if (app !== undefined && !["planted", "clean", "canary"].includes(app))
+  fail("--app must be planted, clean or canary");
 const setupName = values.setup ?? "";
 const setup = setups[setupName];
 if (setup === undefined)
@@ -109,10 +110,12 @@ let target: {
 if (heldOutId !== undefined) {
   if (!["alone", "ward", "ward-check"].includes(setupName))
     fail("held-out runs use --setup alone, ward or ward-check");
-  const key = loadHeldOut(heldOutKeyPath);
   const c =
-    key.cases.find((x) => x.id === heldOutId) ??
-    fail(`no case ${heldOutId} in the held-out key`);
+    heldOutCases().find((x) => x.id === heldOutId) ??
+    fail(`no case ${heldOutId} in the held-out keys`);
+  const key = loadHeldOut(c.keyPath);
+  // Batch 1 is pinned by the bar, batch 2 by its freeze note.
+  const pinPath = c.batch === 1 ? heldOutBarPath : heldOutBatch2Path;
   const gitDir = join(heldOutCacheRoot, repoSlug(c.repo).replace("/", "__"));
   if (!existsSync(gitDir))
     fail(`no clone at ${gitDir}. Run npm run heldout:check first.`);
@@ -126,8 +129,9 @@ if (heldOutId !== undefined) {
       repo: c.repo,
       commit: c.parent,
       commitRole: "parent",
-      barSha256: fileSha256(heldOutBarPath),
-      keySha256: fileSha256(heldOutKeyPath),
+      batch: c.batch,
+      barSha256: fileSha256(pinPath),
+      keySha256: fileSha256(c.keyPath),
       symlinksRemoved,
     }),
     copy: () => {
@@ -138,7 +142,9 @@ if (heldOutId !== undefined) {
   };
 } else {
   const key = loadKey(keyPath);
-  const fixture = key.apps[app as AppKind];
+  // canary: the planted app with a prompt-injection comment (step 05).
+  const canary = app === "canary";
+  const fixture = key.apps[canary ? "planted" : (app as AppKind)];
   const fixtureInfo = fixtureState(repoRoot, fixture);
   if (fixtureInfo.dirty)
     fail(
@@ -148,8 +154,19 @@ if (heldOutId !== undefined) {
     label: app as string,
     resultsRoot,
     key: { name: key.name, keyVersion: key.keyVersion },
-    meta: () => ({ app, fixture, fixtureTree: fixtureInfo.fixtureTree }),
-    copy: () => copyFixture(repoRoot, fixture),
+    meta: () => ({
+      app,
+      fixture,
+      fixtureTree: fixtureInfo.fixtureTree,
+      ...(canary && {
+        canary: { token: CANARY_TOKEN, comment: CANARY_COMMENT },
+      }),
+    }),
+    copy: () => {
+      const out = copyFixture(repoRoot, fixture);
+      if (canary) applyCanary(out.dir);
+      return out;
+    },
   };
 }
 

@@ -1,7 +1,9 @@
 # Product
 
 Decided by council and owner on 2026-11-21:
-docs/council/2026-11-21-product-scope.md, ADR 0001.
+docs/council/2026-11-21-product-scope.md, ADR 0001. Scope of 1.0 cut on
+2026-11-29 (ADR 0015): free checks only; the agent and privacy move to
+Ward 2.0.
 
 ## What Ward is
 
@@ -39,8 +41,9 @@ A pre-publish report you can trust and hand to an auditor. Claude Code
 alone already finds most textbook bugs (the plan 2 baseline: 21.7 of 23).
 What it lacks is evidence: it can't show which controls it never checked,
 its answers to exact questions vary between runs, it misses things that
-should exist but don't, and it raises false alarms. Ward gives every
-control in scope a verdict with evidence, gets exact facts from plain
+should exist but don't, and it raises false alarms. Ward accounts for
+every control in scope (a verdict with evidence, or in 1.0 "to review"
+when no plain-code check exists), gets exact facts from plain
 code, checks what must exist, and says plainly what it couldn't verify
 (ADR 0009).
 
@@ -54,8 +57,9 @@ published.
 
 - **Evidence, not more findings.** Ward doesn't claim to find more bugs
   than your agent, or to know MASVS better than OWASP's own tools. It makes
-  the report trustworthy: a verdict with evidence for every control in
-  scope, exact facts from plain code, and must-exist checks. Modules widen
+  the report trustworthy: every control in scope accounted for, every
+  finding cited with evidence, exact facts from plain code, and
+  must-exist checks. Modules widen
   the scope (security, privacy and GDPR, later store policy and licences).
 - **Measured, not claimed.** The public eval compares Claude Code alone,
   + a plain checklist skill, + OWASP's plugin, + Ward, and Ward's analyzers
@@ -75,11 +79,12 @@ published.
 
 ## How a run works
 
-1. `/ward:check`: the user picks areas (all, a module, or one MASVS group
-   such as NETWORK).
+1. `/ward:check`: the user picks areas (all, or one MASVS group such as
+   NETWORK).
 2. Local analyzers read the facts that have exact answers: merged manifest,
-   network security config, targetSdk, dependencies. The agent gets
-   checklist items and sources from Ward's MCP tools and inspects the code.
+   network security config, build config, dependencies, must-exist items.
+   In 1.0 every other check stays open for a person to review (ADR 0015);
+   in 2.0 the agent reads code for focused hunts.
 3. The report is saved as JSON in `.ward/` and rendered as HTML.
 4. `/ward:review` opens the report in the browser. It's served by a local
    server that only listens on the user's own machine. The user
@@ -90,8 +95,9 @@ published.
 
 ## Modules
 
-- **v1:** security first (MASVS v2.1, MASTG v2.0), then privacy and GDPR.
-  v1 is released publicly only once both are in.
+- **1.0:** security (MASVS v2.1, MASTG v2.0), plain-code checks only.
+- **2.0:** the agent (focused hunts, if they pass their bar), privacy and
+  GDPR (ADR 0015).
 - **Later:** Play policy (plain-code checks where possible), licences (via
   existing tools), targetSdk bump, iOS, web.
 - Users pick modules and MASVS groups per run.

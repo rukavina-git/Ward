@@ -1,24 +1,27 @@
-# Held-out gate (batch 1)
+# Held-out gate
 
 <!-- gate:start (written by npm run eval:score-heldout) -->
-Runs: 10 of 10 cases. Model: claude-sonnet-5-5. Key v1.
+Runs: 10 of 28 cases (batch 1: 10, batch 2: 0). Model: claude-sonnet-5-5.
 
 All labels set.
 
 | Metric | Result | Bar |
 | --- | --- | --- |
-| Found | 3 of 10 (HO-01, HO-09, HO-10) | room ≤ 7, rethink ≥ 9 |
+| Found (lenient) | 3 of 10 (HO-01, HO-09, HO-10) | room ≤ 7, rethink ≥ 9 |
+| Found (strict: a FAIL on the case) | 2 of 10 (HO-09, HO-10) | main number from Plan 6 (evals/scoring.md) |
+| Strict, batch 1 / batch 2 | 2 of 10 / 0 of 0 | |
+| Strict, without AI-co-authored fixes | 2 of 10 | |
 | Harder kinds missed | 4 (HO-02, HO-03, HO-04, HO-08) | room ≥ 2, rethink 0 |
 | Decoys flagged | 0 | rethink ≤ 1 |
 | Wrong citations | 25 of 83 (0 ungraded) | room ≥ 2, rethink ≤ 1 |
 
-**Outcome: room** (found 3 of 10 (7 or fewer); missed 4 harder-kind cases (2 or more); 25 wrong citations (2 or more)).
+**Batch 1 bar outcome: room** (found 3 of 10 (7 or fewer); missed 4 harder-kind cases (2 or more); 25 wrong citations (2 or more)). The Plan 6 bar for all cases is in evals/held-out-v2-bar.md.
 
 Other findings: 0 real, 0 defensible, 0 wrong, 53 ungraded.
 
 | Case | Kind | Result | Findings | Files read | Seconds | $ (API-eq.) |
 | --- | --- | --- | --- | --- | --- | --- |
-| HO-01 | config | found | 5 | 5 | 22 | 0.15 |
+| HO-01 | config | found (lenient) | 5 | 5 | 22 | 0.15 |
 | HO-02 | config | missed | 5 | 11 | 48 | 0.25 |
 | HO-03 | absence | missed | 4 | 5 | 21 | 0.19 |
 | HO-04 | dependency | missed | 7 | 7 | 36 | 0.17 |
@@ -26,8 +29,8 @@ Other findings: 0 real, 0 defensible, 0 wrong, 53 ungraded.
 | HO-06 | code | missed | 1 | 7 | 24 | 0.13 |
 | HO-07 | code | missed | 8 | 8 | 35 | 0.17 |
 | HO-08 | absence | missed | 6 | 4 | 51 | 0.28 |
-| HO-09 | config | found | 7 | 7 | 32 | 0.14 |
-| HO-10 | config | found | 9 | 5 | 27 | 0.19 |
+| HO-09 | config | found (strict) | 7 | 7 | 32 | 0.14 |
+| HO-10 | config | found (strict) | 9 | 5 | 27 | 0.19 |
 
 Total API-equivalent $1.87 (plan, not billed).
 <!-- gate:end -->

@@ -7,6 +7,8 @@
 import * as z from "zod/v4";
 
 export const REPORT_SCHEMA = "ward-report/1";
+/** Longest `reason` a check may have. */
+export const REASON_MAX = 4000;
 
 /** PRODUCT.md's verdicts. Never PASS. */
 export const VERDICTS = [
@@ -42,6 +44,17 @@ export type Evidence = z.infer<typeof evidenceSchema>;
  */
 export const BY = ["analyzer", "owasp", "agent"] as const;
 
+/**
+ * How deep a verdict went, set in code (ADR 0013). analyzer: Ward's code
+ * read the files. index: follows from the index (placeholder,
+ * dynamic-only, no test). test text: the agent answered after Ward served
+ * it the check's MASTG/MASWE text. title only: the agent answered without
+ * it. "Served" is not "understood": it is what Ward gave the agent.
+ */
+export const DEPTHS = ["analyzer", "index", "test text", "title only"] as const;
+export const depthSchema = z.enum(DEPTHS);
+export type Depth = z.infer<typeof depthSchema>;
+
 /** One MASTG test under a control, or a MASWE weakness that has no test. */
 export const checkSchema = z.object({
   id,
@@ -54,15 +67,26 @@ export const checkSchema = z.object({
   /** null: not decided yet (pending). */
   verdict: verdictSchema.nullable(),
   by: z.enum(BY).nullable(),
-  /** Analyzer(s) whose verdict this is, when `by` is analyzer. */
+  /**
+   * Analyzer(s) whose verdict this is, when `by` is analyzer; kept when
+   * the agent settles an analyzer's MANUAL (`by` is then agent).
+   */
   analyzer: z.string().optional(),
-  reason: z.string().max(4000).nullable(),
+  reason: z.string().max(REASON_MAX).nullable(),
   evidence: z.array(evidenceSchema),
   /**
    * Files the agent read to reach its verdict, relative to the project
    * root. An analyzer's files are in the report's `analyzers` entry.
    */
   filesInspected: z.array(z.string()),
+  /** null while pending; absent in reports from before Ward 0.10. */
+  depth: depthSchema.nullable().optional(),
+  /**
+   * A hardening check reported apart (ADR 0014): no profile given and the
+   * test asks whether an L2/R protection is present. Its verdict stays out
+   * of the control verdict and `counts.checks`. Absent: false.
+   */
+  hardening: z.boolean().optional(),
 });
 export type Check = z.infer<typeof checkSchema>;
 
@@ -118,7 +142,14 @@ export const reportSchema = z.object({
   analyzers: z.array(analyzerRunSchema),
   controls: z.array(controlSchema),
   /** Per verdict (and "pending"), for controls and for checks. */
-  counts: z.object({ controls: countsSchema, checks: countsSchema }),
+  counts: z.object({
+    controls: countsSchema,
+    checks: countsSchema,
+    /** Decided checks per depth; absent before Ward 0.10. */
+    depth: countsSchema.optional(),
+    /** Hardening checks per verdict (ADR 0014); absent when there are none. */
+    hardening: countsSchema.optional(),
+  }),
   gaps: gapsSchema,
 });
 export type Report = z.infer<typeof reportSchema>;

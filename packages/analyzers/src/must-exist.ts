@@ -275,7 +275,7 @@ function shipped(sourceSet: string): boolean {
  * sets, relative to the root. Same skips as the manifest walk; never
  * follows symlinks.
  */
-async function sourceFiles(
+export async function sourceFiles(
   root: string,
 ): Promise<{ files: string[]; truncated: boolean }> {
   const files: string[] = [];

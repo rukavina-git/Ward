@@ -1,0 +1,11 @@
+{
+  "shadows": {
+    "shot": "0 1px 2px rgb(11 13 18 / .04), 0 12px 32px -12px rgb(11 13 18 / .14)"
+  },
+  "motion": {
+    "entrance": "product shot rises 14px over 0.7s cubic-bezier(.16,1,.3,1); summary bar segments grow from the left; none under prefers-reduced-motion",
+    "hover": "background and border colour, 0.15s"
+  },
+  "focus": "2px solid cobalt outline, 2-3px offset",
+  "sources": ["site/src/site.css", "packages/report/src/html.ts"]
+}

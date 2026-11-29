@@ -1,0 +1,11 @@
+{
+  "setup": "analyzers",
+  "case": "HO-15",
+  "smoke": false,
+  "modelReported": null,
+  "result": null,
+  "commit": "79fcd3f9ae1d89448dcb852f085a69b07ed9bc05",
+  "status": "ok",
+  "wallMs": 428,
+  "wardVersion": "0.17.0"
+}

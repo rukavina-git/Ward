@@ -214,7 +214,10 @@ describe("merged manifests", () => {
     const r = await analyzeManifest(root, "release");
     expect(r.mode).toBe("merged");
     expect(r.filesRead.map((f) => f.file)).toEqual([merged("release")]);
-    expect(r.limits).toEqual([]);
+    // No blame file here: evidence stays on the merged manifest, and says so.
+    expect(r.limits).toEqual([
+      expect.stringMatching(/couldn't be traced to a source manifest/),
+    ]);
     expect(verdict(r, "debuggable")).toMatchObject({
       verdict: "FAIL",
       evidence: [{ file: merged("release"), line: 6 }],
@@ -439,5 +442,71 @@ describe("hostile and broken input", () => {
     await expect(
       analyzeManifest(path.join(temp(), "nope")),
     ).rejects.toBeInstanceOf(ProjectRootError);
+  });
+});
+
+describe("FileProvider paths (MASTG-TEST-0357)", () => {
+  const provider = (ref: string) =>
+    withComponents(
+      '<uses-sdk android:targetSdkVersion="34" />',
+      `        <provider android:name="androidx.core.content.FileProvider"
+            android:authorities="x.files" android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="${ref}" />
+        </provider>`,
+    );
+  const paths = (body: string) =>
+    `<?xml version="1.0" encoding="utf-8"?>\n<paths>\n${body}\n</paths>\n`;
+
+  it("FAILs on a whole-root entry, at its line", async () => {
+    const r = await analyzeManifest(
+      project({
+        "settings.gradle": 'include ":app"',
+        "app/build.gradle": APP_GRADLE,
+        "app/src/main/AndroidManifest.xml": provider("@xml/provider_paths"),
+        "app/src/main/res/xml/provider_paths.xml": paths(
+          '    <cache-path name="logs" path="logs/" />\n    <external-path name="external_files" path="." />\n    <root-path name="root" path="" />',
+        ),
+      }),
+    );
+    const fp = verdict(r, "fileprovider-paths");
+    expect(fp.verdict).toBe("FAIL");
+    expect(fp.mastg).toEqual(["MASTG-TEST-0357"]);
+    expect(fp.evidence.map((e) => [e.file, e.line])).toEqual([
+      ["app/src/main/res/xml/provider_paths.xml", 4],
+      ["app/src/main/res/xml/provider_paths.xml", 5],
+    ]);
+  });
+
+  it("NO FINDING for subfolders only; MANUAL when the file is missing", async () => {
+    const files = {
+      "settings.gradle": 'include ":app"',
+      "app/build.gradle": APP_GRADLE,
+      "app/src/main/AndroidManifest.xml": provider("@xml/provider_paths"),
+    };
+    const ok = await analyzeManifest(
+      project({
+        ...files,
+        "app/src/main/res/xml/provider_paths.xml": paths(
+          '    <cache-path name="images" path="images/" />',
+        ),
+      }),
+    );
+    expect(verdict(ok, "fileprovider-paths").verdict).toBe("NO FINDING");
+    const missing = await analyzeManifest(project(files));
+    expect(verdict(missing, "fileprovider-paths").verdict).toBe("MANUAL");
+  });
+
+  it("an entry without a path shares the whole root", async () => {
+    const r = await analyzeManifest(
+      project({
+        "settings.gradle": 'include ":app"',
+        "app/build.gradle": APP_GRADLE,
+        "app/src/main/AndroidManifest.xml": provider("@xml/p"),
+        "app/src/main/res/xml/p.xml": paths('    <files-path name="all" />'),
+      }),
+    );
+    expect(verdict(r, "fileprovider-paths").verdict).toBe("FAIL");
   });
 });

@@ -7,7 +7,13 @@
  * manifests and build-type values such as isDebuggable). Without a build,
  * it reads the source manifests and says the result is unmerged.
  */
+import {
+  FILE_PROVIDER_PATHS,
+  readPathsFiles,
+  type PathsResult,
+} from "./file-provider.js";
 import { findManifests, readCapped, type ManifestFile } from "./find.js";
+import { traceOrigin, type Blame } from "./merge-blame.js";
 import { readGradle, type GradleFacts } from "./gradle.js";
 import {
   DANGEROUS_PERMISSIONS,
@@ -60,6 +66,8 @@ export interface ComponentFact extends Location {
   writePermission?: string;
   launcher: boolean;
   intentFilters: IntentFilterFact[];
+  /** A provider's FILE_PROVIDER_PATHS resource (`@xml/…`), if any. */
+  pathsRef?: AttrFact;
 }
 
 export interface PermissionFact extends Location {
@@ -95,6 +103,7 @@ export type CheckId =
   | "exported-services"
   | "exported-receivers"
   | "exported-providers"
+  | "fileprovider-paths"
   | "dangerous-permissions";
 
 export interface CheckVerdict {
@@ -120,6 +129,8 @@ export interface ManifestReport {
   }[];
   parseErrors: (Location & { message: string })[];
   facts: ManifestFacts;
+  /** FileProvider path configs read for MASTG-TEST-0357. */
+  fileProviderPaths: PathsResult;
   /** Build-file facts for the app modules (SDK levels, build type). */
   gradle: GradleFacts;
   verdicts: CheckVerdict[];
@@ -133,6 +144,7 @@ export const MASTG: Record<CheckId, string[]> = {
   "exported-services": ["MASTG-TEST-0365"],
   "exported-receivers": ["MASTG-TEST-0366"],
   "exported-providers": ["MASTG-TEST-0355", "MASTG-TEST-0357"],
+  "fileprovider-paths": ["MASTG-TEST-0357"],
   "dangerous-permissions": ["MASTG-TEST-0254"],
 };
 
@@ -229,6 +241,18 @@ export async function analyzeManifest(
     );
   }
   resolveExported(facts);
+  if (mode === "merged") {
+    const moved = await toSource(facts, gradle, found.root);
+    if (moved.left > 0) {
+      limits.push(
+        `${String(moved.left)} merged-manifest line(s) couldn't be traced to a source manifest (from a library, or no matching blame file under build/intermediates/manifest_merge_blame_file); their evidence points at the merged manifest.`,
+      );
+    }
+  }
+  const pathsRefs = facts.components
+    .map((c) => c.pathsRef?.value)
+    .filter((x): x is string => x !== undefined);
+  const paths = await readPathsFiles(pathsRefs, found.manifests, found.root);
 
   return {
     analyzer: "manifest",
@@ -238,6 +262,7 @@ export async function analyzeManifest(
     filesRead,
     parseErrors,
     facts,
+    fileProviderPaths: paths,
     gradle,
     verdicts: judge(facts, {
       mode,
@@ -245,6 +270,7 @@ export async function analyzeManifest(
       gradle,
       read: filesRead.length,
       errors: parseErrors.length,
+      paths,
     }),
     dangerousPermissionsListDate: DANGEROUS_PERMISSIONS_DATE,
   };
@@ -341,6 +367,11 @@ function collect(root: XmlElement, file: string, facts: ManifestFacts): void {
       };
       const exported = androidAttr(el, "exported");
       if (exported) comp.exportedAttr = exported.value;
+      for (const meta of childrenNamed(el, "meta-data")) {
+        if (androidAttr(meta, "name")?.value !== FILE_PROVIDER_PATHS) continue;
+        const res = androidAttr(meta, "resource");
+        if (res) comp.pathsRef = { file, line: res.line, value: res.value };
+      }
       for (const k of [
         "permission",
         "readPermission",
@@ -483,12 +514,68 @@ function useGradleSdk(
   }
 }
 
+/**
+ * Moves fact locations from the merged manifest to the source manifests
+ * they came from (AGP's blame file), so evidence points at a file the
+ * user edits. INJECTED SDK levels and debuggable go to the build file
+ * line Ward read, when its value agrees. Returns how many stayed put.
+ */
+async function toSource(
+  facts: ManifestFacts,
+  gradle: GradleFacts,
+  root: string,
+): Promise<{ left: number }> {
+  const cache = new Map<string, Blame | undefined>();
+  let left = 0;
+  const move = async (
+    loc: Location,
+    injected?: () => Location | undefined,
+  ): Promise<void> => {
+    if (!/(^|\/)build\/intermediates\//.test(loc.file)) return;
+    const o = await traceOrigin(root, loc.file, loc.line, cache);
+    // A line without a blame entry is the build's own (like debuggable
+    // from isDebuggable): the build file fallback applies to it too.
+    const to =
+      o?.kind === "file" ? o : o?.kind === "library" ? undefined : injected?.();
+    if (to) {
+      loc.file = to.file;
+      loc.line = to.line;
+    } else left++;
+  };
+  const sdk = (key: "minSdk" | "targetSdk", fact: AttrFact) => () =>
+    gradle.modules
+      .map((m) => m[key])
+      .find((f) => f !== undefined && String(f.value) === fact.value);
+  if (facts.minSdk) await move(facts.minSdk, sdk("minSdk", facts.minSdk));
+  if (facts.targetSdk)
+    await move(facts.targetSdk, sdk("targetSdk", facts.targetSdk));
+  for (const [key, fact] of Object.entries(facts.application)) {
+    await move(
+      fact,
+      key === "debuggable"
+        ? () =>
+            gradle.modules
+              .map((m) => m.buildType.debuggable)
+              .find((d) => d !== undefined && String(d.value) === fact.value)
+        : undefined,
+    );
+  }
+  if (facts.applicationAt) await move(facts.applicationAt);
+  for (const p of facts.permissions) await move(p);
+  for (const c of facts.components) {
+    await move(c);
+    if (c.pathsRef) await move(c.pathsRef);
+  }
+  return { left };
+}
+
 interface JudgeContext {
   gradle: GradleFacts;
   mode: "merged" | "source";
   variant: string;
   read: number;
   errors: number;
+  paths: PathsResult;
 }
 
 function judge(facts: ManifestFacts, ctx: JudgeContext): CheckVerdict[] {
@@ -666,6 +753,41 @@ function judge(facts: ManifestFacts, ctx: JudgeContext): CheckVerdict[] {
     );
   } else {
     v("exported-providers", "NO FINDING", "No exported content providers.");
+  }
+
+  // FileProvider paths (MASTG-TEST-0357): no whole-root sharing.
+  const fp = facts.components.filter((c) => c.pathsRef !== undefined);
+  const { paths } = ctx;
+  if (fp.length === 0) {
+    v(
+      "fileprovider-paths",
+      "NO FINDING",
+      "No provider with a FileProvider paths configuration (android.support.FILE_PROVIDER_PATHS) in the manifests read.",
+    );
+  } else if (paths.broad.length > 0) {
+    v(
+      "fileprovider-paths",
+      "FAIL",
+      'A FileProvider\'s paths configuration shares a whole storage root (<root-path>, or a path of "/", "." or ""). Any app that gets one of its content:// URIs can reach files outside the folder meant to be shared. Share only the subfolders that need it.',
+      paths.broad,
+    );
+  } else if (paths.missing.length > 0 || paths.errors.length > 0) {
+    v(
+      "fileprovider-paths",
+      "MANUAL",
+      `Ward couldn't read every FileProvider paths file${paths.missing.length > 0 ? ` (not in the project's source res folders: ${paths.missing.join(", ")}; a library may supply it)` : ""}${paths.errors.length > 0 ? ` (unparsable: ${paths.errors.map((e) => e.file).join(", ")})` : ""}. Check that none shares a whole storage root.`,
+      fp.map((c) => ({
+        file: c.pathsRef?.file ?? c.file,
+        line: c.pathsRef?.line ?? c.line,
+        detail: `${c.name}: ${c.pathsRef?.value ?? ""}`,
+      })),
+    );
+  } else {
+    v(
+      "fileprovider-paths",
+      "NO FINDING",
+      `FileProvider paths read (${paths.read.map((x) => x.file).join(", ")}): no entry shares a whole storage root.`,
+    );
   }
 
   // Dangerous permissions: whether each is needed is the agent's call.

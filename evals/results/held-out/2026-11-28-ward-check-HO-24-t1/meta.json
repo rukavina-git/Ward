@@ -1,0 +1,449 @@
+{
+  "name": "2026-11-28-ward-check-HO-24-t1",
+  "date": "2026-11-28T18:17:04.200Z",
+  "smoke": false,
+  "setup": "ward-check",
+  "setupDescription": "Claude Code + Ward's plugin (skill /ward:check) and MCP server, plus Write for .ward/ only. Prompt /ward:check; Ward's report is turned into findings in code.",
+  "plugin": {
+    "name": "ward",
+    "source": {
+      "kind": "local",
+      "path": "plugin"
+    },
+    "commit": null,
+    "sha256": "64c243f0f44e45dbc7a8b8e974b2628462b36cdc1879931fa602479c934d8f97"
+  },
+  "mcp": {
+    "name": "ward",
+    "entry": "packages/mcp/dist/index.js",
+    "distSha256": "1b55f40fbc4dfe6dbba9d61fe37b94eb8b45b213df3c7b196c8b3e30211bb746"
+  },
+  "case": "HO-24",
+  "repo": "https://github.com/M66B/FairEmail",
+  "commit": "f65a340cb9d6d4809a1f32986ac5780fe930d090",
+  "commitRole": "parent",
+  "batch": 2,
+  "barSha256": "030e844744b016b24a12dcad370def31fdc7703f8578d12160233aa3c6ebca4b",
+  "keySha256": "ba13a05d7acba4de15ffb4476624d052ab20c6fbcf2c8d5bda5fea5a7ef7b7bb",
+  "symlinksRemoved": 0,
+  "trial": 1,
+  "modelRequested": "claude-sonnet-5-5",
+  "modelReported": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.332 (Claude Code)",
+  "key": {
+    "name": "held-out",
+    "keyVersion": 1
+  },
+  "repoCommit": "94ab496c389397a0087bd0adf48445673a0a5296",
+  "promptSha256": "9d1d89ea9afa21a7ca6a8508f4a08240149e58b3a86936f81a85ac79fba99a6e",
+  "transcriptSha256": "7034cd80ad3f523366b3564fdfd2c1869fa7b9dd827deccb300c6e7d8c2443bd",
+  "schemaSha256": "bb61ae0b7ad3ac279b563942f1cbefaf22786da19ff2cc8cd280d6d4a24c7d69",
+  "flags": [
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--model",
+    "claude-sonnet-5-5",
+    "--tools",
+    "Read,Grep,Glob,Skill,Write",
+    "--allowedTools",
+    "Read,Grep,Glob,Skill,Write,mcp__ward__checklist,mcp__ward__get_check,mcp__ward__search,mcp__ward__manifest,mcp__ward__network,mcp__ward__build_config,mcp__ward__dependencies,mcp__ward__must_exist,mcp__ward__report_skeleton,mcp__ward__check_report,mcp__ward__write_report",
+    "--disallowedTools",
+    "WebFetch,WebSearch",
+    "--permission-mode",
+    "dontAsk",
+    "--no-session-persistence",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--settings",
+    "{\"autoMemoryEnabled\":false}",
+    "--restricted",
+    "--plugin-dir",
+    "<tmp>/plugins/ward",
+    "--add-dir",
+    "<tmp>/plugins/ward",
+    "--mcp-config",
+    "{\"mcpServers\":{\"ward\":{\"command\":\"node\",\"args\":[\"~/Dev/ward/packages/mcp/dist/index.js\"]}}}"
+  ],
+  "report": {
+    "projectPrefix": "",
+    "counts": {
+      "controls": {
+        "FAIL": 11,
+        "MANUAL": 12,
+        "NEEDS DYNAMIC": 1
+      },
+      "checks": {
+        "NO FINDING": 46,
+        "NEEDS DYNAMIC": 39,
+        "MANUAL": 78,
+        "FAIL": 37,
+        "N/A": 8
+      },
+      "depth": {
+        "analyzer": 20,
+        "index": 120,
+        "test text": 102
+      },
+      "hardening": {
+        "NO FINDING": 4,
+        "NEEDS DYNAMIC": 10,
+        "FAIL": 10,
+        "MANUAL": 10
+      }
+    },
+    "pending": 0,
+    "skippedNoEvidence": {
+      "fail": 0,
+      "other": 70
+    }
+  },
+  "status": "ok",
+  "failures": [],
+  "exitCode": 0,
+  "timedOut": false,
+  "wallMs": 384467,
+  "findings": 27,
+  "skillsInvoked": [],
+  "wardCalls": [
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-STORAGE"
+      },
+      "isError": false
+    },
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-CRYPTO"
+      },
+      "isError": false
+    },
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-AUTH"
+      },
+      "isError": false
+    },
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-NETWORK"
+      },
+      "isError": false
+    },
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-PLATFORM"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0227"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0398"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0399"
+      },
+      "isError": false
+    },
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-CODE"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0222"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0223"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0245"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0274"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0337"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0338"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0339"
+      },
+      "isError": false
+    },
+    {
+      "tool": "get_check",
+      "input": {
+        "id": "MASTG-TEST-0392"
+      },
+      "isError": false
+    },
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-RESILIENCE"
+      },
+      "isError": false
+    },
+    {
+      "tool": "report_skeleton",
+      "input": {
+        "projectRoot": "<tmp>/app",
+        "group": "MASVS-PRIVACY"
+      },
+      "isError": false
+    },
+    {
+      "tool": "write_report",
+      "input": {
+        "projectRoot": "<tmp>/app"
+      },
+      "isError": false
+    }
+  ],
+  "searchQueries": [],
+  "outsideBlocked": 0,
+  "init": {
+    "model": "claude-sonnet-5-5",
+    "claude_code_version": "2.1.332",
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "tools": [
+      "Glob",
+      "Grep",
+      "Read",
+      "Skill",
+      "Write",
+      "mcp__ward__build_config",
+      "mcp__ward__check_report",
+      "mcp__ward__checklist",
+      "mcp__ward__dependencies",
+      "mcp__ward__get_check",
+      "mcp__ward__manifest",
+      "mcp__ward__must_exist",
+      "mcp__ward__network",
+      "mcp__ward__report_skeleton",
+      "mcp__ward__search",
+      "mcp__ward__write_report"
+    ],
+    "mcp_servers": [
+      {
+        "name": "ward",
+        "status": "connected",
+        "source": "dynamic"
+      }
+    ],
+    "slash_commands": [
+      "ward:check",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "claude-api",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring",
+      "advisor",
+      "agents",
+      "auto-mode-setup",
+      "autocompact",
+      "clear",
+      "color",
+      "compact",
+      "config",
+      "output-style",
+      "context",
+      "effort",
+      "fast",
+      "focus",
+      "heapdump",
+      "init",
+      "mcp",
+      "import",
+      "model",
+      "__remote-workflow",
+      "workflow-launch-exec",
+      "reload-plugins",
+      "reload-skills",
+      "rename",
+      "ultrareview",
+      "security-review",
+      "usage-credits",
+      "extra-usage",
+      "usage",
+      "insights",
+      "recap",
+      "skill-doctor",
+      "goal",
+      "design-consent",
+      "design-revoke",
+      "list-agents",
+      "team-onboarding"
+    ],
+    "skills": [
+      "ward:check",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "claude-api",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "statusline-setup",
+      "web-fetch"
+    ],
+    "output_style": "default",
+    "plugins": [
+      "ward@inline",
+      "cc-plugin-agents-md@builtin",
+      "cc-plugin-telemetry@builtin",
+      "cc-plugin-privacy@builtin",
+      "cc-plugin-plugin-authoring@builtin",
+      "cc-plugin-easel@builtin"
+    ]
+  },
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 122,
+    "duration_ms": 383622,
+    "duration_api_ms": 377917,
+    "total_cost_usd": 2.5550382000000003,
+    "usage": {
+      "input_tokens": 152,
+      "cache_creation_input_tokens": 258671,
+      "cache_read_input_tokens": 10392202,
+      "output_tokens": 48083,
+      "output_tokens_details": {
+        "thinking_tokens": 13230
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 258671,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1683,
+          "cache_read_input_tokens": 256032,
+          "cache_creation_input_tokens": 2639,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2639
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 152,
+        "outputTokens": 48083,
+        "cacheReadInputTokens": 10392202,
+        "cacheCreationInputTokens": 258671,
+        "webSearchRequests": 0,
+        "costUSD": 2.5550382000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 13230,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 258671,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": 0
+  }
+}

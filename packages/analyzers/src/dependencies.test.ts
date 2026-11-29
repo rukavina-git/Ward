@@ -396,6 +396,59 @@ dependencies {
     ]);
   });
 
+  it("resolves a version variable set once in the file, at its line", () => {
+    const deps = readDependencies(
+      "app",
+      "app/build.gradle",
+      `def lib_version = "1.18.3"
+val ktVersion: String = "2.0"
+ext {
+    shared = '3.1'
+}
+dependencies {
+    implementation "org.example:a:$lib_version"
+    implementation "org.example:b:\${ktVersion}"
+    implementation "org.example:c:$shared"
+    implementation 'org.example:d:$lib_version'
+    implementation "org.example:e:$unknown"
+}`,
+      undefined,
+      "release",
+    );
+    expect(
+      deps.map((d) => [d.name, d.version, d.versionAt?.line, d.unresolved]),
+    ).toEqual([
+      ["a", "1.18.3", 1, undefined],
+      ["b", "2.0", 2, undefined],
+      ["c", "3.1", 4, undefined],
+      // Single quotes: Groovy doesn't interpolate, so no version.
+      ["d", undefined, undefined, "version is a variable, range or dynamic"],
+      ["e", undefined, undefined, "version is a variable, range or dynamic"],
+    ]);
+  });
+
+  it("uses root ext variables, and never guesses a variable set twice", () => {
+    const deps = readDependencies(
+      "app",
+      "app/build.gradle",
+      `def twice = "1.0"
+def twice = "2.0"
+dependencies {
+    implementation "org.example:a:$rootProject.ext.fromRoot"
+    implementation "org.example:b:$twice"
+}`,
+      undefined,
+      "release",
+      new Map([
+        ["fromRoot", { value: "4.2", at: { file: "build.gradle", line: 7 } }],
+      ]),
+    );
+    expect(deps.map((d) => [d.version, d.versionAt, d.unresolved])).toEqual([
+      ["4.2", { file: "build.gradle", line: 7 }, undefined],
+      [undefined, undefined, "variable twice is set more than once"],
+    ]);
+  });
+
   it("scopes debug dependencies as shipped for a debug variant", () => {
     expect(scopeOf("debugImplementation", "debug")).toBe("release");
     expect(scopeOf("androidTestImplementation", "release")).toBe("test");
@@ -483,6 +536,40 @@ describe("analyzeDependencies", () => {
     expect(r.modules).toEqual(["", "app", "sync"]);
     // Compose UI libraries come from the BOM: MANUAL for the rest.
     expect(r.verdicts.at(-1)?.verdict).toBe("MANUAL");
+    // The verdicts merge into one reason: the data date is said once.
+    const all = r.verdicts.map((v) => v.reason).join(" ");
+    expect(all.match(/OSV Maven data downloaded/g)).toHaveLength(1);
+  });
+
+  it("names 10 advisories in the reason and counts the rest", async () => {
+    // Mycelium's jackson-databind 2.9.6 matched 67, which broke the
+    // report's 4000-character reason cap (held-out HO-18).
+    const entries: Record<string, string> = {};
+    for (let i = 0; i < 67; i++) {
+      const id = `GHSA-many-${String(i).padStart(4, "0")}`;
+      entries[`${id}.json`] = advisory(id, "com.google.code.gson:gson", [
+        { introduced: "0" },
+        { fixed: "2.8.9" },
+      ]);
+    }
+    const cacheDir = temp();
+    await loadOsv({
+      minAdvisories: 1,
+      cacheDir,
+      fetch: fakeFetch(zip(entries)),
+      now: at("2026-11-23T08:00:00Z"),
+    });
+    const r = await analyzeDependencies(copyFixture("example-app"), "release", {
+      minAdvisories: 1,
+      cacheDir,
+      now: at("2026-11-23T09:00:00Z"),
+    });
+    const fail = r.verdicts.find((v) => v.verdict === "FAIL");
+    expect(fail?.advisories).toHaveLength(67);
+    expect(fail?.reason).toContain("67 OSV advisories");
+    expect(fail?.reason).toContain("and 57 more (see advisories)");
+    expect(fail?.reason.match(/GHSA-many-/g)).toHaveLength(10);
+    expect(fail?.reason.length).toBeLessThan(1000);
   });
 
   it("clean twin: no FAIL", async () => {
