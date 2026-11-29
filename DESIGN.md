@@ -131,6 +131,7 @@ Small, consistent radii: 5px pills, 7px filter chips, 9px buttons, 10px cards an
 - **Command block:** surface tint, mono command, Copy button that confirms in green.
 - **Mark:** a W whose last stroke runs on as a check, on a rounded tile (radius 8 of 32). Tile in ink with a white W in light mode, inverted in dark; the check stroke is blue (#6b8bff on ink, #2f56e0 on the light tile). Same SVG in the site nav, the report and the favicon (`site/src/icon.svg`; the .ico and touch icon are rendered from it).
 - **Demo tour:** one surface box. Inside its top, a step bar of labelled segments (current in cobalt, done in ink-2) that doubles as navigation; round chevron buttons sit on the box's left and right edges, half outside, at a fixed height so they stay under the pointer as the box resizes (inside, beside the step bar, on phones). Each step: caption left, real screenshot right, stacked on phones. Screenshots come from `npm run site:shots` (light, dark, wide and phone width); the site build warns when Ward's output no longer matches them. Swipe and the step links work without JS.
+- **Report pages on the site:** the sample report and review demo are Ward's own HTML (own CSP), shown in a full-height frame under the normal site header, so the header stays and the logo goes home. The framed copy drops the report's app bar and opens outside links in the whole tab.
 
 ## Do's and Don'ts
 

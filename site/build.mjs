@@ -125,7 +125,15 @@ const NAV = [
   ["search/", "Search", "opt"],
 ];
 
-function page({ title, description, here, body, depth = 0, scripts = "" }) {
+function page({
+  title,
+  description,
+  here,
+  body,
+  depth = 0,
+  scripts = "",
+  frame = false,
+}) {
   const up = depth === 0 ? "./" : "../".repeat(depth);
   return `<!doctype html>
 <html lang="en">
@@ -142,20 +150,24 @@ function page({ title, description, here, body, depth = 0, scripts = "" }) {
 <link rel="preload" href="${up}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/site.css">
 </head>
-<body>
+<body${frame ? ' class="framed"' : ""}>
 <header class="nav"><div class="wrap">
   <a class="brand" href="${up}">${LOGO}Ward</a>
   <nav aria-label="Main"><ul>${NAV.map(([href, label, cls]) => `<li${cls ? ` class="${cls}"` : ""}><a href="${up}${href}"${here === href ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
   <a class="gh" href="${GH}">${GH_ICON}<span>GitHub</span></a>
 </div></header>
 ${body}
-<footer class="foot"><div class="wrap">
+${
+  frame
+    ? ""
+    : `<footer class="foot"><div class="wrap">
   <div>
     <p>Ward ${esc(VERSION)} · MIT · by <a href="https://rukavina.app">Ivan Karlo Rukavina</a></p>
     <p>Check IDs, titles and texts are from OWASP MASVS, MASTG and MASWE (CC BY-SA 4.0). Ward is an independent project, not affiliated with or endorsed by OWASP.</p>
   </div>
   <ul><li><a href="${up}install/">Install</a></li><li><a href="${up}sample-report/">Sample report</a></li><li><a href="${up}eval/">Eval</a></li><li><a href="${up}search/">Search</a></li><li><a href="${GH}">GitHub</a></li></ul>
-</div></footer>
+</div></footer>`
+}
 ${scripts}
 </body>
 </html>
@@ -566,7 +578,7 @@ ${SLIDES.map(
 </section>
 <div class="after-demo">
   <a class="btn btn-primary" href="../install/">Run it on your app ${ARROW}</a>
-  <p>Want the whole thing? The <a href="../sample-report/">full sample report</a> and the <a href="review.html">review page</a> from this run. To reproduce it, run <code>/ward:check</code> in <a href="${GH}/tree/main/fixtures/example-app">fixtures/example-app</a>.</p>
+  <p>Want the whole thing? The <a href="../sample-report/">full sample report</a> and the <a href="review/">review page</a> from this run. To reproduce it, run <code>/ward:check</code> in <a href="${GH}/tree/main/fixtures/example-app">fixtures/example-app</a>.</p>
 </div>
 </div></main>`;
 
@@ -655,26 +667,54 @@ write(
 );
 // Report pages are Ward's own HTML, unchanged, plus a bar back to the
 // site and the favicon (the report's CSP gets img-src 'self' for it).
-function onSite(html, label) {
-  const bar = `<div style="position:sticky;top:0;z-index:50;display:flex;gap:14px;align-items:center;padding:10px 16px;font:500 14px/1.4 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--surface);border-bottom:1px solid var(--line)"><a href="../" style="color:var(--fg);text-decoration:none;font-weight:600;white-space:nowrap">← Ward</a><span style="color:var(--muted)">${esc(label)}</span></div>`;
+// Report pages are Ward's own self-contained HTML under its own CSP, so
+// they can't take the site's stylesheet. The site shows them in a frame
+// under its normal header; the framed copy drops the report's own app bar
+// (the site header already says Ward) and opens outside links in the tab.
+function framed(html, note) {
+  const bar = `<p style="margin:0;padding:10px 16px;font:500 13px/1.4 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--line)">${esc(note)}</p>`;
   const out = html
     .replace("default-src 'none';", "default-src 'none'; img-src 'self';")
-    .replace(
-      "</head>",
-      '<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">\n<link rel="icon" href="../favicon.ico" sizes="32x32">\n</head>',
-    )
+    .replace(/<div class="appbar">[\s\S]*?<\/div>\n/, "")
+    .replace(/<a href="(https?:[^"]*)"/g, '<a href="$1" target="_top"')
     .replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
-  if (out === html || !out.includes("← Ward"))
-    throw new Error("report page: site bar not inserted");
+  if (out.includes('class="appbar"') || !out.includes(esc(note)))
+    throw new Error("report page: framing failed");
   return out;
 }
+const frameBody = (src, title) =>
+  `<main class="report-frame"><iframe src="${src}" title="${esc(title)}"></iframe></main>`;
 write(
-  "sample-report/index.html",
-  onSite(reportHtml, "Sample report · example app, real output"),
+  "sample-report/report.html",
+  framed(reportHtml, `Example app, real output · Ward ${VERSION}`),
 );
 write(
-  "demo/review.html",
-  onSite(reviewHtml, "Review page demo: saving is off"),
+  "sample-report/index.html",
+  page({
+    title: "Ward sample report",
+    description:
+      "Ward's real report on its example app: every MASVS control with a status.",
+    here: "sample-report/",
+    body: frameBody("report.html", "Sample report"),
+    depth: 1,
+    frame: true,
+  }),
+);
+write(
+  "demo/review/page.html",
+  framed(reviewHtml, "Review page demo · example app · saving is off"),
+);
+write(
+  "demo/review/index.html",
+  page({
+    title: "Ward review page demo",
+    description:
+      "Ward's review page: mark each finding fix, accept with a reason, or skip.",
+    here: "demo/",
+    body: frameBody("page.html", "Review page demo"),
+    depth: 2,
+    frame: true,
+  }),
 );
 write(
   "demo/index.html",

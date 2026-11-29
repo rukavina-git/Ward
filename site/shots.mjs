@@ -20,21 +20,21 @@ const url = (rel) => pathToFileURL(path.join(dist, rel)).href;
 const SHOTS = [
   {
     name: "overview",
-    page: "sample-report/index.html",
+    page: "sample-report/report.html",
     outline: [".note"],
     from: "h1",
     to: ".note",
   },
   {
     name: "finding",
-    page: "sample-report/index.html",
+    page: "sample-report/report.html",
     outline: ["finding:MASTG-TEST-0226 header .loc"],
     from: "finding:MASTG-TEST-0226",
     to: "finding:MASTG-TEST-0226",
   },
   {
     name: "not-checked",
-    page: "sample-report/index.html",
+    page: "sample-report/report.html",
     open: "control:has-review",
     outline: [],
     from: "control:has-review",
@@ -44,14 +44,14 @@ const SHOTS = [
   },
   {
     name: "decide",
-    page: "demo/review.html",
+    page: "demo/review/page.html",
     outline: ["#c-MASTG-TEST-0226 fieldset.decide"],
     from: "#c-MASTG-TEST-0226",
     to: "#c-MASTG-TEST-0226",
   },
   {
     name: "accept",
-    page: "demo/review.html",
+    page: "demo/review/page.html",
     outline: ["#c-MASTG-TEST-0355 fieldset.decide input[type=text]"],
     from: "#c-MASTG-TEST-0355",
     to: "#c-MASTG-TEST-0355",
@@ -77,7 +77,7 @@ function inPage(shot) {
     if (found.length === 0) throw new Error(`not found: ${sel}`);
     return found;
   };
-  // The site's "← Ward" bar is not part of Ward's UI.
+  // The site's note line is not part of Ward's UI.
   document.body.firstElementChild?.remove();
   if (shot.open) one(`control:${shot.open.slice(8)}`)[0].open = true;
   const style = document.createElement("style");
