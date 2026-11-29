@@ -144,9 +144,9 @@ function page({
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="${up}favicon.ico" sizes="32x32">
-<link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="icon" href="${up}favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="${up}assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=2">
 <link rel="preload" href="${up}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/site.css">
 </head>
@@ -266,7 +266,9 @@ const indexBody = `<main>
   <div>
     <h1>Every control accounted for. Every finding&nbsp;cited.</h1>
     <p class="lede">Ward is a pre-publish check for Android apps that runs inside Claude Code. It checks your app against OWASP MASVS with plain code, cites file:line for every finding, and says plainly what it couldn't check.</p>
-    <div class="cmd"><code>${esc(INSTALL)}</code>${copyBtn(INSTALL)}</div>
+    <div class="cmd"><code>${INSTALL.split(" ")
+      .map((w) => `<span>${esc(w)}</span>`)
+      .join(" ")}</code>${copyBtn(INSTALL)}</div>
     <p class="after"><a href="demo/">See a real run →</a><span>Free, local, no API key.</span></p>
   </div>
   ${shot}
