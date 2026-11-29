@@ -13,6 +13,7 @@
  */
 import {
   copyFileSync,
+  existsSync,
   readdirSync,
   cpSync,
   mkdirSync,
@@ -109,7 +110,7 @@ const rerunSummary = rerun.structuredContent.summary;
 rmSync(app, { recursive: true, force: true });
 
 // ---------------------------------------------------------------- layout
-const LOGO = `<svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="currentColor"/><g stroke="var(--bg)" stroke-width="1.7" stroke-linecap="round"><path d="M9 6.5h5.5M9 10h5.5M9 13.5h5.5"/><path d="M5.5 6.5h.01M5.5 10h.01M5.5 13.5h.01" stroke-width="2.2"/></g></svg>`;
+const LOGO = `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 10.5l3.6 11 4.4-8.5 4.4 8.5" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M19.4 21.5 25.5 7" stroke-width="3.2" stroke-linecap="round"/></svg>`;
 const GH_ICON = `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`;
 const COPY = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
 const ARROW = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -432,30 +433,129 @@ const evalBody = `<main class="page"><div class="wrap">
 // ---------------------------------------------------------------- demo
 const termOf = (cmd, text) =>
   `<pre class="term"><span class="p">&gt; ${esc(cmd)}</span>\n\n${text}</pre>`;
+const demoDecisions = JSON.parse(decisionsJson);
+const decisionsExcerpt = JSON.stringify(
+  {
+    schema: demoDecisions.schema,
+    decisions: demoDecisions.decisions.filter((d) =>
+      ["MASTG-TEST-0226", "MASTG-TEST-0355"].includes(d.check),
+    ),
+  },
+  null,
+  2,
+);
+const rerunLines = rerunSummary.split("\n");
+const decidedAt = rerunLines.findIndex((l) => /^Decided:/.test(l));
+const rerunTop = rerunLines
+  .slice(0, decidedAt >= 0 ? decidedAt + 1 : 6)
+  .map((l) =>
+    /^Decided:/.test(l) ? `<span class="h">${esc(l)}</span>` : esc(l),
+  )
+  .join("\n");
+// Shot sizes come from the PNGs (taken at 2x by site/shots.mjs).
+const shotSize = (file) => {
+  const png = readFileSync(path.join(src, "demo", file));
+  return `width="${Math.round(png.readUInt32BE(16) / 2)}" height="${Math.round(png.readUInt32BE(20) / 2)}"`;
+};
+const shotImg = (name, alt) => {
+  const f = (scheme, sm = "") => `${name}-${scheme}${sm}.png`;
+  const source = (media, file) =>
+    `<source media="${media}" srcset="../assets/demo/${file}" ${shotSize(file)}>`;
+  return `<picture>${source("(max-width: 600px) and (prefers-color-scheme: dark)", f("dark", "-sm"))}${source("(max-width: 600px)", f("light", "-sm"))}${source("(prefers-color-scheme: dark)", f("dark"))}<img src="../assets/demo/${f("light")}" alt="${esc(alt)}" ${shotSize(f("light"))} decoding="async"></picture>`;
+};
+const SLIDES = [
+  {
+    title: "Run <code>/ward:check</code>",
+    text: "In your Android project, in Claude Code. Ward's analyzers read the merged manifest, network config, build files and dependencies. Seconds, and no AI calls of Ward's own. Your agent shows this summary.",
+    media: termOf(
+      "/ward:check",
+      term.replace(
+        new RegExp(
+          `^(\\s*)(${esc(ev.file)}:${ev.line}\\s+${debuggable.id})$`,
+          "m",
+        ),
+        '$1<span class="mark">$2</span>',
+      ),
+    ),
+    kind: "term",
+  },
+  {
+    title: "Every control gets a status",
+    text: `The report opens in your browser. ${total} checks across all MASVS groups, each one FAIL, to review, manual, needs a running app, no finding or N/A. Nothing is silently skipped, and nothing says PASS.`,
+    media: shotImg(
+      "overview",
+      "Report header: verdict bar and counts per status, and the note that NO FINDING is not a pass",
+    ),
+  },
+  {
+    title: "A finding you can check",
+    text: `Follow one finding through the run: <code>${esc(debuggable.id)}</code>. The release build is debuggable. Ward gives the file and line, the line it read, and the OWASP test it fails; the ID links to the OWASP text.`,
+    media: shotImg(
+      "finding",
+      `FAIL card: ${debuggable.id} at ${ev.file}:${ev.line}`,
+    ),
+  },
+  {
+    title: "What Ward didn't check, said plainly",
+    text: "Where Ward has no plain-code check, the check is marked to review or manual, with the OWASP text one click away. That list is the part an agent's own review never shows you.",
+    media: shotImg(
+      "not-checked",
+      "A control with five checks to review and one manual check",
+    ),
+  },
+  {
+    title: "Decide: fix",
+    text: "<code>/ward:review</code> serves the same report on your machine with a decision on each open item. This one gets Fix.",
+    media: shotImg("decide", `Review page: ${debuggable.id} with Fix selected`),
+  },
+  {
+    title: "Or accept, with a reason",
+    text: "An exported content provider may be public on purpose. Accept needs a written reason, so the call is on record for your team and your auditor.",
+    media: shotImg(
+      "accept",
+      "Review page: MASTG-TEST-0355 accepted with a reason",
+    ),
+  },
+  {
+    title: "Decisions you commit",
+    text: "Decisions go to <code>.ward/decisions.json</code>, so they show up in the pull request. Each stores a fingerprint of the evidence: moving code keeps the decision, changed evidence reopens it. (2 of the 5 decisions in this run.)",
+    media: `<pre class="term json"><span class="p">.ward/decisions.json</span>\n\n${esc(decisionsExcerpt)}</pre>`,
+    kind: "term",
+  },
+  {
+    title: "<code>/ward:fix</code>, then check again",
+    text: "Your agent fixes only what you marked fix, one item at a time, and reruns the check. The fixing is your agent's work, not Ward's, and isn't part of Ward's eval. The rerun counts your decisions:",
+    media: termOf("/ward:check", rerunTop),
+    kind: "term",
+  },
+];
 const demoBody = `<main class="page"><div class="wrap">
 <div class="narrow" style="max-width:760px">
 <h1>A real run, step by step</h1>
-<p class="lede">Ward on its example app, an Android app with planted issues. Every output below was produced by Ward when this site was built. Nothing is mocked or edited.</p>
+<p class="lede">Ward on its example app, an Android app with planted issues. Every screen and output below comes from this site's build, made by Ward ${esc(VERSION)}. Nothing is mocked or edited.</p>
 </div>
-<ol class="demo">
-  <li><div class="dtext"><h2><code>/ward:check</code></h2><p>Ward's analyzers read the project: merged manifest, network security config, build files, dependencies against OSV, and things that must exist. Your agent shows this summary. It takes seconds and makes no AI calls of its own.</p></div>
-  <div class="dart">${termOf("/ward:check", term)}</div></li>
-  <li><div class="dtext"><h2>The report</h2><p><code>.ward/report.html</code> opens in any browser. FAILs come first, each with its file:line and the OWASP rule. Every control is listed with a status, and filters narrow the list. Scroll inside the frame, or <a href="../sample-report/">open it full size</a>.</p></div>
-  <div class="dart"><iframe class="frame" src="../sample-report/" title="Sample report" loading="lazy"></iframe></div></li>
-  <li><div class="dtext"><h2><code>/ward:review</code></h2><p>The same report with a decision on every open item: fix, accept (a reason is required) or skip. It's served only on your machine behind a one-time link. Here five items were decided; saving is turned off in this copy.</p></div>
-  <div class="dart"><iframe class="frame" src="review.html#c-MASTG-TEST-0355" title="Review page" loading="lazy"></iframe></div></li>
-  <li><div class="dtext"><h2><code>.ward/decisions.json</code></h2><p>Decisions are plain JSON you commit, so the team sees them in the pull request. Each one stores a fingerprint of the evidence. Moving code doesn't reopen a decision; changed evidence does.</p></div>
-  <div class="dart"><pre class="term json">${esc(decisionsJson)}</pre></div></li>
-  <li><div class="dtext"><h2>The next run</h2><p>Rerun <code>/ward:check</code> and the summary counts your decisions. The report marks anything new or changed since you decided.</p></div>
-  <div class="dart">${termOf("/ward:check", esc(rerunSummary).replace(/^(Decided:.*)$/m, '<span class="h">$1</span>'))}</div></li>
-  <li><div class="dtext"><h2><code>/ward:fix</code></h2><p>Your agent fixes only the items marked fix, one at a time, then reruns the check. This step is your agent's work, not Ward's, and it isn't part of Ward's eval yet.</p></div>
-  <div class="dart"><div class="callout" style="margin:0">Marked fix in this run: ${DEMO_DECISIONS.filter(
-    (d) => d.decision === "fix",
-  )
-    .map((d) => `<code>${d.check}</code>`)
-    .join(", ")}.</div></div></li>
-</ol>
-<p class="more"><a class="btn btn-primary" href="../install/">Install Ward ${ARROW}</a></p>
+<section class="slides" aria-roledescription="carousel" aria-label="Demo">
+  <div class="slides-bar">
+    <p class="slides-count" aria-live="polite"><b>1</b> / ${SLIDES.length}</p>
+    <div class="slides-nav"><button type="button" class="prev" aria-label="Previous step" disabled>${ARROW}</button><button type="button" class="next" aria-label="Next step">${ARROW}</button></div>
+  </div>
+  <ol class="track" tabindex="0">
+${SLIDES.map(
+  (
+    s,
+    i,
+  ) => `    <li class="slide${s.kind ? ` is-${s.kind}` : ""}" id="step-${i + 1}" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}">
+      <div class="cap"><span class="n">${i + 1}</span><h2>${s.title}</h2><p>${s.text}</p></div>
+      <div class="media">${s.media}</div>
+    </li>`,
+).join("\n")}
+  </ol>
+  <ol class="dots">${SLIDES.map((s, i) => `<li><a href="#step-${i + 1}" aria-label="Step ${i + 1}"${i === 0 ? ' aria-current="step"' : ""}></a></li>`).join("")}</ol>
+</section>
+<div class="after-demo">
+  <a class="btn btn-primary" href="../install/">Run it on your app ${ARROW}</a>
+  <p>Want the whole thing? The <a href="../sample-report/">full sample report</a> and the <a href="review.html">review page</a> from this run. To reproduce it, run <code>/ward:check</code> in <a href="${GH}/tree/main/fixtures/example-app">fixtures/example-app</a>.</p>
+</div>
 </div></main>`;
 
 // ---------------------------------------------------------------- search
@@ -573,10 +673,39 @@ write(
     here: "demo/",
     body: demoBody,
     depth: 1,
+    scripts: '<script src="../assets/slides.js" defer></script>',
   }),
 );
+// What the demo screenshots show (site/shots.mjs copies this next to
+// them). If Ward's output changes, the build says the shots are stale.
+const shotsSource = `${JSON.stringify(
+  {
+    counts,
+    finding: {
+      id: debuggable.id,
+      reason: debuggable.reason,
+      file: ev.file,
+      line: ev.line,
+    },
+    decisions: DEMO_DECISIONS,
+  },
+  null,
+  2,
+)}\n`;
+write("demo/shots-source.json", shotsSource);
+const shotsFile = path.join(src, "demo/shots.json");
+if (!existsSync(shotsFile) || readFileSync(shotsFile, "utf8") !== shotsSource)
+  console.warn(
+    "warning: demo screenshots are stale; run `npm run site:build && npm run site:shots`",
+  );
 write("assets/search-data.json", JSON.stringify({ records, chunks }));
-for (const f of ["site.css", "icon.svg", "search-page.js", "copy.js"])
+for (const f of [
+  "site.css",
+  "icon.svg",
+  "search-page.js",
+  "copy.js",
+  "slides.js",
+])
   copyFileSync(path.join(src, f), path.join(out, "assets", f));
 cpSync(path.join(src, "fonts"), path.join(out, "assets/fonts"), {
   recursive: true,
@@ -587,6 +716,10 @@ for (const f of ["search.js", "bm25.js", "tokenize.js"])
     path.join(repo, "packages/core/dist", f),
     path.join(out, "assets/core", f),
   );
+mkdirSync(path.join(out, "assets/demo"), { recursive: true });
+for (const f of readdirSync(path.join(src, "demo")))
+  if (f.endsWith(".png"))
+    copyFileSync(path.join(src, "demo", f), path.join(out, "assets/demo", f));
 for (const f of ["favicon.ico", "apple-touch-icon.png"])
   copyFileSync(path.join(src, f), path.join(out, f));
 console.log(`site built: ${path.relative(repo, out)}`);

@@ -28696,7 +28696,7 @@ function checkRow(t, link, pill, where, decision = "", isOpen = false, withId = 
       </div>
     </li>`;
 }
-var MARK = `<svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="currentColor"/><g stroke="var(--bg)" stroke-width="1.7" stroke-linecap="round"><path d="M9 6.5h5.5M9 10h5.5M9 13.5h5.5"/><path d="M5.5 6.5h.01M5.5 10h.01M5.5 13.5h.01" stroke-width="2.2"/></g></svg>`;
+var MARK = `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 10.5l3.6 11 4.4-8.5 4.4 8.5" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M19.4 21.5 25.5 7" stroke-width="3.2" stroke-linecap="round"/></svg>`;
 var INFO = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 var CHEVRON = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 var CSS = `
@@ -28725,7 +28725,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 code,pre{font-family:var(--mono);font-size:13px}
 .appbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 .mark{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:15px;letter-spacing:-.01em}
-.logo{width:20px;height:20px;color:var(--fg)}
+.logo{width:20px;height:20px;color:var(--fg)}.logo .tick{stroke:#6b8bff}@media (prefers-color-scheme:dark){.logo .tick{stroke:#2f56e0}}
 .ver{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .top{padding:36px 0 8px}
 h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.025em;font-weight:650}

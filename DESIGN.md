@@ -129,6 +129,8 @@ Small, consistent radii: 5px pills, 7px filter chips, 9px buttons, 10px cards an
 - **Check row:** two-column grid, pill column (128px) aligned down the list, content beside it; stacks on phones.
 - **Decision fieldset (report review mode):** dashed border while undecided, solid once decided.
 - **Command block:** surface tint, mono command, Copy button that confirms in green.
+- **Mark:** a W whose last stroke runs on as a check, on a rounded tile (radius 8 of 32). Tile in ink with a white W in light mode, inverted in dark; the check stroke is blue (#6b8bff on ink, #2f56e0 on the light tile). Same SVG in the site nav, the report and the favicon (`site/src/icon.svg`; the .ico and touch icon are rendered from it).
+- **Demo slides:** one slide per step, caption left and real screenshot right (stacked on phones). Screenshots come from `npm run site:shots` (light, dark, wide and phone width); the site build warns when Ward's output no longer matches them. Arrows, dots and arrow keys; swipe and scroll work without JS.
 
 ## Do's and Don'ts
 
