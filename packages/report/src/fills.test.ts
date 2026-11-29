@@ -238,7 +238,7 @@ describe("summaryText", () => {
     const text = summaryText(report, [], []);
     expect(text).toMatch(/app\/x\.kt:3 {2}T-PENDING/);
     expect(text).toMatch(/every ID, file:line and quote confirmed/);
-    expect(text).toMatch(/Controls: FAIL 1 · pending 1/);
+    expect(text).toMatch(/Controls: FAIL 1 · to review 1/);
   });
 });
 

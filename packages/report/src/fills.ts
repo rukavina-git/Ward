@@ -202,7 +202,7 @@ export function summaryText(
   const counts = (r: Record<string, number>): string =>
     order
       .filter((v) => (r[v] ?? 0) > 0)
-      .map((v) => `${v} ${String(r[v])}`)
+      .map((v) => `${v === "pending" ? "to review" : v} ${String(r[v])}`)
       .join(" · ");
   lines.push(`Controls: ${counts(report.counts.controls) || "none"}`);
   lines.push(`Checks:   ${counts(report.counts.checks) || "none"}`);
@@ -211,7 +211,7 @@ export function summaryText(
     const read = d["test text"] ?? 0;
     const title = d["title only"] ?? 0;
     lines.push(
-      `Depth:    ${String(d.analyzer ?? 0)} by Ward's code · ${String(read)} of ${String(read + title)} agent answers after reading the test text`,
+      `Depth:    ${String(d.analyzer ?? 0)} by Ward's code${read + title > 0 ? ` · ${String(read)} of ${String(read + title)} agent answers after reading the test text` : ""}`,
     );
   }
 
@@ -232,10 +232,13 @@ export function summaryText(
   tail.push(
     "",
     "Not checked",
-    `  ${String(g.pending.length)} pending · ${String(g.manual.length)} manual · ${String(g.needsDynamic.length)} need a running app · ${String(g.outOfScope.length)} out of scope`,
+    `  ${String(g.pending.length)} to review (no plain-code check) · ${String(g.manual.length)} manual · ${String(g.needsDynamic.length)} need a running app · ${String(g.outOfScope.length)} out of scope`,
   );
   if (g.pending.length > 0) {
-    tail.push(`  pending: ${head(g.pending, 6)}`);
+    tail.push(
+      `  to review: ${head(g.pending, 6)}`,
+      "  Review these by hand: get_check <ID> shows what to look for.",
+    );
   }
   if (issues.length > 0) {
     tail.push(

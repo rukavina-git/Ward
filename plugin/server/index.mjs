@@ -28186,14 +28186,14 @@ function summaryText(report, issues, rejected) {
   const scope = report.scope.groups.length === 8 ? "all MASVS groups" : report.scope.groups.map((g2) => clip2(g2, 40)).join(", ");
   lines.push(`Ward check: ${String(report.controls.length)} MASVS controls (${scope}${report.scope.profile ? `, profile ${clip2(report.scope.profile, 10)}` : ""}, variant ${clip2(report.scope.variant, 40)})`);
   const order = [...VERDICTS, "pending"];
-  const counts = (r) => order.filter((v) => (r[v] ?? 0) > 0).map((v) => `${v} ${String(r[v])}`).join(" \xB7 ");
+  const counts = (r) => order.filter((v) => (r[v] ?? 0) > 0).map((v) => `${v === "pending" ? "to review" : v} ${String(r[v])}`).join(" \xB7 ");
   lines.push(`Controls: ${counts(report.counts.controls) || "none"}`);
   lines.push(`Checks:   ${counts(report.counts.checks) || "none"}`);
   const d = report.counts.depth;
   if (d !== void 0) {
     const read = d["test text"] ?? 0;
     const title = d["title only"] ?? 0;
-    lines.push(`Depth:    ${String(d.analyzer ?? 0)} by Ward's code \xB7 ${String(read)} of ${String(read + title)} agent answers after reading the test text`);
+    lines.push(`Depth:    ${String(d.analyzer ?? 0)} by Ward's code${read + title > 0 ? ` \xB7 ${String(read)} of ${String(read + title)} agent answers after reading the test text` : ""}`);
   }
   const tail = [];
   const hardening = /* @__PURE__ */ new Set();
@@ -28205,9 +28205,9 @@ function summaryText(report, issues, rejected) {
     tail.push("", `Hardening not present (MASVS L2/R, not counted as FAIL): ${String(hardening.size)}`, `  ${head([...hardening].sort(), 5)}`, "  Run with profile L2 or R if your app needs these protections.");
   }
   const g = report.gaps;
-  tail.push("", "Not checked", `  ${String(g.pending.length)} pending \xB7 ${String(g.manual.length)} manual \xB7 ${String(g.needsDynamic.length)} need a running app \xB7 ${String(g.outOfScope.length)} out of scope`);
+  tail.push("", "Not checked", `  ${String(g.pending.length)} to review (no plain-code check) \xB7 ${String(g.manual.length)} manual \xB7 ${String(g.needsDynamic.length)} need a running app \xB7 ${String(g.outOfScope.length)} out of scope`);
   if (g.pending.length > 0) {
-    tail.push(`  pending: ${head(g.pending, 6)}`);
+    tail.push(`  to review: ${head(g.pending, 6)}`, "  Review these by hand: get_check <ID> shows what to look for.");
   }
   if (issues.length > 0) {
     tail.push("", `Citation check: ${String(issues.length)} issue(s); failed evidence removed`);
@@ -28566,7 +28566,7 @@ var networkTool = {
 };
 
 // packages/mcp/src/version.ts
-var WARD_VERSION = "0.15.0";
+var WARD_VERSION = "0.15.1";
 
 // packages/mcp/src/report-skeleton-tool.ts
 var reportSkeletonInput = projectInput.extend({

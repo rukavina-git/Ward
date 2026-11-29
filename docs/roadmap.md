@@ -119,7 +119,11 @@ Learn: when to cut an AI part, and shipping what the numbers support.
       version variables (HO-24), WebView debugging in code (HO-10),
       FileProvider path "." (HO-20); scored on the 20 as "seen cases":
       strict 5 of 20, was 2 (docs/measurements.md, 2026-11-29)
-- [ ] Summary wording: "pending" reads as "review by hand"
+- [x] Summary wording: "pending" reads as "to review (no plain-code
+      check)", with a get_check hint; no agent line in Depth
+- [ ] Merged-manifest FAILs point at app/build/intermediates/…; map
+      them back to the source manifest line, or name both (before the
+      site's sample report)
 
 ## Plan 8: triage UI
 Learn: local tools that are safe by design.

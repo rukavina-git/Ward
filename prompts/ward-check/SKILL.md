@@ -44,8 +44,8 @@ profile, variant `release`.
    in a code block. Then at most four lines:
    - the most important FAILs to fix first, each once with its
      file:line;
-   - "pending" checks are ones Ward has no plain-code check for: review
-     them by hand (`get_check <ID>` shows what to look for);
+   - "to review" checks are ones Ward has no plain-code check for:
+     review them by hand (`get_check <ID>` shows what to look for);
    - the full report is in `.ward/report.json`;
    - NO FINDING means Ward found nothing, not that the app is safe.
 5. If the user asks about one check, use `get_check` or `search` to
