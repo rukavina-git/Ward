@@ -214,7 +214,10 @@ describe("merged manifests", () => {
     const r = await analyzeManifest(root, "release");
     expect(r.mode).toBe("merged");
     expect(r.filesRead.map((f) => f.file)).toEqual([merged("release")]);
-    expect(r.limits).toEqual([]);
+    // No blame file here: evidence stays on the merged manifest, and says so.
+    expect(r.limits).toEqual([
+      expect.stringMatching(/couldn't be traced to a source manifest/),
+    ]);
     expect(verdict(r, "debuggable")).toMatchObject({
       verdict: "FAIL",
       evidence: [{ file: merged("release"), line: 6 }],

@@ -121,9 +121,9 @@ Learn: when to cut an AI part, and shipping what the numbers support.
       strict 5 of 20, was 2 (docs/measurements.md, 2026-11-29)
 - [x] Summary wording: "pending" reads as "to review (no plain-code
       check)", with a get_check hint; no agent line in Depth
-- [ ] Merged-manifest FAILs point at app/build/intermediates/…; map
-      them back to the source manifest line, or name both (before the
-      site's sample report)
+- [x] Merged-manifest evidence mapped back to the source manifest (AGP's
+      blame file, used only when it matches exactly; library modules
+      followed); injected values go to the build file line
 
 ## Plan 8: triage UI
 Learn: local tools that are safe by design.

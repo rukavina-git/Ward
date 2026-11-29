@@ -13,6 +13,7 @@ import {
   type PathsResult,
 } from "./file-provider.js";
 import { findManifests, readCapped, type ManifestFile } from "./find.js";
+import { traceOrigin, type Blame } from "./merge-blame.js";
 import { readGradle, type GradleFacts } from "./gradle.js";
 import {
   DANGEROUS_PERMISSIONS,
@@ -240,6 +241,14 @@ export async function analyzeManifest(
     );
   }
   resolveExported(facts);
+  if (mode === "merged") {
+    const moved = await toSource(facts, gradle, found.root);
+    if (moved.left > 0) {
+      limits.push(
+        `${String(moved.left)} merged-manifest line(s) couldn't be traced to a source manifest (from a library, or no matching blame file under build/intermediates/manifest_merge_blame_file); their evidence points at the merged manifest.`,
+      );
+    }
+  }
   const pathsRefs = facts.components
     .map((c) => c.pathsRef?.value)
     .filter((x): x is string => x !== undefined);
@@ -503,6 +512,61 @@ function useGradleSdk(
       value: String(first.value),
     };
   }
+}
+
+/**
+ * Moves fact locations from the merged manifest to the source manifests
+ * they came from (AGP's blame file), so evidence points at a file the
+ * user edits. INJECTED SDK levels and debuggable go to the build file
+ * line Ward read, when its value agrees. Returns how many stayed put.
+ */
+async function toSource(
+  facts: ManifestFacts,
+  gradle: GradleFacts,
+  root: string,
+): Promise<{ left: number }> {
+  const cache = new Map<string, Blame | undefined>();
+  let left = 0;
+  const move = async (
+    loc: Location,
+    injected?: () => Location | undefined,
+  ): Promise<void> => {
+    if (!/(^|\/)build\/intermediates\//.test(loc.file)) return;
+    const o = await traceOrigin(root, loc.file, loc.line, cache);
+    // A line without a blame entry is the build's own (like debuggable
+    // from isDebuggable): the build file fallback applies to it too.
+    const to =
+      o?.kind === "file" ? o : o?.kind === "library" ? undefined : injected?.();
+    if (to) {
+      loc.file = to.file;
+      loc.line = to.line;
+    } else left++;
+  };
+  const sdk = (key: "minSdk" | "targetSdk", fact: AttrFact) => () =>
+    gradle.modules
+      .map((m) => m[key])
+      .find((f) => f !== undefined && String(f.value) === fact.value);
+  if (facts.minSdk) await move(facts.minSdk, sdk("minSdk", facts.minSdk));
+  if (facts.targetSdk)
+    await move(facts.targetSdk, sdk("targetSdk", facts.targetSdk));
+  for (const [key, fact] of Object.entries(facts.application)) {
+    await move(
+      fact,
+      key === "debuggable"
+        ? () =>
+            gradle.modules
+              .map((m) => m.buildType.debuggable)
+              .find((d) => d !== undefined && String(d.value) === fact.value)
+        : undefined,
+    );
+  }
+  if (facts.applicationAt) await move(facts.applicationAt);
+  for (const p of facts.permissions) await move(p);
+  for (const c of facts.components) {
+    await move(c);
+    if (c.pathsRef) await move(c.pathsRef);
+  }
+  return { left };
 }
 
 interface JudgeContext {

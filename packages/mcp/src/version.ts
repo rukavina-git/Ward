@@ -1,2 +1,2 @@
 /** Ward MCP server version: the report stamp and serverInfo. */
-export const WARD_VERSION = "0.15.1";
+export const WARD_VERSION = "0.15.2";
