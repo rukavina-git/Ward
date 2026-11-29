@@ -39,12 +39,14 @@
     "eval:score-heldout": "npm run -s build -w @ward/core -w @ward/evals && node evals/dist/held-out-score-cli.js",
     "prompts:sync": "for s in check review fix; do mkdir -p plugin/skills/$s && cp prompts/ward-$s/SKILL.md plugin/skills/$s/SKILL.md; done",
     "plugin:build": "node scripts/build-plugin.mjs",
-    "site:build": "npm run -s build && node site/build.mjs"
+    "site:build": "npm run -s build && node site/build.mjs",
+    "site:shots": "node site/shots.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "esbuild": "0.28.2",
     "eslint": "10.15.0",
+    "playwright": "^1.65.1",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.73.0",

@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "FAIL": 16,
+    "NEEDS DYNAMIC": 39,
+    "MANUAL": 72,
+    "NO FINDING": 8,
+    "pending": 72,
+    "N/A": 1
+  },
+  "finding": {
+    "id": "MASTG-TEST-0226",
+    "reason": "The release build type sets isDebuggable to true.",
+    "file": "app/build.gradle.kts",
+    "line": 23
+  },
+  "decisions": [
+    {
+      "check": "MASTG-TEST-0226",
+      "decision": "fix"
+    },
+    {
+      "check": "MASTG-TEST-0227",
+      "decision": "fix"
+    },
+    {
+      "check": "MASTG-TEST-0272",
+      "decision": "fix"
+    },
+    {
+      "check": "MASTG-TEST-0355",
+      "decision": "accept",
+      "reason": "Read-only provider for our own sync module; reviewed by hand."
+    },
+    {
+      "check": "MASWE-0042",
+      "decision": "skip"
+    }
+  ]
+}
