@@ -1500,3 +1500,14 @@ body.framed {
   height: 100%;
   border: 0;
 }
+
+/* Command blocks inside page text (install steps). */
+.page .cmd {
+  margin: 10px 0 14px;
+}
+.page .cmd code {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  font-size: 14px;
+}
