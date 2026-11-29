@@ -2,7 +2,7 @@
 
 Steps only Karlo can do (accounts, DNS). Everything else is in the repo.
 
-## npm: @rukavina/ward
+## npm: @rukavina-git/ward
 
 The package is `plugin/` (the bundled server, the index, the skills).
 `.github/workflows/publish.yml` publishes it when a tag `vX.Y.Z` is

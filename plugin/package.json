@@ -1,5 +1,5 @@
 {
-  "name": "@rukavina/ward",
+  "name": "@rukavina-git/ward",
   "version": "0.17.0",
   "description": "Pre-publish check for Android apps: an MCP server with OWASP MASVS/MASTG checks, plain-code analyzers and a cited report. No LLM calls of its own.",
   "license": "MIT AND CC-BY-SA-4.0",

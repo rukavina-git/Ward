@@ -1,6 +1,6 @@
 name: Publish
 
-# Publishes plugin/ to npm as @rukavina/ward when a version tag is pushed
+# Publishes plugin/ to npm as @rukavina-git/ward when a version tag is pushed
 # (git tag v0.17.0 && git push origin v0.17.0). npm trusted publishing:
 # no token in the repo; npm checks this workflow's OIDC identity and adds
 # a provenance statement. Setup steps: docs/release.md.

@@ -21,7 +21,7 @@ the report in your browser and `/ward:fix` to fix what you marked.
 This package is the same server as a stdio MCP server (Node 26):
 
 ```json
-{ "mcpServers": { "ward": { "command": "npx", "args": ["-y", "@rukavina/ward"] } } }
+{ "mcpServers": { "ward": { "command": "npx", "args": ["-y", "@rukavina-git/ward"] } } }
 ```
 
 The tools (`report_skeleton`, `write_report`, `get_check`, `search`, the
